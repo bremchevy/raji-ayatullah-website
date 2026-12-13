@@ -61,6 +61,7 @@ html {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 body {
@@ -99,10 +100,12 @@ button {
 
 .sr-only {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 1px;
   height: 1px;
   padding: 0;
-  margin: -1px;
+  margin: 0;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
@@ -129,6 +132,7 @@ button {
 /* Spec-sheet column & full-bleed horizontal bands */
 .sheet-band {
   border-bottom: 1px solid var(--border);
+  overflow-x: clip;
 }
 
 .sheet-column {
@@ -389,8 +393,9 @@ button {
 .iso-svg {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .iso-guides line {
@@ -452,6 +457,10 @@ button {
   border-bottom: 1px solid var(--border);
 }
 
+.identity-main {
+  min-width: 0;
+}
+
 .identity-title-row {
   display: flex;
   flex-wrap: wrap;
@@ -482,6 +491,7 @@ button {
   font-family: var(--font-mono);
   font-size: 12.5px;
   color: var(--ink-muted);
+  overflow-wrap: break-word;
 }
 
 .identity-cta {
@@ -565,6 +575,7 @@ button {
 .fact-text {
   min-width: 0;
   line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .fact-text a {
@@ -935,6 +946,18 @@ button {
 }
 
 /* Responsive */
+@media (max-width: 780px) {
+  .corner-tick.tl,
+  .corner-tick.bl {
+    left: 2px;
+  }
+
+  .corner-tick.tr,
+  .corner-tick.br {
+    right: 2px;
+  }
+}
+
 @media (max-width: 720px) {
   .site-nav {
     display: none;
