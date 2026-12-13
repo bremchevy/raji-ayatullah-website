@@ -1,1039 +1,915 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f9f9f7" id="meta-theme-color" />
-    <link rel="icon" href="assets/monogram.svg" type="image/svg+xml" />
-    <title>Ayatullah Raji — Developer, AI Video &amp; Illustration</title>
-    <meta
-      name="description"
-      content="Ayatullah Raji — Developer at Zynra Studio, core developer of Spacel.app, AI video creator (bremvids), and illustrator."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Ayatullah Raji" />
-    <meta property="og:url" content="https://ayatullahraji.loc.cc/" />
-    <meta
-      property="og:title"
-      content="Ayatullah Raji — Developer, AI Video &amp; Illustration"
-    />
-    <meta
-      property="og:description"
-      content="Developer at Zynra Studio, one of the main developers of Spacel.app, AI video creator (bremvids), and illustrator."
-    />
-    <meta
-      property="og:image"
-      content="https://ayatullahraji.loc.cc/assets/social-preview.png"
-    />
-    <meta
-      property="og:image:alt"
-      content="Ayatullah Raji — Portfolio specification sheet"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Ayatullah Raji — Portfolio"
-    />
-    <meta
-      name="twitter:description"
-      content="Developer at Zynra Studio, core developer of Spacel.app, AI video creator (bremvids), and illustrator."
-    />
-    <meta
-      name="twitter:image"
-      content="https://ayatullahraji.loc.cc/assets/social-preview.png"
-    />
-    <meta
-      name="twitter:image:alt"
-      content="Ayatullah Raji — Portfolio specification sheet"
-    />
-    <link
-      rel="preload"
-      href="assets/fonts/plus-jakarta-sans-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem("ra-theme");
-          var prefersDark =
-            window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var theme = saved === "dark" || saved === "light" ? saved : prefersDark ? "dark" : "light";
-          document.documentElement.setAttribute("data-theme", theme);
-          var meta = document.getElementById("meta-theme-color");
-          if (meta) meta.setAttribute("content", theme === "dark" ? "#0d0f13" : "#f9f9f7");
-          var reduceMotion =
-            window.matchMedia &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          if (!reduceMotion) {
-            document.documentElement.classList.add("js-motion");
-          }
-        } catch (e) {}
-      })();
-    </script>
-    <link rel="stylesheet" href="assets/site.css" />
-    <script defer src="assets/site.js"></script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Ayatullah Raji",
-        "jobTitle": "Developer, AI Video Creator & Illustrator",
-        "email": "mailto:bremchevy@gmail.com",
-        "url": "https://ayatullahraji.loc.cc/",
-        "sameAs": ["https://github.com/bremchevy"],
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Zynra Studio",
-          "url": "https://zynra.studio"
-        },
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "University of Ibadan"
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ayatullah Raji, web app developer in Osogbo, Nigeria. Selected work, services and contact.">
+  <title>Ayatullah Raji — Web App Developer</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    const scheme = matchMedia('(prefers-color-scheme: dark)');
+    let preference;
+    try { preference = localStorage.getItem('raji-theme'); } catch {}
+    const root = document.documentElement;
+    root.dataset.theme = preference || (scheme.matches ? 'dark' : 'light');
+  </script>
+  <style>
+    @font-face {
+      font-family: Jakarta;
+      src: url(assets/fonts/plus-jakarta-sans-latin.woff2) format('woff2');
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Herr;
+      src: url(assets/fonts/herr-von-muellerhoff-latin.woff2) format('woff2');
+      font-display: swap;
+    }
+    :root {
+      --ink: #0a1421;
+      --sky: #cbdff4;
+      --mist: #f2f8fd;
+      --glass: #adc9e2;
+      --green: #138553;
+      --line: rgb(14 41 72 / 24%);
+      --focus: #075acc;
+      --gutter: clamp(24px, 4vw, 80px);
+      --type: Jakarta, sans-serif;
+      --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+      --script: Herr, cursive;
+      --ease: cubic-bezier(.23, 1, .32, 1);
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #f4f9ff;
+      --sky: #030812;
+      --mist: #0a1729;
+      --glass: #122d4e;
+      --line: rgb(201 228 255 / 35%);
+      --green: #6ce7aa;
+      --focus: #98dfff;
+    }
+    * { box-sizing: border-box }
+    html, body { margin: 0; overflow-x: clip }
+    html { background: var(--mist); scrollbar-width: thin; scrollbar-color: var(--glass) var(--mist) }
+    body {
+      font: 500 1rem/1.5 var(--type);
+      word-spacing: .045em;
+      -webkit-font-smoothing: antialiased;
+      color: var(--ink);
+      transition: color .52s;
+    }
+    ::selection { color: var(--mist); background: var(--ink) }
+    a, button { color: inherit; font: inherit; text-decoration: none; touch-action: manipulation }
+    button { background: none; border: none; padding: 0; cursor: pointer }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px }
+    main a, main button { scroll-margin-block: 20vh }
+    svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round }
+    .symbols { display: none }
+    .world, canvas, .world::after {
+      position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    }
+    .world {
+      z-index: -1;
+      background: radial-gradient(ellipse at 58% 60%, var(--mist) 12%, transparent 70%),
+                  linear-gradient(var(--sky), var(--mist) 67%, var(--glass));
+    }
+    .world::after {
+      content: "";
+      background: linear-gradient(var(--sky), transparent 17%, transparent 81%, var(--mist));
+      opacity: .85;
+    }
+    header, .bottom {
+      position: fixed; inset-inline: var(--gutter);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    header { top: clamp(17px, 3.8vh, 48px); z-index: 2; height: 48px }
+    .signature { font: 400 64px/.9 var(--script); transform: rotate(-8deg); padding: 0 8px; margin-left: -8px; -webkit-text-stroke: .45px }
+    nav, .controls, .actions, .info, .link, .pill, .theme, .availability, .location, .scroll, .step {
+      display: flex; align-items: center;
+    }
+    nav, .scroll { position: absolute; left: 50%; transform: translateX(-50%) }
+    nav { gap: clamp(24px, 3vw, 56px); font-size: 14px; font-weight: 550; letter-spacing: -.025em }
+    nav a, .link { padding-block: 12px; min-height: 44px; position: relative }
+    nav a::after, .link::after {
+      content: ""; position: absolute; inset: auto 0 8px; height: 1px;
+      background: currentColor; transform: scaleX(0); transform-origin: left;
+    }
+    nav a[aria-current]::after { transform: scaleX(1) }
+    .theme {
+      position: relative; width: 82px; height: 40px;
+      background: color-mix(in srgb, var(--mist) 37%, transparent);
+      border-radius: 30px; box-shadow: inset 0 0 0 1px var(--line);
+      justify-content: space-around;
+    }
+    .theme::before {
+      content: ""; position: absolute; left: 4px; top: 4px; width: 32px; height: 32px;
+      border-radius: 50%; background-color: var(--ink);
+    }
+    .theme svg { position: relative; width: 18px; height: 18px }
+    [data-theme=light] .sun, [data-theme=dark] .moon { color: var(--mist) }
+    [data-theme=dark] .theme::before { transform: translateX(42px) }
+    #menu { display: none }
+    .bottom {
+      bottom: clamp(22px, 4.4vh, 60px); font: 500 11px/1.65 var(--mono);
+      letter-spacing: .055em; text-transform: uppercase;
+    }
+    .availability { gap: 11px }
+    .availability::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 13%, transparent) }
+    .location { gap: 12px }
+    .location svg { width: 24px; height: 24px; stroke-width: 1.2 }
+    time { display: block; font-variant-numeric: tabular-nums }
+    .scroll { flex-direction: column; justify-content: center; gap: 10px; font-size: 10px; letter-spacing: .13em; min-width: 44px; min-height: 44px }
+    .scroll svg { width: 24px; height: 24px; stroke-width: 1.3 }
+    .end .scroll svg { transform: rotate(180deg) }
+    .end .availability, .coordinates { display: none }
+    .end .coordinates { display: block }
+    section, article {
+      min-height: 100vh; min-height: 100svh;
+      display: grid; align-content: center; justify-items: center; position: relative;
+      padding: 124px var(--gutter); text-align: center;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0 }
+    h1, h2, h3, .email, .list {
+      font-weight: 300; letter-spacing: -.04em; line-height: 1.12;
+      min-width: 0; text-wrap: balance;
+    }
+    h1 { font-size: clamp(54px, 7.25vw, 162px); font-weight: 270; word-spacing: .09em }
+    #home { padding-bottom: calc(124px + 8vh) }
+    #home p { font-size: clamp(18px, 1.53vw, 30px); font-weight: 430; letter-spacing: -.038em; margin: 20px 0 38px }
+    .pill {
+      background: var(--ink); color: var(--mist);
+      height: 52px; padding: 0 25px 0 27px; border-radius: 60px;
+      gap: 22px; font-size: 14px; letter-spacing: -.018em; font-weight: 550;
+      transition: background-color .52s, color .52s, transform .2s var(--ease);
+    }
+    .pill svg { width: 18px; height: 18px }
+    .stop { text-align: left; justify-items: start; padding-inline: max(9vw, (100% - 1480px)/2) }
+    .stop::before {
+      content: ""; position: absolute; inset: -10% 0; z-index: -1;
+      background: radial-gradient(ellipse 58% 53% at 19% 50%, var(--mist) 3%, color-mix(in srgb, var(--mist) 78%, transparent) 45%, transparent 94%);
+    }
+    .stop h2, .stop h3 { font-size: clamp(56px, 6.6vw, 135px) }
+    #about p { margin-block: 32px; max-width: min(21em, 44vw); font-size: clamp(20px, 1.95vw, 36px); font-weight: 400; letter-spacing: -.035em; text-wrap: pretty }
+    .info, .step, .label { font: 500 12px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .07em }
+    .info { gap: 26px }
+    #work { display: block; padding: 0; justify-items: stretch }
+    #work h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+    .step { gap: 20px; margin-bottom: 22px }
+    .step::before { content: ""; width: 40px; height: 1px; background: currentColor; order: 1 }
+    .step span { order: 2 }
+    article p { font-size: 18px; margin-block: 18px 36px; letter-spacing: -.02em }
+    .actions { gap: 32px; font-size: 14px }
+    .link { gap: 10px }
+    .link svg { width: 17px; height: 17px }
+    .stop h2.label { font-size: 13px; margin-bottom: 28px }
+    .list { list-style: none; padding: 0; font-size: clamp(44px, 5.1vw, 100px); line-height: 1.35 }
+    ol.list { counter-reset: process }
+    ol.list li::before { counter-increment: process; content: '0' counter(process); font: 13px var(--mono); display: inline-block; vertical-align: middle; margin-right: 24px }
+    #contact { gap: 24px }
+    #contact h2 { font-size: clamp(24px, 2.1vw, 44px); font-weight: 420 }
+    .email { font-size: min(6.7vw, 142px); padding-bottom: .16em; letter-spacing: -.04em }
+    #contact .signature { font-size: clamp(78px, 8vw, 140px); margin-top: 24px }
+    #contact::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: radial-gradient(ellipse 80% 45%, color-mix(in srgb, var(--mist) 84%, transparent) 22%, transparent 95%);
+    }
+    dialog {
+      width: min(88%, 115vh, 1100px); color: var(--ink); border: 0;
+      background: var(--mist); border-radius: 12px; padding: 0;
+    }
+    dialog::backdrop { background: rgb(2 10 25 / 72%) }
+    dialog img { display: block; width: 100%; filter: grayscale(1) }
+    dialog form { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 8px 22px }
+    dialog button, #menu { width: 44px; height: 44px; place-items: center }
+    dialog button { display: grid }
+    html:has(dialog[open]) { overflow: hidden }
+    @media (hover: hover) and (pointer: fine) {
+      nav a:hover::after, .link:hover::after { transform: scaleX(1) }
+      .email:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .13em }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth }
+      nav a::after, .link::after { transition: transform .25s var(--ease) }
+      .theme::before { transition: transform .25s var(--ease), background-color .52s }
+      .pill:active { transform: scale(.96) }
+      @media (hover: hover) and (pointer: fine) {
+        .pill:hover svg { transform: translateY(2px) }
+        .pill svg { transition: transform .2s var(--ease) }
+      }
+      @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+        @keyframes depart { to { opacity: 0 } }
+        #home > *:not(:focus-visible) {
+          animation: depart auto linear both;
+          animation-timeline: scroll(root);
+          animation-range: 15vh 45vh;
         }
       }
-    </script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header">
-      <div class="sheet-column header-inner">
-        <a class="brand-mark" href="#top" aria-label="Ayatullah Raji — Home">
-          <svg
-            class="pixel-ra"
-            width="34"
-            height="18"
-            viewBox="0 0 17 9"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <!-- Pixel R -->
-            <rect x="0" y="0" width="2" height="9" />
-            <rect x="2" y="0" width="4" height="2" />
-            <rect x="6" y="1" width="1" height="3" />
-            <rect x="2" y="4" width="4" height="1" />
-            <rect x="4" y="5" width="2" height="2" />
-            <rect x="5" y="7" width="2" height="2" />
-            <!-- Pixel A -->
-            <rect x="11" y="0" width="4" height="2" />
-            <rect x="10" y="2" width="2" height="7" />
-            <rect x="14" y="2" width="2" height="7" />
-            <rect x="12" y="4" width="2" height="2" />
-            <!-- Blueprint pixel dot -->
-            <rect class="pixel-accent" x="16" y="7" width="1" height="2" />
-          </svg>
-          <span class="brand-code">RA.SPEC</span>
-        </a>
-
-        <nav class="site-nav" aria-label="Primary">
-          <a href="#about">About</a>
-          <a href="#work">Work</a>
-          <a href="#services">Services</a>
-          <a href="#process">Process</a>
-          <a href="#contact">Contact</a>
-        </nav>
-
-        <div class="header-actions">
-          <a
-            class="header-cv"
-            href="assets/raji-ayatullah-cv.pdf"
-            download="raji-ayatullah-cv.pdf"
-            >CV <span class="arrow-down" aria-hidden="true">↓</span></a
-          >
-          <button
-            type="button"
-            class="theme-toggle"
-            id="theme-toggle"
-            aria-label="Switch color theme"
-            aria-pressed="false"
-            title="Toggle light and dark theme"
-          >
-            <svg
-              class="icon-theme"
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
-            >
-              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.35" />
-              <path d="M8 2a6 6 0 0 1 0 12V2Z" fill="currentColor" />
-            </svg>
-          </button>
-        </div>
+    }
+    @media (max-width: 760px) {
+      header { top: 18px }
+      .signature { font-size: 53px }
+      .controls { gap: 12px; margin-right: -8px }
+      #menu { display: grid }
+      #menu svg { width: 25px; height: 25px }
+      #menu[aria-expanded=false] .close, #menu[aria-expanded=true] .open { display: none }
+      .theme { height: 44px; background: transparent; box-shadow: none }
+      .theme::before { top: 6px }
+      .theme::after { content: ""; position: absolute; inset: 2px 0; border-radius: 22px; border: 1px solid var(--line) }
+      nav { display: none; inset: 60px 0 auto; transform: none; padding: 14px 24px; background: var(--mist); border-radius: 14px; box-shadow: 0 16px 48px rgb(3 26 49 / 16%); max-height: calc(100dvh - 100px); overflow-y: auto }
+      header:has([aria-expanded=true]) nav { display: grid; gap: 0; text-align: left; justify-items: start; font-size: 20px }
+      .bottom { font-size: 9px; letter-spacing: .015em; bottom: 22px }
+      .location svg, .scroll span { display: none }
+      .availability { gap: 7px }
+      .availability::before { width: 6px; height: 6px }
+      .scroll { bottom: -7px }
+      h1 { font-size: 11.5vw }
+      #home { padding-bottom: calc(124px + 15vh) }
+      #home p { font-size: 17px; margin: 16px 0 28px }
+      .pill { height: 48px; gap: 17px; padding-inline: 23px; font-size: 13px }
+      .stop { padding-inline: 7vw }
+      .stop::before { background: radial-gradient(ellipse 95% 47% at 30% 50%, var(--mist) 5%, color-mix(in srgb, var(--mist) 78%, transparent) 50%, transparent 100%) }
+      #about p { max-width: 21em; margin-block: 24px }
+      .info { flex-wrap: wrap; gap: 10px 24px; font-size: 10px }
+      .stop h2, .stop h3 { font-size: 13vw }
+      .list { font-size: 10.6vw }
+      #contact { gap: 18px }
+      .email { font-weight: 420; font-size: 7.7vw }
+      .actions { gap: 22px; font-size: 13px }
+      .step { gap: 12px; font-size: 10px }
+    }
+    @media (max-height: 550px) {
+      header { top: 10px }
+      .bottom { bottom: 8px }
+      .scroll span { display: none }
+      section, article { padding-block: 90px }
+      #home { padding-block: 84px }
+      h1, .stop h2, .stop h3 { font-size: min(10vw, 15vh) }
+      #home p, article p { margin: 8px 0 16px }
+      #contact { gap: 10px }
+      #contact .signature { margin-top: 0; font-size: 54px }
+    }
+  </style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+  <div class="world" aria-hidden="true"><canvas id="city"></canvas></div>
+  <header>
+    <a class="signature" href="#home" aria-label="Raji, home">Raji</a>
+    <div class="controls">
+      <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6 20 4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.1A9.3 9.3 0 0 1 9.9 3 9.3 9.3 0 1 0 21 14.1Z"/></svg>
+      </button>
+      <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="open" d="M2 9h20M2 15h20"/><use class="close" href="#x"/></svg>
+      </button>
+    </div>
+    <nav id="navigation" aria-label="Main">
+      <a href="#about">About</a><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section id="home">
+      <h1>Ayatullah Raji</h1>
+      <p>Web App Developer</p>
+      <a class="pill" href="#work">View work <svg aria-hidden="true"><use href="#down"/></svg></a>
+    </section>
+    <section id="about" class="stop">
+      <h2>About me</h2>
+      <p>I’m Ayatullah Raji, a web app developer based in Osogbo, Nigeria. I build web and mobile apps at Zynra Studio and I’m part of the core team at Spacel.</p>
+      <div class="info"><span class="availability">Available for work</span><time></time></div>
+    </section>
+    <section id="work" aria-labelledby="selected">
+      <h2 id="selected">Selected work</h2>
+      <article class="stop" id="spacel">
+        <div class="step">Selected work <span>01 / 04</span></div>
+        <h3>Spacel</h3><p>iOS / Android / Web</p>
+        <div class="actions"><button class="pill preview">Preview <svg aria-hidden="true"><use href="#diagonal"/></svg></button><a class="link" href="#pulse">Next project <svg aria-hidden="true"><use href="#down"/></svg></a></div>
+      </article>
+      <article class="stop" id="pulse">
+        <div class="step">Selected work <span>02 / 04</span></div>
+        <h3>Pulse</h3><p>Web app</p>
+        <div class="actions"><button class="pill preview">Preview <svg aria-hidden="true"><use href="#diagonal"/></svg></button><a class="link" href="#nomad-eats">Next project <svg aria-hidden="true"><use href="#down"/></svg></a></div>
+      </article>
+      <article class="stop" id="nomad-eats">
+        <div class="step">Selected work <span>03 / 04</span></div>
+        <h3>Nomad Eats</h3><p>Web app</p>
+        <div class="actions"><button class="pill preview">Preview <svg aria-hidden="true"><use href="#diagonal"/></svg></button><a class="link" href="#mindgarden">Next project <svg aria-hidden="true"><use href="#down"/></svg></a></div>
+      </article>
+      <article class="stop" id="mindgarden">
+        <div class="step">Selected work <span>04 / 04</span></div>
+        <h3>MindGarden</h3><p>Web app</p>
+        <div class="actions"><button class="pill preview">Preview <svg aria-hidden="true"><use href="#diagonal"/></svg></button><a class="link" href="#services">Services <svg aria-hidden="true"><use href="#down"/></svg></a></div>
+      </article>
+    </section>
+    <section class="stop" id="services">
+      <h2 class="label">Services</h2>
+      <ul class="list"><li>Web Apps</li><li>Mobile Apps</li><li>MVPs &amp; AI Tools</li></ul>
+    </section>
+    <section class="stop" id="process">
+      <h2 class="label">Process</h2>
+      <ol class="list"><li>Brief</li><li>Build</li><li>Handoff</li></ol>
+    </section>
+    <section id="contact">
+      <h2>Get in touch</h2>
+      <a class="email" href="mailto:bremchevy@gmail.com">bremchevy@gmail.com</a>
+      <div class="actions">
+        <button class="pill" id="copy"><span aria-live="polite">Copy email</span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg></button>
+        <a class="link" href="https://github.com/bremchevy">GitHub <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
       </div>
-      <nav class="mobile-nav" aria-label="Section links">
-        <div class="sheet-column mobile-nav-inner">
-          <a href="#about">About</a>
-          <a href="#work">Work</a>
-          <a href="#services">Services</a>
-          <a href="#process">Process</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-      <div class="scroll-progress-track" aria-hidden="true">
-        <div class="scroll-progress-bar" id="scroll-progress"></div>
-      </div>
-    </header>
+      <span class="signature">Raji</span>
+    </section>
+  </main>
+  <footer class="bottom">
+    <div class="location">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5q8 2.5 16 0M4 17.5q8-2.5 16 0"/></svg>
+      <div>Osogbo, Nigeria<time></time></div>
+    </div>
+    <a class="scroll" href="#about" aria-label="Scroll to explore"><svg aria-hidden="true"><use href="#down"/></svg><span>Scroll to explore</span></a>
+    <div class="availability">Available for work</div>
+    <div class="coordinates">7.75° N, 4.59° E</div>
+  </footer>
+  <dialog aria-labelledby="project-title">
+    <form method="dialog"><strong id="project-title"></strong><button aria-label="Close preview"><svg aria-hidden="true"><use href="#x"/></svg></button></form>
+    <img alt="">
+  </dialog>
+  <script src="assets/lib/three.min.js"></script>
+  <script>
+    const $ = selector => document.querySelector(selector);
+    const theme = $('.theme');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const menu = $('#menu');
+    const dialog = $('dialog');
+    const times = document.querySelectorAll('time');
+    const clock = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Lagos', timeStyle: 'medium' });
+    function tick() {
+      const now = new Date();
+      for (const time of times) {
+        time.dateTime = now.toISOString();
+        time.textContent = clock.format(now) + ' WAT';
+      }
+    }
+    tick();
+    setInterval(tick, 1000);
 
-    <main id="main" tabindex="-1">
-      <!-- HERO -->
-      <section class="sheet-band hero-band" id="top" aria-labelledby="hero-name">
-        <div class="sheet-column hero-column">
-          <span class="corner-tick tl" aria-hidden="true"></span>
-          <span class="corner-tick tr" aria-hidden="true"></span>
-          <span class="corner-tick bl" aria-hidden="true"></span>
-          <span class="corner-tick br" aria-hidden="true"></span>
+    let invalidate = () => {};
+    function setTheme(value) {
+      root.dataset.theme = value;
+      theme.setAttribute('aria-pressed', value === 'dark');
+      invalidate();
+    }
+    setTheme(root.dataset.theme);
+    theme.onclick = () => {
+      preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(preference);
+      try { localStorage.setItem('raji-theme', preference); } catch {}
+    };
+    scheme.onchange = () => { if (!preference) setTheme(scheme.matches ? 'dark' : 'light'); };
+    const expanded = () => menu.getAttribute('aria-expanded') === 'true';
+    menu.onclick = () => menu.setAttribute('aria-expanded', !expanded());
+    document.addEventListener('click', e => {
+      if (!menu.contains(e.target)) menu.setAttribute('aria-expanded', false);
+    });
+    document.addEventListener('keydown', e => {
+      if (expanded() && e.key === 'Escape') {
+        menu.setAttribute('aria-expanded', false);
+        menu.focus();
+      }
+    });
+    document.addEventListener('focusin', e => {
+      if (!e.target.closest('header')) menu.setAttribute('aria-expanded', false);
+    });
 
-          <!-- Top blueprint width dimension -->
-          <div class="dim-top" aria-hidden="true">
-            <span class="dim-arrow-left"></span>
-            <span class="dim-rule"></span>
-            <span class="dim-label">768</span>
-            <span class="dim-rule"></span>
-            <span class="dim-arrow-right"></span>
-          </div>
+    document.querySelectorAll('.preview').forEach(button => {
+      const project = button.closest('article');
+      const name = project.querySelector('h3').textContent;
+      button.setAttribute('aria-label', 'Preview ' + name);
+      button.onclick = () => {
+        $('#project-title').textContent = name;
+        $('dialog img').src = `assets/project-${project.id}.webp`;
+        $('dialog img').alt = name + ' website screenshot';
+        dialog.showModal();
+      };
+    });
+    dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+    let copyTimer;
+    $('#copy').onclick = async () => {
+      const text = $('#copy span');
+      clearTimeout(copyTimer);
+      try {
+        await navigator.clipboard.writeText($('.email').textContent);
+        text.textContent = 'Copied!';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents($('.email'));
+        getSelection().removeAllRanges();
+        getSelection().addRange(range);
+        text.textContent = document.execCommand('copy') ? 'Copied!' : 'Email selected';
+      }
+      copyTimer = setTimeout(() => { text.textContent = 'Copy email'; }, 2200);
+    };
 
-          <!-- Blueprint signature hero stage -->
-          <div class="hero-stage" id="hero-stage">
-            <div class="hero-meta-top" aria-hidden="true">
-              <span class="mono-tag">FIG. 01 // SIGNATURE</span>
-              <span class="mono-tag stage-coords" id="stage-coords">760 × 320</span>
-            </div>
+    // Measure actual stops so wrapping, zoom and mobile browser chrome don't move the landmarks.
+    const stops = [...document.querySelectorAll('main > section:not(#work), article')];
+    const links = [...document.querySelectorAll('nav a')];
+    const onward = $('.scroll');
+    let offsets, progress = 0, current = -1;
+    function sync() {
+      const y = Math.max(0, scrollY);
+      let i = 0;
+      while (i < offsets.length - 2 && y >= offsets[i+1]) i++;
+      progress = i + Math.min(1, (y - offsets[i]) / (offsets[i+1] - offsets[i]));
+      const index = Math.round(progress);
+      if (current !== index) {
+        current = index;
+        const here = stops[index].closest('section');
+        for (const link of links) {
+          if (link.hash === '#' + here.id) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+        const end = index === stops.length - 1;
+        $('.bottom').classList.toggle('end', end);
+        onward.href = '#' + stops[end ? 0 : index + 1].id;
+        const label = end ? 'Back to top' : index ? 'Scroll down' : 'Scroll to explore';
+        onward.setAttribute('aria-label', label);
+        onward.querySelector('span').textContent = label;
+      }
+      invalidate();
+    }
+    function measure() {
+      offsets = stops.map(el => el.getBoundingClientRect().top + scrollY);
+      offsets[offsets.length-1] = document.documentElement.scrollHeight - innerHeight;
+      sync();
+    }
+    measure();
+    new ResizeObserver(measure).observe($('main'));
+    addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', measure);
+  </script>
+  <script>
+    function createCity(canvas, gl) {
+      const T = THREE;
+      const mobile = innerWidth < 760;
+      const renderer = new T.WebGLRenderer({canvas, context: gl});
+      const camera = new T.PerspectiveCamera(50, 1, .2, 98);
+      const city = new T.Scene();
+      let seed = 7719;
+      const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      const range = (a,b) => a + random() * (b-a);
+      const dark = () => +(root.dataset.theme === 'dark');
+      const uniforms = {
+        night: {value: dark()}, clock: {value: 0}, plaza: {value: 0},
+        pixelRatio: {value: 1}
+      };
 
-            <!-- Side height dimension (desktop) -->
-            <div class="dim-side" aria-hidden="true">
-              <span class="dim-v-rule"></span>
-              <span class="dim-label">320</span>
-              <span class="dim-v-rule"></span>
-            </div>
+      // Bake a facade atlas once. R stores reflected sky and the opposite skyline,
+      // G and B store independently lit warm and cool office windows.
+      function facades() {
+        const sheet = document.createElement('canvas');
+        sheet.width = sheet.height = 1024;
+        const ctx = sheet.getContext('2d');
+        const red = (r, a=1) => `rgba(${r},0,0,${a})`;
+        const grad = ctx.createLinearGradient(0,0,0,1024);
+        [130, 208, 252, 185, 97, 228].forEach((r,i) => grad.addColorStop(i/5, red(r)));
+        ctx.fillStyle = grad;
+        ctx.fillRect(0,0,1024,1024);
+        for (let i=0; i<52; i++) {
+          const x = range(0,1024);
+          const y = range(230,790);
+          const w = range(8,67);
+          ctx.fillStyle = red(range(28,151), range(.3,.85));
+          ctx.fillRect(x,y,w,1024-y);
+          ctx.fillStyle = red(245,.5);
+          ctx.fillRect(x,y,w*.25,1024-y);
+        }
+        for (let i=0; i<600; i++) {
+          const x = range(0,1024);
+          ctx.fillStyle = red(random() < .5 ? 0 : 255, range(.03,.29));
+          ctx.fillRect(x,0,range(.4,7),1024);
+        }
+        for (let y=0; y<1024; y+=16) {
+          ctx.fillStyle = red(12,.14);
+          ctx.fillRect(0,y,1024,1.5);
+          ctx.fillStyle = red(255,.26);
+          ctx.fillRect(0,y+2,1024,1);
+          const busy = random() > .88;
+          for (let x=0; x<1024; x+=8) {
+            ctx.fillStyle = red(45,random()*.1);
+            ctx.fillRect(x,y,7,16);
+            if (random() < (busy ? .39 : .065)) {
+              ctx.globalCompositeOperation = 'lighter';
+              ctx.fillStyle = random() > .46 ? `rgba(0,255,0,${range(.35,1)})` : `rgba(0,0,255,${range(.4,1)})`;
+              ctx.fillRect(x+1,y+4,6,range(3,10));
+              ctx.globalCompositeOperation = 'source-over';
+            }
+          }
+        }
+        const texture = new T.CanvasTexture(sheet);
+        texture.wrapS = texture.wrapT = T.RepeatWrapping;
+        return texture;
+      }
+      uniforms.facade = {value: facades()};
+      const common = `
+        uniform float night, plaza;
+        float sq(float x){return x*x;}
+        float line(float x, float width){
+          float d = max(fwidth(x),.00001);
+          return 1.0-smoothstep(width, width+d, abs(fract(x+.5)-.5));
+        }
+        vec3 haze(){
+          return mix(vec3(.934,.971,1.),vec3(.104,.208,.382),night);
+        }
+        vec3 lightColor(){
+          return mix(vec3(1.,.99,.95),vec3(.43,.74,1.),night);
+        }
+      `;
 
-            <div class="sig-wrap" id="sig-wrap">
-              <svg
-                class="sig-svg"
-                viewBox="0 0 760 320"
-                role="img"
-                aria-label="Raji calligraphic signature logo"
-              >
-                <defs>
-                  <!-- Centerline pen-stroke masks in natural handwriting order -->
-                  <mask id="sig-mask-r" maskUnits="userSpaceOnUse">
-                    <path
-                      class="sig-stroke sig-mask-r"
-                      pathLength="1"
-                      d="M 334 114 L 254 214 C 266 178 318 104 378 78 C 414 66 420 88 394 118 C 368 144 342 158 331 162 C 328 188 338 214 358 214 C 370 214 380 206 388 198"
-                      fill="none"
-                      stroke="#fff"
-                      stroke-width="26"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </mask>
-                  <mask id="sig-mask-a" maskUnits="userSpaceOnUse">
-                    <path
-                      class="sig-stroke sig-mask-a"
-                      pathLength="1"
-                      d="M 424 162 C 402 154 376 174 376 196 C 376 208 394 204 416 174 L 428 160 L 408 198 C 408 205 422 203 434 196"
-                      fill="none"
-                      stroke="#fff"
-                      stroke-width="22"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </mask>
-                  <mask id="sig-mask-j" maskUnits="userSpaceOnUse">
-                    <path
-                      class="sig-stroke sig-mask-j"
-                      pathLength="1"
-                      d="M 432 196 L 464 160 L 410 222 L 362 276 C 362 260 390 232 426 208 L 462 188"
-                      fill="none"
-                      stroke="#fff"
-                      stroke-width="22"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </mask>
-                  <mask id="sig-mask-i" maskUnits="userSpaceOnUse">
-                    <path
-                      class="sig-stroke sig-mask-i"
-                      pathLength="1"
-                      d="M 456 192 L 489 160 L 458 200 C 464 206 482 198 494 188"
-                      fill="none"
-                      stroke="#fff"
-                      stroke-width="20"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </mask>
-                </defs>
+      // Reconstruct the world ray, including camera pitch, for the infinite polished plaza.
+      const sky = new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+        uniforms, depthWrite: false,
+        vertexShader: `
+          varying vec3 ray;
+          void main(){
+            vec3 v = vec3(position.xy/vec2(projectionMatrix[0][0],projectionMatrix[1][1]),-1.);
+            ray = v * mat3(viewMatrix);
+            gl_Position = vec4(position.xy,1.,1.);
+          }`,
+        fragmentShader: common + `
+          varying vec3 ray;
+          void main(){
+            vec3 dir = normalize(ray);
+            float y = dir.y;
+            vec3 top = mix(vec3(.59,.755,.943),vec3(.006,.017,.046),night);
+            vec3 sky = mix(haze(),top,smoothstep(.0,.72,abs(y)));
+            sky += vec3(.03,.02,.017)*(1.-night)*exp(-sq(dir.x*2.));
+            vec2 sun = vec2(dir.x-mix(.26,-.09,plaza),abs(y)-mix(.135,.03,plaza));
+            float r = length(sun);
+            float light = .115*exp(-r*5.) + .48*exp(-r*24.) + .65*exp(-r*125.);
+            sky += lightColor()*light*mix(.65,.18+.6*plaza,night);
+            if(y<0.){
+              vec2 p = cameraPosition.xz - ray.xz*cameraPosition.y/ray.y;
+              float farFade = smoothstep(.018,.19,-y);
+              vec3 ground = mix(vec3(.51,.677,.85),vec3(.012,.032,.068),night);
+              sky = mix(sky,ground,farFade*.82);
+              float grid = line(p.x*.36,.001)+line(p.y*.36,.001);
+              sky += mix(vec3(.094),vec3(.034,.07,.1),night)*grid*farFade;
+              sky += lightColor()*light*.44;
+            }
+            gl_FragColor = vec4(sky,1.);
+          }`
+      }));
+      sky.frustumCulled = false;
+      sky.renderOrder = 2;
+      city.add(sky);
 
-                <!-- 1. Name "Raji" in authentic Herr Von Muellerhoff vector paths -->
-                <g class="sig-word" fill="currentColor">
-                  <path mask="url(#sig-mask-r)" d="M329.048 136.008 328.344 154.84Q330.104 157.128 333.976 157.128Q343.128 157.128 361.344 143.136Q379.56 129.144 394.256 111.456Q408.952 93.768 408.952 84.44000000000001Q408.952 77.224 399.272 77.224Q385.544 77.224 366.008 87.432Q346.472 97.64 327.288 113.56800000000001Q308.104 129.496 291.296 147.36Q274.488 165.224 264.01599999999996 182.38400000000001Q253.54399999999998 199.544 253.54399999999998 210.28Q253.54399999999998 211.688 254.776 211.688Q259.88 211.688 277.128 191.184Q294.376 170.68 310.304 147.712Q326.23199999999997 124.744 329.224 117.0Q329.752 115.768 330.28 115.768Q332.216 115.768 332.216 120.608Q332.216 125.44800000000001 331.336 126.68Q329.4 131.96 323.592 140.936Q310.03999999999996 162.232 285.13599999999997 188.10399999999998Q260.23199999999997 213.976 254.248 213.976Q251.432 213.976 251.432 210.28Q251.432 196.552 267.976 173.232Q284.52 149.912 307.488 128.352Q330.456 106.792 356.592 90.952Q382.728 75.112 399.976 75.112Q414.76 75.112 414.76 85.67200000000001Q414.76 93.944 405.608 106.88Q396.456 119.816 383.608 131.608Q370.76 143.4 355.624 151.848Q340.488 160.296 329.576 160.296Q328.696 160.296 328.168 160.12Q329.928 212.216 345.24 212.216Q350.52 212.216 358.70399999999995 208.96Q366.888 205.704 372.52 202.36L378.152 199.016Q379.56 198.136 380.264 198.136Q380.96799999999996 198.136 380.96799999999996 198.752Q380.96799999999996 199.368 379.736 200.424Q377.272 202.008 373.4 204.472Q369.528 206.936 359.848 211.072Q350.168 215.208 343.92 215.208Q337.672 215.208 333.448 211.248Q329.224 207.288 327.11199999999997 200.424Q323.06399999999996 188.10399999999998 323.06399999999996 171.296Q323.06399999999996 154.488 325.08799999999997 144.808Q327.11199999999997 135.128 328.696 135.128Q329.048 135.128 329.048 136.008Z" />
-                  <path mask="url(#sig-mask-a)" d="M430.424 184.056 430.59999999999997 186.344Q402.264 205.176 396.104 205.176Q395.048 205.176 395.048 203.944Q395.048 200.248 397.864 193.38400000000001L398.74399999999997 190.92000000000002Q398.74399999999997 190.568 398.128 190.568Q397.512 190.568 387.832 197.608Q378.328 204.648 375.424 204.648Q372.52 204.648 372.52 199.368Q372.52 184.76 389.152 170.856Q405.784 156.952 429.192 156.952Q431.304 156.952 431.304 158.712Q431.304 160.472 414.76 179.216Q398.216 197.96 398.216 201.832Q398.216 202.536 399.272 202.536Q400.328 202.536 408.248 197.96Q416.168 193.38400000000001 423.20799999999997 188.808Z M402.44 184.232Q405.43199999999996 181.94400000000002 414.0559999999999 172.08800000000002Q422.67999999999995 162.232 422.67999999999995 160.648Q422.67999999999995 159.94400000000002 421.272 159.94400000000002Q413.176 159.94400000000002 402.43999999999994 167.424Q391.70399999999995 174.904 384.22399999999993 184.40800000000002Q376.74399999999997 193.912 376.74399999999997 199.72Q376.74399999999997 200.776 377.79999999999995 200.776Q378.856 200.776 381.23199999999997 199.45600000000002Q383.608 198.136 387.03999999999996 195.76Q390.472 193.38400000000001 392.936 191.624Q401.38399999999996 185.288 402.44 184.232Z" />
-                  <path mask="url(#sig-mask-j)" d="M362.664 272.76Q362.664 274.872 364.248 274.872Q367.064 274.872 410.888 219.784Q362.664 254.456 362.664 272.76Z M428.488 187.752 427.96 185.64Q429.016 184.936 431.392 183.264Q433.768 181.592 437.816 178.864Q441.864 176.136 446.352 172.088Q450.84 168.04 454.79999999999995 163.112Q458.76 158.184 459.64 157.216Q460.52 156.248 464.216 156.248Q467.912 156.248 467.912 158.008Q467.912 158.536 467.55999999999995 158.888Q467.20799999999997 159.24 466.24 160.38400000000001Q465.272 161.52800000000002 463.072 164.168Q460.872 166.808 458.056 170.152L432.36 202.888Q435.88 200.776 447.32 193.736L462.808 184.056L462.984 186.344Q456.12 190.744 448.552 195.32L428.136 207.992Q394.344 250.232 375.336 268.888Q366.008 278.03999999999996 363.016 278.03999999999996Q361.432 278.03999999999996 360.464 276.71999999999997Q359.496 275.4 359.496 273.99199999999996Q359.496 251.816 415.64 213.8Q418.808 209.928 422.592 205.088Q426.376 200.248 428.84 197.168Q431.304 194.088 433.24 191.8Q435.176 189.512 442.74399999999997 179.128L436.408 182.824Q432.18399999999997 185.288 428.488 187.752Z" />
-                  <path mask="url(#sig-mask-i)" d="M456.12 202.008Q458.05600000000004 197.608 471.696 181.94400000000002Q485.336 166.28 492.37600000000003 159.24Q493.432 157.832 493.432 157.216Q493.432 156.6 492.024 156.424L487.976 156.072Q486.56800000000004 156.072 485.336 157.48000000000002Q473.36800000000005 169.624 462.72 183.96800000000002Q452.072 198.312 452.072 201.744Q452.072 205.176 454.184 205.176Q457.0 205.176 465.624 200.512Q474.24800000000005 195.848 481.464 191.096L488.68 186.344L488.504 184.056Q460.168 202.712 457.0 202.712Q456.12 202.712 456.12 202.008Z" />
-                  <!-- 2. Dots over j and i -->
-                  <path class="sig-dot sig-dot-j" d="M472.312 146.392Q469.32 146.392 469.32 143.664Q469.32 140.936 471.96000000000004 138.472Q474.6 136.008 476.448 136.008Q478.296 136.008 479.264 137.06400000000002Q480.23199999999997 138.12 480.23199999999997 139.52800000000002Q480.23199999999997 140.936 477.768 143.664Q475.304 146.392 472.312 146.392Z" />
-                  <path class="sig-dot sig-dot-i" d="M500.648 146.392Q497.656 146.392 497.656 143.664Q497.656 140.936 500.29600000000005 138.472Q502.93600000000004 136.008 504.784 136.008Q506.632 136.008 507.6 137.06400000000002Q508.56800000000004 138.12 508.56800000000004 139.52800000000002Q508.56800000000004 140.936 506.10400000000004 143.664Q503.64000000000004 146.392 500.648 146.392Z" />
-                </g>
+      const shapes = [];
+      const dummy = new T.Object3D();
+      function block(x,z,w,d,h,angle,base=0,mark=0,tilt=0) {
+        dummy.position.set(x,base+h*.5,z);
+        dummy.rotation.set(tilt,angle,tilt*.62);
+        dummy.scale.set(w,h,d);
+        dummy.updateMatrix();
+        shapes.push({matrix: dummy.matrix.clone(), tint: [random(),mark,tilt ? 1 : 0]});
+      }
+      function tower(x,z,w,d,h,angle=0,style=0,mark=0) {
+        block(x,z,w,d,h,angle,0,mark);
+        if (style===1) {
+          block(x,z,w*.76,d*.76,h*.12,angle,h);
+          block(x,z,w*.47,d*.47,h*.04,angle,h*1.12);
+        } else if (style===2) {
+          block(x,z,w*1.018,d*1.018,.09,angle,h-.58);
+          block(x,z,w*1.018,d*1.018,.06,angle,h-.78);
+          block(x,z,w*1.018,d*1.018,.12,angle,h*.48);
+        } else if (style===3) {
+          block(x+w*.26,z,w*.48,d*1.05,h*.11,angle,h);
+        }
+        if(h>6) block(x,z,w+.46,d+.46,.27,angle);
+      }
+      // The first silhouettes frame the name. The avenue beyond them is seeded.
+      [
+        [-9.9,-11,3.6,4,7.3,-.22,2], [-13.9,-20,5.1,4.9,12.7,-.18,0],
+        [-9.5,-16.7,3.5,3.1,6.5,-.38,0], [-12.3,-27,4.5,4.3,8.6,-.22,3],
+        [-8.4,-25,2.7,2.8,4.8,-.12,2], [-11,-36,4.2,4,6.5,-.24,0],
+        [-7.8,-33,2.4,3,4,-.09,0], [-7,-41,2.6,2.4,5.5,-.45,0],
+        [10.5,-12,4.9,4.4,7.65,.32,0], [14.8,-23.6,5,5.2,14.3,.24,2],
+        [10.4,-18,3.8,3.6,7.1,.17,0], [10.9,-26.5,3.1,4,9,.28,0],
+        [8.5,-22,3.2,3,4.4,.14,0], [9.3,-33.1,4,3.8,6.6,.13,2],
+        [7.9,-39,2.8,3.6,4.5,.2,0], [12.7,-40,3.3,4.2,9.3,.19,1]
+      ].forEach(args => tower(...args));
+      for (let side of [-1,1]) {
+        for (let row=0; row<(mobile ? 3 : 6); row++) {
+          for (let i=0; i<45; i++) {
+            const z = -12-i*7 + range(-1,1);
+            if (z > -45 && row<2 || z < -214 && z > -268 && row < 3) continue;
+            if (side===1 && row<2 && z < -59 && z > -171) continue;
+            const x = 8.5 + row*6.8 + range(-1,1);
+            let h = range(3,18) + row*.85;
+            if(z>-85) h = Math.min(h,3+x*range(.32,.63));
+            if(z<-258) h *= .65;
+            tower(side*x,z,range(2,5.3),range(2.5,5.2),h,side*range(-.13,.46),i%4);
+          }
+        }
+        for (let i=0;i<98;i++) {
+          const z = -8-i*2.8;
+          if (z < -220 && z > -265) continue;
+          block(side*range(5.8,6.5),z,range(.4,1.4),range(1,2.7),range(.13,1.5),side*.04);
+        }
+      }
+      const sites = [-76,-105,-134,-163];
+      sites.forEach((z,i) => {
+        tower(9.6,z,8.2,6.2,[15.6,17,14.8,16][i],-.16,[0,2,1,3][i],i+1);
+        tower(14.7,z-8,4.6,5,range(10,21),.17,0);
+        tower(9,z-11,4.4,4,range(5,9),.25,2);
+        tower(13,z+9,4,4,6,.3,3);
+      });
+      for (let i=0;i<34;i++) {
+        const x = (i%2 ? 1 : -1)*range(5.5,13);
+        const size = range(.09,.52);
+        block(x,range(-216,-51),size,size,size,random()*2,range(4,17),0,range(.15,.9));
+      }
+      block(-6.2,-18,.44,.44,.44,.7,10.9,0,.45);
+      block(-6.9,-23,.23,.23,.23,.36,5.9,0,.51);
+      block(5.6,-15,.23,.23,.23,.5,8.4,0,.55);
+      block(6.1,-22,.55,.55,.55,.8,5.5,0,.36);
+      shapes.sort((a,b)=>b.matrix.elements[14]-a.matrix.elements[14]);
+      const box = new T.BoxGeometry();
+      const detail = new T.InstancedBufferAttribute(new Float32Array(shapes.length*3),3);
+      box.setAttribute('detail',detail);
+      const glass = new T.ShaderMaterial({
+        uniforms,
+        vertexShader: `
+          attribute vec3 detail;
+          varying vec3 normalW, world, data;
+          varying vec2 vUv, size;
+          void main(){
+            mat4 m = modelMatrix * instanceMatrix;
+            vec4 p = m*vec4(position,1.);
+            normalW = normalize(mat3(m)*normal);
+            world = p.xyz;
+            data = detail;
+            vUv = uv;
+            size = vec2(length(abs(normal.x)>.5 ? m[2].xyz : m[0].xyz),length(m[1].xyz));
+            gl_Position = projectionMatrix * viewMatrix * p;
+          }`,
+        fragmentShader: common + `
+          uniform sampler2D facade;
+          varying vec3 normalW, world, data;
+          varying vec2 vUv, size;
+          void main(){
+            vec3 view = cameraPosition-world;
+            float dist = length(view);
+            view /= dist;
+            float seed = data.x;
+            float facing = max(dot(view,normalW),0.);
+            float fresnel = pow(1.-facing,3.);
+            vec3 ref = reflect(-view, normalW);
+            float side = smoothstep(.1,.93,abs(normalW.x));
+            float height = abs(world.y);
+            vec2 metres = vUv*size;
+            vec2 uv = metres*vec2(.083,.065)+vec2(seed+ref.x*.13,ref.y*.09);
+            vec3 map = texture2D(facade,uv).rgb;
+            float lit = mix(.03,.61,side)+seed*.25;
+            float horizon = exp(-sq((height-3.5)*.31));
+            float tint = lit*.47+map.r*.61+horizon*.1;
+            vec3 day = mix(vec3(.014,.159,.34), vec3(.935,.985,1.),tint);
+            vec3 dusk = mix(vec3(.001,.006,.022),vec3(.118,.33,.58),tint*tint*.65);
+            vec3 col = mix(day,dusk,night);
+            float slats = line(metres.x*5.,.021);
+            float seam = line(metres.y*2.5,.008);
+            float beams = line(metres.x*(seed>.5 ? 1. : .65),.009);
+            float detailFade = 1.-smoothstep(24.,63.,dist);
+            col += ((slats*.067 + beams*.075 - seam*.08)*detailFade)*mix(vec3(1.),vec3(.14,.27,.45),night);
+            col += night*(map.g*vec3(1.,.82,.56)+map.b*vec3(.58,.85,1.))*(1.4-side*.58);
+            vec2 border = min(vUv,1.-vUv)*size;
+            float edge = min(border.x,border.y);
+            float rim = 1.-smoothstep(.005,.021+fwidth(edge),edge);
+            float bevel = exp(-edge*16.);
+            float streak = exp(-abs(ref.x+.32)*24.)*.41;
+            col += (fresnel*.16 + rim*.48 + bevel*.18 + streak)*mix(vec3(1.),vec3(.29,.68,1.)*(.28+seed*.8),night);
+            if(abs(normalW.y)>.9) col = mix(vec3(.94,.98,1.),vec3(.065,.124,.214),night) + rim*.14;
+            if(data.z>.5) col += (rim*.6 + side*.04)*lightColor();
+            float fog = 1.-exp(-sq(max(0.,dist-11.)*.029));
+            fog = max(fog, .24*exp(-height*.63));
+            vec3 mist = haze() + vec3(.028,.019,.012)*(1.-night);
+            col = mix(col, mist, fog);
+            if(world.y<0.){
+              float fade = 1.-exp(-height*.24);
+              vec2 p = cameraPosition.xz-view.xz*cameraPosition.y/view.y;
+              float near = smoothstep(.018,.19,view.y);
+              vec3 floorColor = mix(vec3(.51,.677,.85),vec3(.012,.032,.068),night);
+              col = mix(col,mix(mist,floorColor,near),.21+fade*.61);
+              col += (line(p.x*.36,.001)+line(p.y*.36,.001))*lightColor()*.09*near;
+            }
+            gl_FragColor=vec4(col,1.);
+          }`
+      });
+      const buildings = new T.InstancedMesh(box,glass,shapes.length);
+      buildings.frustumCulled = false;
+      city.add(buildings);
+      const mirror = new T.InstancedMesh(box,glass,shapes.length);
+      mirror.instanceMatrix = buildings.instanceMatrix;
+      mirror.frustumCulled = false;
+      mirror.scale.y = -1;
+      city.add(mirror);
+      // Cull whole blocks before submitting either pass. Front-to-back order limits overdraw.
+      let lastSlice;
+      function slice(z) {
+        const slice = Math.floor(z/3)*3;
+        if (slice===lastSlice) return;
+        lastSlice = slice;
+        let n = 0;
+        for(const shape of shapes) {
+          const distance = slice-shape.matrix.elements[14];
+          if (distance>90) break;
+          if (distance<-8 || Math.abs(shape.matrix.elements[12])>distance*1.6+12) continue;
+          buildings.setMatrixAt(n,shape.matrix);
+          detail.array.set(shape.tint,3*n++);
+        }
+        buildings.count = mirror.count = n;
+        buildings.instanceMatrix.needsUpdate = detail.needsUpdate = true;
+      }
 
-                <!-- 3. Huge thin oval loop swash sweeping around and above the name -->
-                <path
-                  class="sig-stroke sig-swash"
-                  pathLength="1"
-                  d="M 244 224 C 158 238 118 188 156 122 C 200 46 352 24 494 46 C 594 62 636 116 604 166 C 584 196 544 212 508 216"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.35"
-                  stroke-linecap="round"
-                />
+      // A translucent number is laminated onto each project's real, rotated front face.
+      const numbers = document.createElement('canvas');
+      numbers.width = 2048;
+      numbers.height = 512;
+      const ink = numbers.getContext('2d');
+      const atlas = new T.CanvasTexture(numbers);
+      document.fonts.load('300 320px Jakarta').then(() => {
+        ink.font = '300 320px Jakarta';
+        ink.fillStyle = 'white';
+        ink.textAlign = 'center';
+        ink.textBaseline = 'middle';
+        sites.forEach((_,i)=>ink.fillText('0'+(i+1),256+i*512,248));
+        atlas.needsUpdate = true;
+        invalidate();
+      });
+      const labels = sites.map((z,i) => {
+        const geo = new T.PlaneGeometry(7,7);
+        const uv = geo.attributes.uv;
+        for (let v=0;v<uv.count;v++) uv.setX(v,(uv.getX(v)+i)/4);
+        const label = new T.Mesh(geo,new T.MeshBasicMaterial({transparent:true,map:atlas,depthWrite:false}));
+        label.position.set(9.6+Math.sin(-.16)*3.13,9,z+Math.cos(-.16)*3.13);
+        label.rotation.y = -.16;
+        city.add(label);
+        return label;
+      });
 
-                <!-- 4. Long, slightly rising horizontal line cutting through the lower third -->
-                <path
-                  class="sig-stroke sig-strike"
-                  pathLength="1"
-                  d="M 106 212 L 626 196"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.45"
-                  stroke-linecap="round"
-                />
+      // Camera-facing light in the mist, plus a shallow horizontal diffraction streak.
+      const glow = new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({
+        transparent:true, depthWrite:false, depthTest:false, uniforms,
+        blending:T.AdditiveBlending,
+        vertexShader: `
+          varying vec2 v;
+          uniform float plaza;
+          void main(){
+            vec4 p = viewMatrix*vec4(cameraPosition+vec3(mix(4.4,-2.,plaza),mix(1.5,.4,plaza),-25.),1.);
+            v = position.xy;
+            p.xy += v*vec2(24.,13.);
+            gl_Position = projectionMatrix*p;
+          }`,
+        fragmentShader: common+`
+          varying vec2 v;
+          void main(){
+            vec2 p = v*vec2(1.8,1.);
+            float r = length(p);
+            float disc = 1.-smoothstep(.022,.025,r);
+            float halo = exp(-r*10.)*.57+exp(-r*36.)*.94;
+            float ray = exp(-abs(p.y)*160.-abs(p.x)*7.);
+            float glow = (halo+disc+ray*.38)*(.72+plaza*.47);
+            gl_FragColor = vec4(lightColor(),glow*mix(.82,.56,night));
+          }`
+      }));
+      glow.frustumCulled = false;
+      glow.renderOrder = 3;
+      city.add(glow);
 
-                <!-- 5. Two small dots at the right end of the horizontal line -->
-                <circle class="sig-dot sig-end-dot-1" cx="639" cy="195.6" r="1.85" fill="currentColor" />
-                <circle class="sig-dot sig-end-dot-2" cx="649" cy="195.3" r="1.85" fill="currentColor" />
-              </svg>
-            </div>
-          </div>
+      const dust = new T.BufferGeometry();
+      const points = [];
+      for(let i=0; i<(mobile ? 500 : 1800); i++) points.push(range(-16,16),range(.5,19),range(-273,-4));
+      dust.setAttribute('position',new T.Float32BufferAttribute(points,3));
+      city.add(new T.Points(dust,new T.ShaderMaterial({
+        transparent:true, depthWrite:false, uniforms,
+        vertexShader: `
+          uniform float clock, pixelRatio;
+          varying float visibility;
+          void main(){
+            vec3 p = position;
+            p.xy += vec2(sin(clock*.26 + p.z),cos(clock*.35 + p.x))*.36;
+            vec4 v = viewMatrix * vec4(p,1.);
+            gl_Position = projectionMatrix*v;
+            gl_PointSize = pixelRatio*clamp(85./-v.z,2.,9.);
+            visibility = (1.-smoothstep(10.,49.,-v.z))*smoothstep(.4,4.,-v.z);
+          }`,
+        fragmentShader: `
+          varying float visibility;
+          void main(){
+            float d = length(gl_PointCoord-.5);
+            gl_FragColor = vec4(.93,.98,1.,(1.-smoothstep(.03,.5,d))*visibility);
+          }`
+      })));
 
-          <!-- Identity strip -->
-          <div class="identity-strip hero-stagger-identity">
-            <div class="identity-main">
-              <div class="identity-title-row">
-                <h1 id="hero-name">Ayatullah Raji</h1>
-              </div>
-              <p class="identity-subtitle">
-                Developer · AI video creator (bremvids) · Illustrator
-              </p>
-            </div>
-            <div class="identity-cta">
-              <a class="btn btn-primary" href="mailto:bremchevy@gmail.com">
-                Email me <span class="arrow-ne" aria-hidden="true">↗</span>
-              </a>
-              <a
-                class="btn btn-secondary"
-                href="assets/raji-ayatullah-cv.pdf"
-                download="raji-ayatullah-cv.pdf"
-              >
-                Download CV <span class="arrow-down" aria-hidden="true">↓</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Spec-sheet facts grid -->
-          <div class="facts-grid" aria-label="Profile details">
-            <div class="fact-row" style="--fact-i: 0">
-              <span class="fact-index" aria-hidden="true">01</span>
-              <span class="fact-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3l-2 10"
-                    stroke="currentColor"
-                    stroke-width="1.3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </span>
-              <span class="fact-text">
-                Developer at
-                <a href="https://zynra.studio" target="_blank" rel="noopener noreferrer"
-                  >Zynra Studio</a
-                >
-                · Main developer of
-                <a href="https://spacel.app/" target="_blank" rel="noopener noreferrer"
-                  >Spacel.app</a
-                >
-              </span>
-            </div>
-
-            <div class="fact-row" style="--fact-i: 1">
-              <span class="fact-index" aria-hidden="true">02</span>
-              <span class="fact-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <rect
-                    x="2"
-                    y="3.5"
-                    width="12"
-                    height="9"
-                    rx="1.5"
-                    stroke="currentColor"
-                    stroke-width="1.3"
-                  />
-                  <path d="M6.8 6.2 10.2 8l-3.4 1.8V6.2Z" fill="currentColor" />
-                </svg>
-              </span>
-              <span class="fact-text">AI video creator (bremvids) &amp; illustrator</span>
-            </div>
-
-            <div class="fact-row" style="--fact-i: 2">
-              <span class="fact-index" aria-hidden="true">03</span>
-              <span class="fact-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M8 14s4.5-3.8 4.5-7.5a4.5 4.5 0 1 0-9 0C3.5 10.2 8 14 8 14Z"
-                    stroke="currentColor"
-                    stroke-width="1.3"
-                    stroke-linejoin="round"
-                  />
-                  <circle cx="8" cy="6.5" r="1.4" stroke="currentColor" stroke-width="1.3" />
-                </svg>
-              </span>
-              <span class="fact-text">Osogbo, Nigeria — working worldwide</span>
-            </div>
-
-            <div class="fact-row" style="--fact-i: 3">
-              <span class="fact-index" aria-hidden="true">04</span>
-              <span class="fact-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <rect
-                    x="2"
-                    y="3.5"
-                    width="12"
-                    height="9"
-                    rx="1.5"
-                    stroke="currentColor"
-                    stroke-width="1.3"
-                  />
-                  <path
-                    d="M2.5 4.5 8 8.7l5.5-4.2"
-                    stroke="currentColor"
-                    stroke-width="1.3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </span>
-              <span class="fact-text fact-inline-action">
-                <a href="mailto:bremchevy@gmail.com">bremchevy@gmail.com</a>
-                <button
-                  type="button"
-                  class="copy-chip"
-                  data-copy="bremchevy@gmail.com"
-                  aria-label="Copy email address"
-                >
-                  Copy
-                </button>
-              </span>
-            </div>
-
-            <div class="fact-row" style="--fact-i: 4">
-              <span class="fact-index" aria-hidden="true">05</span>
-              <span class="fact-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M6.2 12.6c-2.8.8-2.8-1.4-3.9-1.7M10.1 13.8v-2.2a1.9 1.9 0 0 0-.5-1.5c1.8-.2 3.7-.9 3.7-4a3.1 3.1 0 0 0-.8-2.1 2.9 2.9 0 0 0-.1-2.1s-.7-.2-2.2.8a7.6 7.6 0 0 0-4 0c-1.5-1-2.2-.8-2.2-.8a2.9 2.9 0 0 0-.1 2.1 3.1 3.1 0 0 0-.8 2.1c0 3.1 1.9 3.8 3.7 4a1.9 1.9 0 0 0-.5 1.5v2.2"
-                    stroke="currentColor"
-                    stroke-width="1.25"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </span>
-              <span class="fact-text">
-                <a
-                  href="https://github.com/bremchevy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >github.com/bremchevy</a
-                >
-              </span>
-            </div>
-
-            <div class="fact-row" style="--fact-i: 5">
-              <span class="fact-index" aria-hidden="true">06</span>
-              <span class="fact-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M4 2.5h5.2L12.5 5.8v7.7H4V2.5Z"
-                    stroke="currentColor"
-                    stroke-width="1.3"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M9 2.5v3.5h3.5M6 8.5h4M6 10.8h2.5"
-                    stroke="currentColor"
-                    stroke-width="1.2"
-                    stroke-linecap="round"
-                  />
-                </svg>
-              </span>
-              <span class="fact-text">
-                <a
-                  href="assets/raji-ayatullah-cv.pdf"
-                  download="raji-ayatullah-cv.pdf"
-                  >Download CV (PDF)</a
-                >
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- HATCHED DIVIDER -->
-      <div class="hatch-divider" data-reveal="hatch" aria-hidden="true">
-        <div class="sheet-column hatch-inner">
-          <span class="hatch-dim">32</span>
-        </div>
-      </div>
-
-      <!-- ABOUT -->
-      <section class="sheet-band" id="about" aria-labelledby="about-heading">
-        <div class="sheet-column section-column" data-reveal="section">
-          <span class="corner-tick tl" aria-hidden="true"></span>
-          <span class="corner-tick tr" aria-hidden="true"></span>
-
-          <div class="section-head">
-            <span class="section-index">01</span>
-            <h2 id="about-heading">About</h2>
-            <span class="section-meta">OVERVIEW</span>
-          </div>
-
-          <div class="about-body" data-reveal="item">
-            <div class="about-margin" aria-hidden="true">
-              <span>NOTE // BIO</span>
-              <span class="about-margin-rule"></span>
-              <span>REV. 01</span>
-            </div>
-            <p>
-              I am Ayatullah Raji — a developer at
-              <a class="draw-link" href="https://zynra.studio" target="_blank" rel="noopener noreferrer"
-                >Zynra Studio</a
-              >
-              and one of the main developers of
-              <a class="draw-link" href="https://spacel.app/" target="_blank" rel="noopener noreferrer"
-                >Spacel.app</a
-              >, where I built and maintain the iOS app, Android app, and website.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- HATCHED DIVIDER -->
-      <div class="hatch-divider" data-reveal="hatch" aria-hidden="true">
-        <div class="sheet-column hatch-inner">
-          <span class="hatch-dim">32</span>
-        </div>
-      </div>
-
-      <!-- SELECTED WORK -->
-      <section class="sheet-band" id="work" aria-labelledby="work-heading">
-        <div class="sheet-column section-column" data-reveal="section">
-          <span class="corner-tick tl" aria-hidden="true"></span>
-          <span class="corner-tick tr" aria-hidden="true"></span>
-
-          <div class="section-head">
-            <span class="section-index">02</span>
-            <h2 id="work-heading">Selected Work</h2>
-            <span class="section-meta">04 PROJECTS</span>
-          </div>
-
-          <ol class="work-list">
-            <li class="work-item" data-reveal="item">
-              <a
-                class="work-thumb-link"
-                href="https://spacel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                tabindex="-1"
-                aria-hidden="true"
-              >
-                <img
-                  src="assets/project-spacel.webp"
-                  alt="Spacel workspace marketplace preview"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="thumb-overlay">
-                  <span class="thumb-bracket tl"></span>
-                  <span class="thumb-bracket tr"></span>
-                  <span class="thumb-bracket bl"></span>
-                  <span class="thumb-bracket br"></span>
-                  <span class="thumb-spec">FIG. 02.1 · 16:10</span>
-                </span>
-              </a>
-              <div class="work-content">
-                <div class="work-header">
-                  <span class="work-num">01</span>
-                  <h3>
-                    <a href="https://spacel.app/" target="_blank" rel="noopener noreferrer"
-                      >Spacel</a
-                    >
-                  </h3>
-                  <span class="work-spec-meta" aria-hidden="true">iOS · ANDROID · WEB</span>
-                </div>
-                <p class="work-desc">
-                  One of the main developers — developed the iOS and Android apps
-                  and the website, building and maintaining features across the
-                  product.
-                </p>
-                <div class="work-footer">
-                  <ul class="tag-list" aria-label="Scope">
-                    <li>iOS</li>
-                    <li>Android</li>
-                    <li>Web</li>
-                  </ul>
-                  <div class="work-links">
-                    <a
-                      class="spec-btn spec-btn-live"
-                      href="https://spacel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      ><span class="spec-btn-dot" aria-hidden="true"></span>Live
-                      <span class="arrow-ne" aria-hidden="true">↗</span></a
-                    >
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="work-item" data-reveal="item">
-              <a
-                class="work-thumb-link"
-                href="https://pulse-fitness-tracker-dun.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                tabindex="-1"
-                aria-hidden="true"
-              >
-                <img
-                  src="assets/project-pulse.webp"
-                  alt="Pulse fitness tracker preview"
-                  width="960"
-                  height="600"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="thumb-overlay">
-                  <span class="thumb-bracket tl"></span>
-                  <span class="thumb-bracket tr"></span>
-                  <span class="thumb-bracket bl"></span>
-                  <span class="thumb-bracket br"></span>
-                  <span class="thumb-spec">FIG. 02.2 · 16:10</span>
-                </span>
-              </a>
-              <div class="work-content">
-                <div class="work-header">
-                  <span class="work-num">02</span>
-                  <h3>
-                    <a
-                      href="https://pulse-fitness-tracker-dun.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Pulse — Fitness Tracker</a
-                    >
-                  </h3>
-                  <span class="work-spec-meta" aria-hidden="true">WEB APP</span>
-                </div>
-                <p class="work-desc">
-                  A fitness tracker for logging workouts and following your
-                  training progress.
-                </p>
-                <div class="work-footer">
-                  <ul class="tag-list" aria-label="Scope">
-                    <li>Fitness</li>
-                    <li>Web app</li>
-                  </ul>
-                  <div class="work-links">
-                    <a
-                      class="spec-btn spec-btn-live"
-                      href="https://pulse-fitness-tracker-dun.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      ><span class="spec-btn-dot" aria-hidden="true"></span>Live
-                      <span class="arrow-ne" aria-hidden="true">↗</span></a
-                    >
-                    <a
-                      class="spec-btn"
-                      href="https://github.com/bremchevy/pulse-fitness-tracker"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >GitHub <span class="arrow-ne" aria-hidden="true">↗</span></a
-                    >
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="work-item" data-reveal="item">
-              <a
-                class="work-thumb-link"
-                href="https://nomad-eats-food-discovery.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                tabindex="-1"
-                aria-hidden="true"
-              >
-                <img
-                  src="assets/project-nomad-eats.webp"
-                  alt="Nomad Eats food discovery preview"
-                  width="960"
-                  height="600"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="thumb-overlay">
-                  <span class="thumb-bracket tl"></span>
-                  <span class="thumb-bracket tr"></span>
-                  <span class="thumb-bracket bl"></span>
-                  <span class="thumb-bracket br"></span>
-                  <span class="thumb-spec">FIG. 02.3 · 16:10</span>
-                </span>
-              </a>
-              <div class="work-content">
-                <div class="work-header">
-                  <span class="work-num">03</span>
-                  <h3>
-                    <a
-                      href="https://nomad-eats-food-discovery.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Nomad Eats — Food Discovery</a
-                    >
-                  </h3>
-                  <span class="work-spec-meta" aria-hidden="true">WEB APP</span>
-                </div>
-                <p class="work-desc">
-                  A food discovery app for finding restaurants and dishes worth
-                  travelling for.
-                </p>
-                <div class="work-footer">
-                  <ul class="tag-list" aria-label="Scope">
-                    <li>Food discovery</li>
-                    <li>Web app</li>
-                  </ul>
-                  <div class="work-links">
-                    <a
-                      class="spec-btn spec-btn-live"
-                      href="https://nomad-eats-food-discovery.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      ><span class="spec-btn-dot" aria-hidden="true"></span>Live
-                      <span class="arrow-ne" aria-hidden="true">↗</span></a
-                    >
-                    <a
-                      class="spec-btn"
-                      href="https://github.com/bremchevy/nomad-eats-food-discovery"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >GitHub <span class="arrow-ne" aria-hidden="true">↗</span></a
-                    >
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="work-item" data-reveal="item">
-              <a
-                class="work-thumb-link"
-                href="https://mindgarden-study-planner.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                tabindex="-1"
-                aria-hidden="true"
-              >
-                <img
-                  src="assets/project-mindgarden.webp"
-                  alt="MindGarden AI study planner preview"
-                  width="960"
-                  height="600"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="thumb-overlay">
-                  <span class="thumb-bracket tl"></span>
-                  <span class="thumb-bracket tr"></span>
-                  <span class="thumb-bracket bl"></span>
-                  <span class="thumb-bracket br"></span>
-                  <span class="thumb-spec">FIG. 02.4 · 16:10</span>
-                </span>
-              </a>
-              <div class="work-content">
-                <div class="work-header">
-                  <span class="work-num">04</span>
-                  <h3>
-                    <a
-                      href="https://mindgarden-study-planner.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >MindGarden — AI Study Planner</a
-                    >
-                  </h3>
-                  <span class="work-spec-meta" aria-hidden="true">WEB APP</span>
-                </div>
-                <p class="work-desc">
-                  An AI study planner that organises study tasks, focus sessions
-                  and revision plans.
-                </p>
-                <div class="work-footer">
-                  <ul class="tag-list" aria-label="Scope">
-                    <li>AI</li>
-                    <li>Study planner</li>
-                  </ul>
-                  <div class="work-links">
-                    <a
-                      class="spec-btn spec-btn-live"
-                      href="https://mindgarden-study-planner.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      ><span class="spec-btn-dot" aria-hidden="true"></span>Live
-                      <span class="arrow-ne" aria-hidden="true">↗</span></a
-                    >
-                    <a
-                      class="spec-btn"
-                      href="https://github.com/bremchevy/mindgarden-study-planner"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >GitHub <span class="arrow-ne" aria-hidden="true">↗</span></a
-                    >
-                  </div>
-                </div>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- HATCHED DIVIDER -->
-      <div class="hatch-divider" data-reveal="hatch" aria-hidden="true">
-        <div class="sheet-column hatch-inner">
-          <span class="hatch-dim">32</span>
-        </div>
-      </div>
-
-      <!-- SERVICES -->
-      <section class="sheet-band" id="services" aria-labelledby="services-heading">
-        <div class="sheet-column section-column" data-reveal="section">
-          <span class="corner-tick tl" aria-hidden="true"></span>
-          <span class="corner-tick tr" aria-hidden="true"></span>
-
-          <div class="section-head">
-            <span class="section-index">03</span>
-            <h2 id="services-heading">Services</h2>
-            <span class="section-meta">CAPABILITIES</span>
-          </div>
-
-          <ul class="spec-rows">
-            <li class="spec-row" data-reveal="item">
-              <span class="spec-key">
-                <span class="service-num">01</span>
-                <span class="service-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path
-                      d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3l-2 10"
-                      stroke="currentColor"
-                      stroke-width="1.3"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-                <span class="service-name">Development</span>
-              </span>
-              <span class="spec-val"
-                >Web and mobile apps, MVPs, and AI-powered products built
-                end-to-end.</span
-              >
-            </li>
-            <li class="spec-row" data-reveal="item">
-              <span class="spec-key">
-                <span class="service-num">02</span>
-                <span class="service-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <rect
-                      x="2"
-                      y="3.5"
-                      width="12"
-                      height="9"
-                      rx="1.5"
-                      stroke="currentColor"
-                      stroke-width="1.3"
-                    />
-                    <path
-                      d="M6.8 6.2 10.2 8l-3.4 1.8V6.2Z"
-                      stroke="currentColor"
-                      stroke-width="1.1"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-                <span class="service-name">AI Video</span>
-              </span>
-              <span class="spec-val"
-                >Short-form and concept AI video creation under bremvids.</span
-              >
-            </li>
-            <li class="spec-row" data-reveal="item">
-              <span class="spec-key">
-                <span class="service-num">03</span>
-                <span class="service-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path
-                      d="M11.3 2.5 13.5 4.7 6 12.2l-3.2 1 1-3.2 7.5-7.5Z"
-                      stroke="currentColor"
-                      stroke-width="1.3"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="m9.6 4.2 2.2 2.2"
-                      stroke="currentColor"
-                      stroke-width="1.3"
-                      stroke-linecap="round"
-                    />
-                  </svg>
-                </span>
-                <span class="service-name">Illustration</span>
-              </span>
-              <span class="spec-val"
-                >Original digital illustration and visual direction for products
-                and stories.</span
-              >
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- HATCHED DIVIDER -->
-      <div class="hatch-divider" data-reveal="hatch" aria-hidden="true">
-        <div class="sheet-column hatch-inner">
-          <span class="hatch-dim">32</span>
-        </div>
-      </div>
-
-      <!-- PROCESS -->
-      <section class="sheet-band" id="process" aria-labelledby="process-heading">
-        <div class="sheet-column section-column" data-reveal="section">
-          <span class="corner-tick tl" aria-hidden="true"></span>
-          <span class="corner-tick tr" aria-hidden="true"></span>
-
-          <div class="section-head">
-            <span class="section-index">04</span>
-            <h2 id="process-heading">Process</h2>
-            <span class="section-meta">03 STEPS</span>
-          </div>
-
-          <div class="process-wrap" id="process-wrap">
-            <div class="process-track" aria-hidden="true">
-              <span class="process-track-fill" id="process-fill"></span>
-            </div>
-            <ol class="process-grid">
-              <li class="process-step" data-reveal="item">
-                <span class="step-node" aria-hidden="true">01</span>
-                <span class="step-code">STEP 01</span>
-                <h3>Send the brief</h3>
-                <p>
-                  Email bremchevy@gmail.com with what you want to build or create.
-                </p>
-              </li>
-              <li class="process-step" data-reveal="item">
-                <span class="step-node" aria-hidden="true">02</span>
-                <span class="step-code">STEP 02</span>
-                <h3>Build &amp; iterate</h3>
-                <p>
-                  Scope, implementation, and visual polish handled directly
-                  end-to-end.
-                </p>
-              </li>
-              <li class="process-step" data-reveal="item">
-                <span class="step-node" aria-hidden="true">03</span>
-                <span class="step-code">STEP 03</span>
-                <h3>Deliver</h3>
-                <p>Production-ready handoff with clean code and assets.</p>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <!-- HATCHED DIVIDER -->
-      <div class="hatch-divider" data-reveal="hatch" aria-hidden="true">
-        <div class="sheet-column hatch-inner">
-          <span class="hatch-dim">32</span>
-        </div>
-      </div>
-
-      <!-- CONTACT / CTA -->
-      <section class="sheet-band" id="contact" aria-labelledby="contact-heading">
-        <div class="sheet-column section-column contact-column" data-reveal="section">
-          <span class="corner-tick tl" aria-hidden="true"></span>
-          <span class="corner-tick tr" aria-hidden="true"></span>
-          <span class="corner-tick bl" aria-hidden="true"></span>
-          <span class="corner-tick br" aria-hidden="true"></span>
-
-          <div class="section-head">
-            <span class="section-index">05</span>
-            <h2 id="contact-heading">Contact</h2>
-            <span class="section-meta">DIRECT</span>
-          </div>
-
-          <div class="contact-body" data-reveal="item">
-            <p class="contact-lead">Have a project in mind?</p>
-            <p class="contact-sub">
-              Reach out directly for web or mobile development, AI video, or
-              illustration.
-            </p>
-            <a class="contact-email" href="mailto:bremchevy@gmail.com">
-              <span class="contact-email-text">bremchevy@gmail.com</span>
-              <span class="arrow-ne" aria-hidden="true">↗</span>
-            </a>
-            <div class="contact-actions">
-              <button
-                type="button"
-                class="btn btn-primary"
-                data-copy="bremchevy@gmail.com"
-              >
-                Copy email
-              </button>
-              <a
-                class="btn btn-secondary"
-                href="assets/raji-ayatullah-cv.pdf"
-                download="raji-ayatullah-cv.pdf"
-              >
-                Download CV <span class="arrow-down" aria-hidden="true">↓</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="sheet-column footer-inner">
-        <span>© 2026 Ayatullah Raji</span>
-        <div class="footer-links">
-          <a
-            href="https://github.com/bremchevy"
-            target="_blank"
-            rel="noopener noreferrer"
-            >GitHub <span class="arrow-ne" aria-hidden="true">↗</span></a
-          >
-          <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-        </div>
-      </div>
-    </footer>
-
-    <a class="back-to-top" id="back-to-top" href="#top" aria-label="Back to top">
-      <span class="back-to-top-arrow" aria-hidden="true">↑</span>
-      <span class="back-to-top-label" aria-hidden="true">TOP</span>
-    </a>
-
-    <div class="sr-only" aria-live="polite" id="live-status"></div>
-  </body>
+      // x, altitude, z, bearing, pitch. The camera never leaves the open central lane.
+      const keys = [
+        [0,4,0,0,.145], [1.9,2.7,-30,-.12,.22],
+        [-2,4,-54,.08,.18], [-.3,5.5,-83,.026,.12],
+        [-2.4,3.7,-112,.1,.19], [-1,4.5,-141,.05,.16],
+        [2,8,-176,.25,.04], [-2.1,2.9,-202,-.18,.24], [0,2,-233,0,.172]
+      ];
+      let px = 0, py = 0, mx = 0, my = 0;
+      let position = progress, frame = 0, last = 0, activeUntil = 0;
+      let visible = true, lost = false, scale = 1, fullDpr = 1;
+      const motion = () => !reduced.matches && !document.hidden && !dialog.open;
+      function resolution(dpr) {
+        uniforms.pixelRatio.value = dpr;
+        renderer.setDrawingBufferSize(innerWidth,innerHeight,dpr);
+      }
+      function resize() {
+        const aspect = innerWidth / innerHeight;
+        camera.aspect = Math.max(1.18,Math.min(aspect,1.98));
+        camera.fov = aspect < .8 ? 62 : 50;
+        camera.updateProjectionMatrix();
+        fullDpr = Math.min(devicePixelRatio,1.5);
+        resolution(fullDpr);
+        wake();
+      }
+      function render(now) {
+        frame = 0;
+        if (!visible || document.hidden || lost || dialog.open) return;
+        const dt = (now-last)/1000;
+        last = now;
+        const moving = motion();
+        const blend = 1-Math.exp(-dt*10);
+        const target = moving ? progress : 0;
+        position += (target-position)*(moving ? blend : 1);
+        px += (mx-px)*blend;
+        py += (my-py)*blend;
+        const night = uniforms.night;
+        night.value += (dark()-night.value)*(moving ? 1-Math.exp(-dt*6) : 1);
+        if (Math.abs(dark()-night.value)<.002) night.value = dark();
+        const i = Math.min(keys.length-2,Math.floor(position));
+        const t = position-i;
+        const [x,y,z,yaw,pitch] = keys[i].map((a,k) => {
+          const b = keys[i+1][k];
+          const s = k===2 ? t : t*t*(3-2*t);
+          return a+(b-a)*s;
+        });
+        const dx = moving ? px : 0, dy = moving ? py : 0;
+        camera.position.set(x+dx*.42,y-dy*.23,z);
+        camera.rotation.set(pitch-dy*.019,-yaw-dx*.028,0,'YXZ');
+        slice(z);
+        uniforms.plaza.value = Math.max(0,position-7);
+        uniforms.clock.value += moving ? Math.min(.1,dt) : 0;
+        labels.forEach((label,k) => {
+          label.material.opacity = Math.max(0,1-Math.abs(position-k-2)*1.45)*.94;
+          label.visible = label.material.opacity>0;
+        });
+        const traveling = moving && (Math.abs(target-position)>.0001 || night.value!==dark()
+          || Math.abs(mx-px)+Math.abs(my-py)>.002);
+        const animate = moving && (now < activeUntil || traveling);
+        // Back off only on sustained slow frames; always settle at full resolution.
+        if (now<activeUntil && dt>.04 && dt<1.5) scale = Math.max(.32, scale*.74);
+        const dpr = animate && scale<.9 ? fullDpr*scale : fullDpr;
+        if (uniforms.pixelRatio.value!==dpr) resolution(dpr);
+        renderer.render(city,camera);
+        if (animate) frame = requestAnimationFrame(render);
+      }
+      function wake() {
+        activeUntil = performance.now()+(scale<.9 ? 550 : 2300);
+        if (!frame && visible && !document.hidden && !dialog.open && !lost) frame = requestAnimationFrame(render);
+      }
+      invalidate = wake;
+      addEventListener('pointermove', e => {
+        if (!motion() || e.pointerType!=='mouse') return;
+        mx = e.clientX/innerWidth*2-1;
+        my = e.clientY/innerHeight*2-1;
+        wake();
+      },{passive:true});
+      addEventListener('resize',resize);
+      reduced.addEventListener('change',wake);
+      document.addEventListener('visibilitychange',wake);
+      dialog.addEventListener('close',wake);
+      new IntersectionObserver(([entry])=>{visible=entry.isIntersecting; wake();}).observe(canvas);
+      canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;canvas.style.opacity=0;});
+      canvas.addEventListener('webglcontextrestored',()=>{lost=false;canvas.style.opacity=1;wake();});
+      resize();
+    }
+    const canvas = $('#city');
+    try {
+      const options = {antialias:false, alpha:false};
+      const gl = canvas.getContext('webgl2',options) || canvas.getContext('webgl',options);
+      if (gl && window.THREE) createCity(canvas,gl);
+      else canvas.hidden = true;
+    } catch {
+      canvas.hidden = true;
+    }
+  </script>
+</body>
 </html>
