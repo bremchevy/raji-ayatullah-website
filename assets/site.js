@@ -63,9 +63,15 @@
         }, 1800);
       }
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(onCopied).catch(function () {});
-      } else {
+      function onCopyFailed() {
+        btn.textContent = "Copy failed";
+        announce("Could not copy email address");
+        window.setTimeout(function () {
+          btn.textContent = defaultLabel;
+        }, 1800);
+      }
+
+      function fallbackCopy() {
         var input = document.createElement("textarea");
         input.value = value;
         input.setAttribute("readonly", "");
@@ -73,11 +79,24 @@
         input.style.opacity = "0";
         document.body.appendChild(input);
         input.select();
+        var copied = false;
         try {
-          document.execCommand("copy");
-          onCopied();
-        } catch (e) {}
+          copied = Boolean(document.execCommand("copy"));
+        } catch (e) {
+          copied = false;
+        }
         document.body.removeChild(input);
+        if (copied) {
+          onCopied();
+        } else {
+          onCopyFailed();
+        }
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(onCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
       }
     });
   });
