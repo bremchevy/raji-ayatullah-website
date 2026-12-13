@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f8fd">
   <meta name="description" content="Ayatullah Raji, web app developer in Osogbo, Nigeria. Selected work, services and contact.">
   <title>Ayatullah Raji — Web App Developer</title>
   <link rel="icon" href="data:,">
@@ -39,6 +40,7 @@
       --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
       --script: Herr, cursive;
       --ease: cubic-bezier(.23, 1, .32, 1);
+      --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px; --space-5: 40px; --space-6: 48px;
       color-scheme: light;
     }
     :root[data-theme="dark"] {
@@ -53,7 +55,7 @@
     }
     * { box-sizing: border-box }
     html, body { margin: 0; overflow-x: clip }
-    html { background: var(--mist); scrollbar-width: thin; scrollbar-color: var(--glass) var(--mist) }
+    html { background: var(--mist); scrollbar-width: thin; scrollbar-color: var(--glass) var(--mist); -webkit-tap-highlight-color: transparent }
     body {
       font: 500 1rem/1.5 var(--type);
       word-spacing: .045em;
@@ -63,6 +65,7 @@
     }
     ::selection { color: var(--mist); background: var(--ink) }
     a, button { color: inherit; font: inherit; text-decoration: none; touch-action: manipulation }
+    button, .pill, .scroll, nav a { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
     button { background: none; border: none; padding: 0; cursor: pointer }
     a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px }
     main a, main button { scroll-margin-block: 20vh }
@@ -85,16 +88,16 @@
       position: fixed; inset-inline: var(--gutter);
       display: flex; justify-content: space-between; align-items: center;
     }
-    header { top: clamp(17px, 3.8vh, 48px); z-index: 2; height: 48px }
+    header { top: calc(clamp(17px, 3.8vh, 48px) + env(safe-area-inset-top, 0px)); z-index: 2; height: 48px }
     .signature { font: 400 64px/.9 var(--script); transform: rotate(-8deg); padding: 0 8px; margin-left: -8px; -webkit-text-stroke: .45px }
     nav, .controls, .actions, .info, .link, .pill, .theme, .availability, .location, .scroll, .step {
       display: flex; align-items: center;
     }
     nav, .scroll { position: absolute; left: 50%; transform: translateX(-50%) }
     nav { gap: clamp(24px, 3vw, 56px); font-size: 14px; font-weight: 550; letter-spacing: -.025em }
-    nav a, .link { padding-block: 12px; min-height: 44px; position: relative }
+    nav a, .link { padding: 12px 6px; min-height: 44px; position: relative }
     nav a::after, .link::after {
-      content: ""; position: absolute; inset: auto 0 8px; height: 1px;
+      content: ""; position: absolute; inset: auto 6px 8px; height: 1px;
       background: currentColor; transform: scaleX(0); transform-origin: left;
     }
     nav a[aria-current]::after { transform: scaleX(1) }
@@ -113,15 +116,16 @@
     [data-theme=dark] .theme::before { transform: translateX(42px) }
     #menu { display: none }
     .bottom {
-      bottom: clamp(22px, 4.4vh, 60px); font: 500 11px/1.65 var(--mono);
+      bottom: calc(clamp(22px, 4.4vh, 60px) + env(safe-area-inset-bottom, 0px)); font: 500 11px/1.65 var(--mono);
       letter-spacing: .055em; text-transform: uppercase;
+      text-shadow: 0 1px 12px color-mix(in srgb, var(--mist) 82%, transparent);
     }
     .availability { gap: 11px }
     .availability::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 13%, transparent) }
     .location { gap: 12px }
     .location svg { width: 24px; height: 24px; stroke-width: 1.2 }
     time { display: block; font-variant-numeric: tabular-nums }
-    .scroll { flex-direction: column; justify-content: center; gap: 10px; font-size: 10px; letter-spacing: .13em; min-width: 44px; min-height: 44px }
+    .scroll { flex-direction: column; justify-content: center; gap: 10px; font-size: 11px; letter-spacing: .12em; min-width: 44px; min-height: 44px }
     .scroll svg { width: 24px; height: 24px; stroke-width: 1.3 }
     .end .scroll svg { transform: rotate(180deg) }
     .end .availability, .coordinates { display: none }
@@ -138,7 +142,11 @@
     }
     h1 { font-size: clamp(54px, 7.25vw, 162px); font-weight: 270; word-spacing: .09em }
     #home { padding-bottom: calc(124px + 8vh) }
-    #home p { font-size: clamp(18px, 1.53vw, 30px); font-weight: 430; letter-spacing: -.038em; margin: 20px 0 38px }
+    #home::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: radial-gradient(ellipse 54% 39% at 50% 48%, color-mix(in srgb, var(--mist) 52%, transparent) 4%, transparent 72%);
+    }
+    #home p { font-size: clamp(18px, 1.53vw, 30px); font-weight: 430; letter-spacing: -.028em; margin: var(--space-3) 0 var(--space-5) }
     .pill {
       background: var(--ink); color: var(--mist);
       height: 52px; padding: 0 25px 0 27px; border-radius: 60px;
@@ -157,20 +165,20 @@
     .info { gap: 26px }
     #work { display: block; padding: 0; justify-items: stretch }
     #work h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-    .step { gap: 20px; margin-bottom: 22px }
+    .step { gap: 20px; margin-bottom: var(--space-3) }
     .step::before { content: ""; width: 40px; height: 1px; background: currentColor; order: 1 }
     .step span { order: 2 }
-    article p { font-size: 18px; margin-block: 18px 36px; letter-spacing: -.02em }
-    .actions { gap: 32px; font-size: 14px }
+    article p { font-size: 18px; margin-block: var(--space-2) var(--space-4); letter-spacing: -.018em }
+    .actions { gap: 16px 32px; flex-wrap: wrap; font-size: 14px }
     .link { gap: 10px }
     .link svg { width: 17px; height: 17px }
-    .stop h2.label { font-size: 13px; margin-bottom: 28px }
+    .stop h2.label { font-size: 13px; margin-bottom: var(--space-4) }
     .list { list-style: none; padding: 0; font-size: clamp(44px, 5.1vw, 100px); line-height: 1.35 }
     ol.list { counter-reset: process }
     ol.list li::before { counter-increment: process; content: '0' counter(process); font: 13px var(--mono); display: inline-block; vertical-align: middle; margin-right: 24px }
     #contact { gap: 24px }
     #contact h2 { font-size: clamp(24px, 2.1vw, 44px); font-weight: 420 }
-    .email { font-size: min(6.7vw, 142px); padding-bottom: .16em; letter-spacing: -.04em }
+    .email { display: inline-flex; align-items: center; min-height: 44px; font-size: min(6.7vw, 142px); padding-bottom: .16em; letter-spacing: -.04em }
     #contact .signature { font-size: clamp(78px, 8vw, 140px); margin-top: 24px }
     #contact::before {
       content: ""; position: absolute; inset: 0; z-index: -1;
@@ -199,6 +207,14 @@
         .pill:hover svg { transform: translateY(2px) }
         .pill svg { transition: transform .2s var(--ease) }
       }
+      html.reveal-ready .stop > *, html.reveal-ready #contact > * {
+        opacity: 0; transform: translateY(18px); filter: blur(5px);
+        transition: opacity .48s var(--ease), transform .48s var(--ease), filter .48s var(--ease);
+        transition-delay: calc(var(--reveal-index, 0)*55ms);
+      }
+      html.reveal-ready .stop > .in, html.reveal-ready #contact > .in { opacity: 1; transform: none; filter: blur(0) }
+      nav { transition: opacity .22s var(--ease), transform .22s var(--ease), visibility 0s .22s }
+      header:has([aria-expanded=true]) nav { transition: opacity .24s var(--ease), transform .24s var(--ease), visibility 0s }
       @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
         @keyframes depart { to { opacity: 0 } }
         #home > *:not(:focus-visible) {
@@ -209,7 +225,7 @@
       }
     }
     @media (max-width: 760px) {
-      header { top: 18px }
+      header { top: calc(18px + env(safe-area-inset-top, 0px)) }
       .signature { font-size: 53px }
       .controls { gap: 12px; margin-right: -8px }
       #menu { display: grid }
@@ -218,30 +234,30 @@
       .theme { height: 44px; background: transparent; box-shadow: none }
       .theme::before { top: 6px }
       .theme::after { content: ""; position: absolute; inset: 2px 0; border-radius: 22px; border: 1px solid var(--line) }
-      nav { display: none; top: 64px; left: 0; right: 0; transform: none; padding: 6px; background: color-mix(in srgb, var(--mist) 88%, transparent); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 16px 48px rgb(3 26 49 / 16%) }
-      header:has([aria-expanded=true]) nav { display: grid; gap: 0; text-align: left; justify-items: stretch; font-size: 18px }
-      nav a { padding: 13px 16px; min-height: 0; border-radius: 14px }
+      nav { display: grid; top: 64px; left: 0; right: 0; transform: translateY(-8px) scale(.985); transform-origin: top right; padding: 6px; overflow: hidden; background: color-mix(in srgb, var(--mist) 74%, transparent); backdrop-filter: blur(24px) saturate(1.25); -webkit-backdrop-filter: blur(24px) saturate(1.25); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 18px 52px rgb(3 26 49 / 18%); opacity: 0; visibility: hidden; pointer-events: none }
+      header:has([aria-expanded=true]) nav { gap: 0; text-align: left; justify-items: stretch; font-size: 18px; opacity: 1; visibility: visible; transform: none; pointer-events: auto }
+      nav a { display: flex; align-items: center; padding: 0 18px; min-height: 48px; border-radius: 0 }
       nav a + a { border-top: 1px solid var(--line) }
       nav a::after { display: none }
-      .bottom { font-size: 9px; letter-spacing: .015em; bottom: 22px }
+      .bottom { font-size: 11px; letter-spacing: 0; bottom: 22px }
       .location svg, .scroll span { display: none }
       .availability { gap: 7px }
       .availability::before { width: 6px; height: 6px }
       .scroll { bottom: -7px }
       h1 { font-size: 11.5vw }
       #home { padding-bottom: calc(124px + 15vh) }
-      #home p { font-size: 17px; margin: 16px 0 28px }
+      #home p { font-size: 17px; margin: var(--space-2) 0 28px }
       .pill { height: 48px; gap: 17px; padding-inline: 23px; font-size: 13px }
       .stop { padding-inline: 7vw }
       .stop::before { background: radial-gradient(ellipse 95% 47% at 30% 50%, var(--mist) 5%, color-mix(in srgb, var(--mist) 78%, transparent) 50%, transparent 100%) }
       #about p { max-width: 21em; margin-block: 24px }
-      .info { flex-wrap: wrap; gap: 10px 24px; font-size: 10px }
+      .info { flex-wrap: wrap; gap: 10px 24px; font-size: 11px }
       .stop h2, .stop h3 { font-size: 13vw }
       .list { font-size: 10.6vw }
       #contact { gap: 18px }
       .email { font-weight: 420; font-size: 7.7vw }
       .actions { gap: 22px; font-size: 13px }
-      .step { gap: 12px; font-size: 10px }
+      .step { gap: 12px; font-size: 11px }
     }
     @media (max-height: 550px) {
       header { top: 10px }
@@ -341,7 +357,7 @@
   </footer>
   <dialog aria-labelledby="project-title">
     <form method="dialog"><strong id="project-title"></strong><button aria-label="Close preview"><svg aria-hidden="true"><use href="#x"/></svg></button></form>
-    <img alt="">
+    <img src="assets/project-spacel.webp" alt="" width="960" height="600" decoding="async" loading="lazy">
   </dialog>
   <script src="assets/lib/three.min.js"></script>
   <script>
@@ -365,6 +381,7 @@
     let invalidate = () => {};
     function setTheme(value) {
       root.dataset.theme = value;
+      document.querySelector('meta[name=theme-color]').content = value === 'dark' ? '#030812' : '#f2f8fd';
       theme.setAttribute('aria-pressed', value === 'dark');
       invalidate();
     }
@@ -419,6 +436,21 @@
       copyTimer = setTimeout(() => { text.textContent = 'Copy email'; }, 2200);
     };
 
+    // Reveal each settled section once. Elements remain fully visible when reduced motion is requested.
+    if (!reduced.matches) {
+      const revealItems = document.querySelectorAll('.stop > *, #contact > *');
+      revealItems.forEach((item, index) => item.style.setProperty('--reveal-index', index % 5));
+      root.classList.add('reveal-ready');
+      const revealObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      }, {rootMargin: '0px 0px -10%', threshold: .1});
+      revealItems.forEach(item => revealObserver.observe(item));
+    }
+
     // Measure actual stops so wrapping, zoom and mobile browser chrome don't move the landmarks.
     const stops = [...document.querySelectorAll('main > section:not(#work), article')];
     const links = [...document.querySelectorAll('nav a')];
@@ -472,65 +504,113 @@
         pixelRatio: {value: 1}
       };
 
-      // Bake a facade atlas once. R stores reflected sky and the opposite skyline,
-      // G and B store independently lit warm and cool office windows.
+      // Bake reflection and lighting atlases once. Reflections carry broad skyscraper
+      // shapes; window illumination stays separate so daylight glass never looks pre-lit.
       function facades() {
-        const sheet = document.createElement('canvas');
-        sheet.width = sheet.height = 1024;
-        const ctx = sheet.getContext('2d');
-        const red = (r, a=1) => `rgba(${r},0,0,${a})`;
-        const grad = ctx.createLinearGradient(0,0,0,1024);
-        [130, 208, 252, 185, 97, 228].forEach((r,i) => grad.addColorStop(i/5, red(r)));
-        ctx.fillStyle = grad;
-        ctx.fillRect(0,0,1024,1024);
-        for (let i=0; i<52; i++) {
-          const x = range(0,1024);
-          const y = range(230,790);
-          const w = range(8,67);
-          ctx.fillStyle = red(range(28,151), range(.3,.85));
-          ctx.fillRect(x,y,w,1024-y);
-          ctx.fillStyle = red(245,.5);
-          ctx.fillRect(x,y,w*.25,1024-y);
+        const make = () => {
+          const sheet = document.createElement('canvas');
+          sheet.width = sheet.height = 1024;
+          return [sheet, sheet.getContext('2d')];
+        };
+
+        const [reflectionSheet, reflection] = make();
+        const sky = reflection.createLinearGradient(0,0,0,1024);
+        sky.addColorStop(0,'#f3f9ff');
+        sky.addColorStop(.38,'#9dbdd7');
+        sky.addColorStop(.72,'#6685a1');
+        sky.addColorStop(1,'#405f78');
+        reflection.fillStyle = sky;
+        reflection.fillRect(0,0,1024,1024);
+
+        // Broad, soft reflected towers: large shapes rather than drawn wireframes.
+        for (let i=0; i<24; i++) {
+          const x = range(-90,1024), w = range(54,190), y = range(120,480);
+          const g = reflection.createLinearGradient(x,0,x+w,0);
+          const bright = random() > .46;
+          g.addColorStop(0,'rgba(255,255,255,0)');
+          g.addColorStop(.42,bright ? `rgba(238,248,255,${range(.06,.22)})` : `rgba(19,47,73,${range(.05,.17)})`);
+          g.addColorStop(1,'rgba(255,255,255,0)');
+          reflection.fillStyle = g;
+          reflection.fillRect(x,y,w,1024-y);
         }
-        for (let i=0; i<600; i++) {
-          const x = range(0,1024);
-          ctx.fillStyle = red(random() < .5 ? 0 : 255, range(.03,.29));
-          ctx.fillRect(x,0,range(.4,7),1024);
+        // Long horizontal cloud/sky bands keep reflections continuous across floors.
+        for (let y=0; y<1024; y+=range(42,105)) {
+          reflection.fillStyle = `rgba(255,255,255,${range(.025,.09)})`;
+          reflection.fillRect(0,y,1024,range(2,9));
         }
-        for (let y=0; y<1024; y+=16) {
-          ctx.fillStyle = red(12,.14);
-          ctx.fillRect(0,y,1024,1.5);
-          ctx.fillStyle = red(255,.26);
-          ctx.fillRect(0,y+2,1024,1);
-          const busy = random() > .88;
-          for (let x=0; x<1024; x+=8) {
-            ctx.fillStyle = red(45,random()*.1);
-            ctx.fillRect(x,y,7,16);
-            if (random() < (busy ? .39 : .065)) {
-              ctx.globalCompositeOperation = 'lighter';
-              ctx.fillStyle = random() > .46 ? `rgba(0,255,0,${range(.35,1)})` : `rgba(0,0,255,${range(.4,1)})`;
-              ctx.fillRect(x+1,y+4,6,range(3,10));
-              ctx.globalCompositeOperation = 'source-over';
-            }
+        // One restrained sun streak instead of a uniform white facade.
+        const sunX = 650;
+        const sun = reflection.createLinearGradient(sunX-120,0,sunX+120,0);
+        sun.addColorStop(0,'rgba(255,255,255,0)');
+        sun.addColorStop(.5,'rgba(255,252,238,.24)');
+        sun.addColorStop(1,'rgba(255,255,255,0)');
+        reflection.fillStyle = sun;
+        reflection.fillRect(sunX-120,0,240,1024);
+        for (let i=0; i<1800; i++) {
+          const v = Math.floor(range(105,235));
+          reflection.fillStyle = `rgba(${v},${v+8},${Math.min(255,v+20)},${range(.018,.065)})`;
+          reflection.fillRect(range(0,1024),range(0,1024),range(1,4),range(8,70));
+        }
+
+        const [windowSheet, windows] = make();
+        windows.clearRect(0,0,1024,1024);
+        // Sixteen columns by sixteen floors. Mapped to 24m × 57.6m in the shader,
+        // each pane is realistically office-sized instead of a dense wire grid.
+        const cell = 64;
+        for (let row=0; row<16; row++) {
+          const floorDensity = random() < .18 ? range(.48,.72) : range(.07,.3);
+          for (let col=0; col<16; col++) {
+            const x = col*cell, y = row*cell;
+            // Unlit panes remain present in alpha, giving the daylight shader real window geometry.
+            windows.fillStyle = 'rgba(5,13,24,.26)';
+            windows.fillRect(x+11,y+18,42,29);
+            if (random() > floorDensity) continue;
+            const warm = random() > .24;
+            const alpha = range(.48,1);
+            windows.shadowBlur = 12;
+            windows.shadowColor = warm ? 'rgba(255,190,115,.58)' : 'rgba(145,205,255,.46)';
+            windows.fillStyle = warm ? `rgba(255,190,115,${alpha*.86})` : `rgba(145,205,255,${alpha*.68})`;
+            windows.fillRect(x+11,y+18,42,29);
+            windows.shadowBlur = 0;
+            windows.fillStyle = warm ? `rgba(255,226,184,${alpha*.58})` : `rgba(213,238,255,${alpha*.36})`;
+            windows.fillRect(x+15,y+21,34,23);
+            windows.fillStyle = 'rgba(0,0,0,.32)';
+            windows.fillRect(x+31,y+18,2,29);
+            windows.fillRect(x+11,y+31,42,2);
+            if (random() > .55) windows.fillRect(x+20,y+18,1,29);
           }
         }
-        const texture = new T.CanvasTexture(sheet);
-        texture.wrapS = texture.wrapT = T.RepeatWrapping;
-        return texture;
+
+        const reflectionTexture = new T.CanvasTexture(reflectionSheet);
+        const windowTexture = new T.CanvasTexture(windowSheet);
+        for (const texture of [reflectionTexture,windowTexture]) {
+          texture.wrapS = texture.wrapT = T.RepeatWrapping;
+          texture.minFilter = T.LinearMipmapLinearFilter;
+          texture.magFilter = T.LinearFilter;
+        }
+        return {reflection: reflectionTexture, windows: windowTexture};
       }
-      uniforms.facade = {value: facades()};
+
+      const facadeMaps = facades();
+      uniforms.reflectionMap = {value: facadeMaps.reflection};
+      uniforms.windowMap = {value: facadeMaps.windows};
       const common = `
-        uniform float night, plaza;
+        uniform float night, plaza, clock;
         float sq(float x){return x*x;}
         float line(float x, float width){
           float d = max(fwidth(x),.00001);
           return 1.0-smoothstep(width, width+d, abs(fract(x+.5)-.5));
         }
+        float hash21(vec2 p){
+          p = fract(p*vec2(234.34,435.345));
+          p += dot(p,p+34.23);
+          return fract(p.x*p.y);
+        }
         vec3 haze(){
-          return mix(vec3(.934,.971,1.),vec3(.104,.208,.382),night);
+          return mix(vec3(.79,.885,.955),vec3(.035,.078,.142),night);
         }
         vec3 lightColor(){
-          return mix(vec3(1.,.99,.95),vec3(.43,.74,1.),night);
+          return mix(vec3(1.,.985,.93),vec3(.52,.73,1.),night);
         }
       `;
 
@@ -549,21 +629,30 @@
           void main(){
             vec3 dir = normalize(ray);
             float y = dir.y;
-            vec3 top = mix(vec3(.59,.755,.943),vec3(.006,.017,.046),night);
-            vec3 sky = mix(haze(),top,smoothstep(.0,.72,abs(y)));
-            sky += vec3(.03,.02,.017)*(1.-night)*exp(-sq(dir.x*2.));
-            vec2 sun = vec2(dir.x-mix(.26,-.09,plaza),abs(y)-mix(.135,.03,plaza));
+            vec3 top = mix(vec3(.39,.6,.855),vec3(.004,.012,.034),night);
+            vec3 sky = mix(haze(),top,smoothstep(.02,.76,max(y,0.)));
+            sky += vec3(.025,.018,.012)*(1.-night)*exp(-sq((dir.x-.22)*2.7));
+            vec2 sun = vec2(dir.x-mix(.34,-.09,plaza),abs(y)-mix(.17,.035,plaza));
             float r = length(sun);
-            float light = .115*exp(-r*5.) + .48*exp(-r*24.) + .65*exp(-r*125.);
-            sky += lightColor()*light*mix(.65,.18+.6*plaza,night);
+            float light = .045*exp(-r*4.2) + .17*exp(-r*22.) + .34*exp(-r*115.);
+            sky += lightColor()*light*mix(.54,.13+.42*plaza,night);
+
+            // Sparse high-altitude stars, cell-hashed so they never crawl or form constellations of dust.
+            vec2 starUv = vec2(atan(dir.x,dir.z)*38.,y*115.);
+            vec2 cell = floor(starUv);
+            vec2 centre = fract(starUv)-.5;
+            float star = step(.9965,hash21(cell));
+            float twinkle = .62+.38*sin(clock*.7+hash21(cell+19.)*6.283);
+            sky += vec3(.72,.84,1.)*star*(1.-smoothstep(.01,.08,length(centre)))*twinkle*night*smoothstep(.12,.42,y)*.55;
+
             if(y<0.){
               vec2 p = cameraPosition.xz - ray.xz*cameraPosition.y/ray.y;
               float farFade = smoothstep(.018,.19,-y);
-              vec3 ground = mix(vec3(.51,.677,.85),vec3(.012,.032,.068),night);
-              sky = mix(sky,ground,farFade*.82);
-              float grid = line(p.x*.36,.001)+line(p.y*.36,.001);
-              sky += mix(vec3(.094),vec3(.034,.07,.1),night)*grid*farFade;
-              sky += lightColor()*light*.44;
+              vec3 ground = mix(vec3(.36,.525,.705),vec3(.008,.022,.047),night);
+              sky = mix(sky,ground,farFade*.88);
+              float grid = line(p.x*.36,.0008)+line(p.y*.36,.0008);
+              sky += mix(vec3(.026,.038,.048),vec3(.011,.028,.045),night)*grid*farFade;
+              sky += lightColor()*light*.22;
             }
             gl_FragColor = vec4(sky,1.);
           }`
@@ -662,7 +751,7 @@
             gl_Position = projectionMatrix * viewMatrix * p;
           }`,
         fragmentShader: common + `
-          uniform sampler2D facade;
+          uniform sampler2D reflectionMap, windowMap;
           varying vec3 normalW, world, data;
           varying vec2 vUv, size;
           void main(){
@@ -671,45 +760,85 @@
             view /= dist;
             float seed = data.x;
             float facing = max(dot(view,normalW),0.);
-            float fresnel = pow(1.-facing,3.);
+            float fresnelTerm = 1.-facing;
+            fresnelTerm *= fresnelTerm;
+            float fresnel = fresnelTerm*fresnelTerm;
             vec3 ref = reflect(-view, normalW);
             float side = smoothstep(.1,.93,abs(normalW.x));
+            float roof = step(.9,abs(normalW.y));
             float height = abs(world.y);
             vec2 metres = vUv*size;
-            vec2 uv = metres*vec2(.083,.065)+vec2(seed+ref.x*.13,ref.y*.09);
-            vec3 map = texture2D(facade,uv).rgb;
-            float lit = mix(.03,.61,side)+seed*.25;
-            float horizon = exp(-sq((height-3.5)*.31));
-            float tint = lit*.47+map.r*.61+horizon*.1;
-            vec3 day = mix(vec3(.014,.159,.34), vec3(.935,.985,1.),tint);
-            vec3 dusk = mix(vec3(.001,.006,.022),vec3(.118,.33,.58),tint*tint*.65);
+
+            // One atlas spans 16m × 48m. Seeded offsets keep neighbouring towers distinct.
+            vec2 uv = metres*vec2(.0625,.020833)+vec2(seed*7.13+ref.x*.045,seed*3.71+ref.y*.035);
+            vec3 reflected = texture2D(reflectionMap,uv).rgb;
+            vec4 windows = vec4(0.);
+            if(world.y>0. || night>.01) windows = texture2D(windowMap,uv);
+
+            vec3 sunDir = normalize(vec3(-.42,.68,.55));
+            float sunFacing = max(dot(normalW,sunDir),0.);
+            float shade = mix(.58,1.12,sunFacing);
+            vec3 blueGlass = mix(vec3(.075,.17,.255),vec3(.17,.32,.42),seed);
+            blueGlass = mix(blueGlass,vec3(.12,.285,.29),smoothstep(.58,.95,seed)*.38);
+            float reflectivity = clamp(.38+fresnel*.45+reflected.r*.24,0.,.88);
+            vec3 day = mix(blueGlass,reflected*vec3(.95,1.,1.06),reflectivity)*shade;
+            vec3 dusk = mix(vec3(.003,.01,.022),vec3(.018,.055,.092),reflected.r*.34+fresnel*.26+side*.06);
             vec3 col = mix(day,dusk,night);
-            float slats = line(metres.x*5.,.021);
-            float seam = line(metres.y*2.5,.008);
-            float beams = line(metres.x*(seed>.5 ? 1. : .65),.009);
-            float detailFade = 1.-smoothstep(24.,63.,dist);
-            col += ((slats*.067 + beams*.075 - seam*.08)*detailFade)*mix(vec3(1.),vec3(.14,.27,.45),night);
-            col += night*(map.g*vec3(1.,.82,.56)+map.b*vec3(.58,.85,1.))*(1.4-side*.58);
-            vec2 border = min(vUv,1.-vUv)*size;
-            float edge = min(border.x,border.y);
-            float rim = 1.-smoothstep(.005,.021+fwidth(edge),edge);
-            float bevel = exp(-edge*16.);
-            float streak = exp(-abs(ref.x+.32)*24.)*.41;
-            col += (fresnel*.16 + rim*.48 + bevel*.18 + streak)*mix(vec3(1.),vec3(.29,.68,1.)*(.28+seed*.8),night);
-            if(abs(normalW.y)>.9) col = mix(vec3(.94,.98,1.),vec3(.065,.124,.214),night) + rim*.14;
-            if(data.z>.5) col += (rim*.6 + side*.04)*lightColor();
-            float fog = 1.-exp(-sq(max(0.,dist-11.)*.029));
-            fog = max(fog, .24*exp(-height*.63));
-            vec3 mist = haze() + vec3(.028,.019,.012)*(1.-night);
-            col = mix(col, mist, fog);
+            col = mix(col,vec3(.035,.085,.145),windows.a*(1.-night)*.17*(1.-reflectivity*.45));
+            col += windows.rgb*windows.a*night*(1.02+seed*.24)*(.82+side*.24);
+
+            // Reflections are deliberately rougher and cheaper than the real facades: keep
+            // color, windows, fog and plaza diffusion, but skip pane/rim micro-detail.
             if(world.y<0.){
+              float fog = 1.-exp(-sq(max(0.,dist-10.)*.027));
+              fog = max(fog,.15*exp(-height*.58));
+              vec3 mist = haze()+vec3(.018,.012,.006)*(1.-night);
+              col = mix(col,mist,fog);
               float fade = 1.-exp(-height*.24);
               vec2 p = cameraPosition.xz-view.xz*cameraPosition.y/view.y;
               float near = smoothstep(.018,.19,view.y);
-              vec3 floorColor = mix(vec3(.51,.677,.85),vec3(.012,.032,.068),night);
-              col = mix(col,mix(mist,floorColor,near),.21+fade*.61);
-              col += (line(p.x*.36,.001)+line(p.y*.36,.001))*lightColor()*.09*near;
+              vec3 floorColor = mix(vec3(.36,.525,.705),vec3(.008,.022,.047),night);
+              col = mix(col,mix(mist,floorColor,near),.27+fade*.53);
+              col += (line(p.x*.36,.0008)+line(p.y*.36,.0008))*lightColor()*.018*near;
+              gl_FragColor=vec4(col,1.);
+              return;
             }
+
+            // Architectural-scale mullions and floor slabs. They darken the glass instead of
+            // drawing the white cartoon lattice that flat shader cities often get.
+            float mullion = line(metres.x,.018);
+            float structure = line(metres.x/5.,.009);
+            float slab = line(metres.y/3.,.014);
+            float detailFade = 1.-smoothstep(22.,58.,dist);
+            vec3 aluminium = mix(vec3(.10,.18,.25),vec3(.58,.71,.8),sunFacing);
+            float panelVariation = .88+hash21(floor(vec2(metres.x,metres.y/3.))+seed*31.)*.22;
+            col *= mix(panelVariation,1.,roof);
+            float mullionAmount = (mullion*.17+structure*.14+slab*.22)*detailFade*(1.-night*.76);
+            col = mix(col,aluminium,clamp(mullionAmount,0.,.34));
+            col *= 1.-slab*detailFade*.045*(1.-night*.55);
+
+            // Real lit interiors at night: warm dominant windows with occasional cool displays.
+            // Baked contact darkness near the plaza gives every tower a plausible footprint.
+            float baseAo = mix(.64,1.,smoothstep(.08,4.2,height));
+            col *= mix(baseAo,1.,roof);
+
+            vec2 border = min(vUv,1.-vUv)*size;
+            float edge = min(border.x,border.y);
+            float rim = 1.-smoothstep(.004,.018+fwidth(edge),edge);
+            float bevel = exp(-edge*15.);
+            float streak = exp(-abs(ref.x+.32)*24.)*.2;
+            vec3 rimColor = mix(vec3(.72,.86,.96),vec3(.23,.48,.78),night);
+            col += (fresnel*.085+rim*.12+bevel*.035+streak)*rimColor*mix(1.,.42,night);
+            if(roof>.5) {
+              vec3 roofDay = mix(vec3(.34,.43,.5),vec3(.62,.7,.75),sunFacing);
+              col = mix(roofDay,vec3(.009,.02,.034),night)+rim*.045;
+            }
+            if(data.z>.5) col += (rim*.32+side*.025)*lightColor();
+
+            float fog = 1.-exp(-sq(max(0.,dist-10.)*.027));
+            fog = max(fog,.15*exp(-height*.58));
+            vec3 mist = haze()+vec3(.018,.012,.006)*(1.-night);
+            col = mix(col,mist,fog);
             gl_FragColor=vec4(col,1.);
           }`
       });
@@ -730,7 +859,7 @@
         let n = 0;
         for(const shape of shapes) {
           const distance = slice-shape.matrix.elements[14];
-          if (distance>90) break;
+          if (distance>78) break;
           if (distance<-8 || Math.abs(shape.matrix.elements[12])>distance*1.6+12) continue;
           buildings.setMatrixAt(n,shape.matrix);
           detail.array.set(shape.tint,3*n++);
@@ -786,7 +915,7 @@
             float disc = 1.-smoothstep(.022,.025,r);
             float halo = exp(-r*10.)*.57+exp(-r*36.)*.94;
             float ray = exp(-abs(p.y)*160.-abs(p.x)*7.);
-            float glow = (halo+disc+ray*.38)*(.72+plaza*.47);
+            float glow = (halo*.58+disc*mix(.16,.52,night)+ray*.19)*(.58+plaza*.34);
             gl_FragColor = vec4(lightColor(),glow*mix(.82,.56,night));
           }`
       }));
@@ -794,9 +923,46 @@
       glow.renderOrder = 3;
       city.add(glow);
 
+      // Small avenue luminaires. They are additive points rather than geometry, so the
+      // night street gains depth without adding draw-call or vertex cost.
+      const lampGeometry = new T.BufferGeometry();
+      const lampPositions = [];
+      for (let z=-7; z>-272; z-=6.5) {
+        for (const side of [-1,1]) lampPositions.push(side*4.85,.16,z+range(-.5,.5));
+      }
+      lampGeometry.setAttribute('position',new T.Float32BufferAttribute(lampPositions,3));
+      const lamps = new T.Points(lampGeometry,new T.ShaderMaterial({
+        transparent:true, depthWrite:false, uniforms,
+        blending:T.AdditiveBlending,
+        vertexShader: `
+          uniform float pixelRatio;
+          varying float visibility, warm;
+          void main(){
+            vec4 v = viewMatrix*vec4(position,1.);
+            gl_Position = projectionMatrix*v;
+            gl_PointSize = pixelRatio*clamp(170./-v.z,3.5,18.);
+            visibility = (1.-smoothstep(18.,82.,-v.z))*smoothstep(2.,7.,-v.z);
+            warm = fract(position.z*.371);
+          }`,
+        fragmentShader: `
+          uniform float night;
+          varying float visibility, warm;
+          void main(){
+            vec2 p = gl_PointCoord-.5;
+            float d = length(p);
+            float core = 1.-smoothstep(.02,.16,d);
+            float halo = 1.-smoothstep(.12,.5,d);
+            vec3 color = mix(vec3(1.,.61,.27),vec3(.54,.77,1.),step(.82,warm));
+            float alpha = (core*.9+halo*.27)*visibility*night;
+            gl_FragColor = vec4(color,alpha);
+          }`
+      }));
+      lamps.frustumCulled = false;
+      city.add(lamps);
+
       const dust = new T.BufferGeometry();
       const points = [];
-      for(let i=0; i<(mobile ? 500 : 1800); i++) points.push(range(-16,16),range(.5,19),range(-273,-4));
+      for(let i=0; i<(mobile ? 240 : 760); i++) points.push(range(-16,16),range(.5,19),range(-273,-4));
       dust.setAttribute('position',new T.Float32BufferAttribute(points,3));
       city.add(new T.Points(dust,new T.ShaderMaterial({
         transparent:true, depthWrite:false, uniforms,
@@ -808,14 +974,14 @@
             p.xy += vec2(sin(clock*.26 + p.z),cos(clock*.35 + p.x))*.36;
             vec4 v = viewMatrix * vec4(p,1.);
             gl_Position = projectionMatrix*v;
-            gl_PointSize = pixelRatio*clamp(85./-v.z,2.,9.);
+            gl_PointSize = pixelRatio*clamp(62./-v.z,1.4,5.5);
             visibility = (1.-smoothstep(10.,49.,-v.z))*smoothstep(.4,4.,-v.z);
           }`,
         fragmentShader: `
           varying float visibility;
           void main(){
             float d = length(gl_PointCoord-.5);
-            gl_FragColor = vec4(.93,.98,1.,(1.-smoothstep(.03,.5,d))*visibility);
+            gl_FragColor = vec4(.9,.96,1.,(1.-smoothstep(.03,.5,d))*visibility*.34);
           }`
       })));
 
@@ -839,7 +1005,7 @@
         camera.aspect = Math.max(1.18,Math.min(aspect,1.98));
         camera.fov = aspect < .8 ? 62 : 50;
         camera.updateProjectionMatrix();
-        fullDpr = Math.min(devicePixelRatio,1.5);
+        fullDpr = Math.min(devicePixelRatio,innerWidth<760 ? 1.25 : 1.5);
         resolution(fullDpr);
         wake();
       }
@@ -849,7 +1015,7 @@
         const dt = (now-last)/1000;
         last = now;
         const moving = motion();
-        const blend = 1-Math.exp(-dt*10);
+        const blend = 1-Math.exp(-dt*7.4);
         const target = moving ? progress : 0;
         position += (target-position)*(moving ? blend : 1);
         px += (mx-px)*blend;
@@ -874,13 +1040,18 @@
           label.material.opacity = Math.max(0,1-Math.abs(position-k-2)*1.45)*.94;
           label.visible = label.material.opacity>0;
         });
-        const traveling = moving && (Math.abs(target-position)>.0001 || night.value!==dark()
+        const traveling = moving && (Math.abs(target-position)>.0004 || night.value!==dark()
           || Math.abs(mx-px)+Math.abs(my-py)>.002);
-        const animate = moving && (now < activeUntil || traveling);
-        // Back off only on sustained slow frames; always settle at full resolution.
-        if (now<activeUntil && dt>.04 && dt<1.5) scale = Math.max(.32, scale*.74);
-        const dpr = animate && scale<.9 ? fullDpr*scale : fullDpr;
-        if (uniforms.pixelRatio.value!==dpr) resolution(dpr);
+        const animate = moving && (now < activeUntil || traveling || scale<.995);
+        // Back off on sustained slow frames, then recover gradually on fast ones.
+        // Hysteresis avoids expensive canvas resizing oscillation during a scroll gesture;
+        // once the gesture is truly settled, render one full-resolution frame again.
+        const settled = now>=activeUntil && !traveling;
+        if (settled) scale = 1;
+        else if (now<activeUntil && dt>.04 && dt<1.5) scale = Math.max(.3, scale*.72);
+        else if (dt<.024) scale = Math.min(1, scale*1.04);
+        const dpr = fullDpr*scale;
+        if (Math.abs(uniforms.pixelRatio.value-dpr)>.025) resolution(dpr);
         renderer.render(city,camera);
         if (animate) frame = requestAnimationFrame(render);
       }
@@ -906,7 +1077,7 @@
     }
     const canvas = $('#city');
     try {
-      const options = {antialias:false, alpha:false};
+      const options = {antialias:false, alpha:false, powerPreference:'high-performance'};
       const gl = canvas.getContext('webgl2',options) || canvas.getContext('webgl',options);
       if (gl && window.THREE) createCity(canvas,gl);
       else canvas.hidden = true;
