@@ -12,6 +12,7 @@
       content="Ayatullah Raji — Developer at Zynra Studio, core developer of Spacel.app, AI video creator (bremvids), and illustrator."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ayatullah Raji" />
     <meta property="og:url" content="https://ayatullahraji.loc.cc/" />
     <meta
       property="og:title"
@@ -25,6 +26,10 @@
       property="og:image"
       content="https://ayatullahraji.loc.cc/assets/social-preview.png"
     />
+    <meta
+      property="og:image:alt"
+      content="Ayatullah Raji — Portfolio specification sheet"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
@@ -37,6 +42,10 @@
     <meta
       name="twitter:image"
       content="https://ayatullahraji.loc.cc/assets/social-preview.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Ayatullah Raji — Portfolio specification sheet"
     />
     <link
       rel="preload"
@@ -56,6 +65,12 @@
           document.documentElement.setAttribute("data-theme", theme);
           var meta = document.getElementById("meta-theme-color");
           if (meta) meta.setAttribute("content", theme === "dark" ? "#0d0f13" : "#f9f9f7");
+          var reduceMotion =
+            window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (!reduceMotion) {
+            document.documentElement.classList.add("js-motion");
+          }
         } catch (e) {}
       })();
     </script>
@@ -127,7 +142,7 @@
             class="header-cv"
             href="assets/raji-ayatullah-cv.pdf"
             download="raji-ayatullah-cv.pdf"
-            >CV <span aria-hidden="true">↓</span></a
+            >CV <span class="arrow-down" aria-hidden="true">↓</span></a
           >
           <button
             type="button"
@@ -150,6 +165,18 @@
             </svg>
           </button>
         </div>
+      </div>
+      <nav class="mobile-nav" aria-label="Section links">
+        <div class="sheet-column mobile-nav-inner">
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+      <div class="scroll-progress-track" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scroll-progress"></div>
       </div>
     </header>
 
@@ -175,6 +202,7 @@
           <div class="hero-stage" id="hero-stage">
             <div class="hero-meta-top" aria-hidden="true">
               <span class="mono-tag">FIG. 01 // SIGNATURE</span>
+              <span class="mono-tag stage-coords" id="stage-coords">760 × 320</span>
             </div>
 
             <!-- Side height dimension (desktop) -->
@@ -284,7 +312,7 @@
           </div>
 
           <!-- Identity strip -->
-          <div class="identity-strip">
+          <div class="identity-strip hero-stagger-identity">
             <div class="identity-main">
               <div class="identity-title-row">
                 <h1 id="hero-name">Ayatullah Raji</h1>
@@ -295,21 +323,22 @@
             </div>
             <div class="identity-cta">
               <a class="btn btn-primary" href="mailto:bremchevy@gmail.com">
-                Email me <span aria-hidden="true">↗</span>
+                Email me <span class="arrow-ne" aria-hidden="true">↗</span>
               </a>
               <a
                 class="btn btn-secondary"
                 href="assets/raji-ayatullah-cv.pdf"
                 download="raji-ayatullah-cv.pdf"
               >
-                Download CV <span aria-hidden="true">↓</span>
+                Download CV <span class="arrow-down" aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
 
           <!-- Spec-sheet facts grid -->
           <div class="facts-grid" aria-label="Profile details">
-            <div class="fact-row">
+            <div class="fact-row" style="--fact-i: 0">
+              <span class="fact-index" aria-hidden="true">01</span>
               <span class="fact-icon" aria-hidden="true">
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
                   <path
@@ -333,7 +362,8 @@
               </span>
             </div>
 
-            <div class="fact-row">
+            <div class="fact-row" style="--fact-i: 1">
+              <span class="fact-index" aria-hidden="true">02</span>
               <span class="fact-icon" aria-hidden="true">
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
                   <rect
@@ -351,7 +381,8 @@
               <span class="fact-text">AI video creator (bremvids) &amp; illustrator</span>
             </div>
 
-            <div class="fact-row">
+            <div class="fact-row" style="--fact-i: 2">
+              <span class="fact-index" aria-hidden="true">03</span>
               <span class="fact-icon" aria-hidden="true">
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
                   <path
@@ -366,7 +397,8 @@
               <span class="fact-text">Osogbo, Nigeria — working worldwide</span>
             </div>
 
-            <div class="fact-row">
+            <div class="fact-row" style="--fact-i: 3">
+              <span class="fact-index" aria-hidden="true">04</span>
               <span class="fact-icon" aria-hidden="true">
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
                   <rect
@@ -400,7 +432,8 @@
               </span>
             </div>
 
-            <div class="fact-row">
+            <div class="fact-row" style="--fact-i: 4">
+              <span class="fact-index" aria-hidden="true">05</span>
               <span class="fact-icon" aria-hidden="true">
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
                   <path
@@ -422,7 +455,8 @@
               </span>
             </div>
 
-            <div class="fact-row">
+            <div class="fact-row" style="--fact-i: 5">
+              <span class="fact-index" aria-hidden="true">06</span>
               <span class="fact-icon" aria-hidden="true">
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
                   <path
@@ -452,7 +486,7 @@
       </section>
 
       <!-- HATCHED DIVIDER -->
-      <div class="hatch-divider" aria-hidden="true">
+      <div class="hatch-divider" data-reveal="hatch" aria-hidden="true">
         <div class="sheet-column hatch-inner">
           <span class="hatch-dim">32</span>
         </div>
@@ -460,7 +494,7 @@
 
       <!-- ABOUT -->
       <section class="sheet-band" id="about" aria-labelledby="about-heading">
-        <div class="sheet-column section-column">
+        <div class="sheet-column section-column" data-reveal="section">
           <span class="corner-tick tl" aria-hidden="true"></span>
           <span class="corner-tick tr" aria-hidden="true"></span>
 
@@ -470,14 +504,19 @@
             <span class="section-meta">OVERVIEW</span>
           </div>
 
-          <div class="about-body">
+          <div class="about-body" data-reveal="item">
+            <div class="about-margin" aria-hidden="true">
+              <span>NOTE // BIO</span>
+              <span class="about-margin-rule"></span>
+              <span>REV. 01</span>
+            </div>
             <p>
               I am Ayatullah Raji — a developer at
-              <a href="https://zynra.studio" target="_blank" rel="noopener noreferrer"
+              <a class="draw-link" href="https://zynra.studio" target="_blank" rel="noopener noreferrer"
                 >Zynra Studio</a
               >
               and one of the main developers of
-              <a href="https://spacel.app/" target="_blank" rel="noopener noreferrer"
+              <a class="draw-link" href="https://spacel.app/" target="_blank" rel="noopener noreferrer"
                 >Spacel.app</a
               >, where I built and maintain the iOS app, Android app, and website.
             </p>
@@ -486,7 +525,7 @@
       </section>
 
       <!-- HATCHED DIVIDER -->
-      <div class="hatch-divider" aria-hidden="true">
+      <div class="hatch-divider" data-reveal="hatch" aria-hidden="true">
         <div class="sheet-column hatch-inner">
           <span class="hatch-dim">32</span>
         </div>
@@ -494,7 +533,7 @@
 
       <!-- SELECTED WORK -->
       <section class="sheet-band" id="work" aria-labelledby="work-heading">
-        <div class="sheet-column section-column">
+        <div class="sheet-column section-column" data-reveal="section">
           <span class="corner-tick tl" aria-hidden="true"></span>
           <span class="corner-tick tr" aria-hidden="true"></span>
 
@@ -505,7 +544,7 @@
           </div>
 
           <ol class="work-list">
-            <li class="work-item">
+            <li class="work-item" data-reveal="item">
               <a
                 class="work-thumb-link"
                 href="https://spacel.app/"
@@ -517,23 +556,28 @@
                 <img
                   src="assets/project-spacel.webp"
                   alt="Spacel workspace marketplace preview"
-                  width="960"
-                  height="600"
+                  width="1280"
+                  height="800"
                   loading="lazy"
                   decoding="async"
                 />
+                <span class="thumb-overlay">
+                  <span class="thumb-bracket tl"></span>
+                  <span class="thumb-bracket tr"></span>
+                  <span class="thumb-bracket bl"></span>
+                  <span class="thumb-bracket br"></span>
+                  <span class="thumb-spec">FIG. 02.1 · 16:10</span>
+                </span>
               </a>
               <div class="work-content">
                 <div class="work-header">
                   <span class="work-num">01</span>
                   <h3>
-                    <a
-                      href="https://spacel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <a href="https://spacel.app/" target="_blank" rel="noopener noreferrer"
                       >Spacel</a
                     >
                   </h3>
+                  <span class="work-spec-meta" aria-hidden="true">iOS · ANDROID · WEB</span>
                 </div>
                 <p class="work-desc">
                   One of the main developers — developed the iOS and Android apps
@@ -548,17 +592,19 @@
                   </ul>
                   <div class="work-links">
                     <a
+                      class="spec-btn spec-btn-live"
                       href="https://spacel.app/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >Live <span aria-hidden="true">↗</span></a
+                      ><span class="spec-btn-dot" aria-hidden="true"></span>Live
+                      <span class="arrow-ne" aria-hidden="true">↗</span></a
                     >
                   </div>
                 </div>
               </div>
             </li>
 
-            <li class="work-item">
+            <li class="work-item" data-reveal="item">
               <a
                 class="work-thumb-link"
                 href="https://pulse-fitness-tracker-dun.vercel.app/"
@@ -575,6 +621,13 @@
                   loading="lazy"
                   decoding="async"
                 />
+                <span class="thumb-overlay">
+                  <span class="thumb-bracket tl"></span>
+                  <span class="thumb-bracket tr"></span>
+                  <span class="thumb-bracket bl"></span>
+                  <span class="thumb-bracket br"></span>
+                  <span class="thumb-spec">FIG. 02.2 · 16:10</span>
+                </span>
               </a>
               <div class="work-content">
                 <div class="work-header">
@@ -587,6 +640,7 @@
                       >Pulse — Fitness Tracker</a
                     >
                   </h3>
+                  <span class="work-spec-meta" aria-hidden="true">WEB APP</span>
                 </div>
                 <p class="work-desc">
                   A fitness tracker for logging workouts and following your
@@ -599,23 +653,26 @@
                   </ul>
                   <div class="work-links">
                     <a
+                      class="spec-btn spec-btn-live"
                       href="https://pulse-fitness-tracker-dun.vercel.app/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >Live <span aria-hidden="true">↗</span></a
+                      ><span class="spec-btn-dot" aria-hidden="true"></span>Live
+                      <span class="arrow-ne" aria-hidden="true">↗</span></a
                     >
                     <a
+                      class="spec-btn"
                       href="https://github.com/bremchevy/pulse-fitness-tracker"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >GitHub <span aria-hidden="true">↗</span></a
+                      >GitHub <span class="arrow-ne" aria-hidden="true">↗</span></a
                     >
                   </div>
                 </div>
               </div>
             </li>
 
-            <li class="work-item">
+            <li class="work-item" data-reveal="item">
               <a
                 class="work-thumb-link"
                 href="https://nomad-eats-food-discovery.vercel.app/"
@@ -632,6 +689,13 @@
                   loading="lazy"
                   decoding="async"
                 />
+                <span class="thumb-overlay">
+                  <span class="thumb-bracket tl"></span>
+                  <span class="thumb-bracket tr"></span>
+                  <span class="thumb-bracket bl"></span>
+                  <span class="thumb-bracket br"></span>
+                  <span class="thumb-spec">FIG. 02.3 · 16:10</span>
+                </span>
               </a>
               <div class="work-content">
                 <div class="work-header">
@@ -644,6 +708,7 @@
                       >Nomad Eats — Food Discovery</a
                     >
                   </h3>
+                  <span class="work-spec-meta" aria-hidden="true">WEB APP</span>
                 </div>
                 <p class="work-desc">
                   A food discovery app for finding restaurants and dishes worth
@@ -656,23 +721,26 @@
                   </ul>
                   <div class="work-links">
                     <a
+                      class="spec-btn spec-btn-live"
                       href="https://nomad-eats-food-discovery.vercel.app/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >Live <span aria-hidden="true">↗</span></a
+                      ><span class="spec-btn-dot" aria-hidden="true"></span>Live
+                      <span class="arrow-ne" aria-hidden="true">↗</span></a
                     >
                     <a
+                      class="spec-btn"
                       href="https://github.com/bremchevy/nomad-eats-food-discovery"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >GitHub <span aria-hidden="true">↗</span></a
+                      >GitHub <span class="arrow-ne" aria-hidden="true">↗</span></a
                     >
                   </div>
                 </div>
               </div>
             </li>
 
-            <li class="work-item">
+            <li class="work-item" data-reveal="item">
               <a
                 class="work-thumb-link"
                 href="https://mindgarden-study-planner.vercel.app/"
@@ -689,6 +757,13 @@
                   loading="lazy"
                   decoding="async"
                 />
+                <span class="thumb-overlay">
+                  <span class="thumb-bracket tl"></span>
+                  <span class="thumb-bracket tr"></span>
+                  <span class="thumb-bracket bl"></span>
+                  <span class="thumb-bracket br"></span>
+                  <span class="thumb-spec">FIG. 02.4 · 16:10</span>
+                </span>
               </a>
               <div class="work-content">
                 <div class="work-header">
@@ -701,6 +776,7 @@
                       >MindGarden — AI Study Planner</a
                     >
                   </h3>
+                  <span class="work-spec-meta" aria-hidden="true">WEB APP</span>
                 </div>
                 <p class="work-desc">
                   An AI study planner that organises study tasks, focus sessions
@@ -713,16 +789,19 @@
                   </ul>
                   <div class="work-links">
                     <a
+                      class="spec-btn spec-btn-live"
                       href="https://mindgarden-study-planner.vercel.app/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >Live <span aria-hidden="true">↗</span></a
+                      ><span class="spec-btn-dot" aria-hidden="true"></span>Live
+                      <span class="arrow-ne" aria-hidden="true">↗</span></a
                     >
                     <a
+                      class="spec-btn"
                       href="https://github.com/bremchevy/mindgarden-study-planner"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >GitHub <span aria-hidden="true">↗</span></a
+                      >GitHub <span class="arrow-ne" aria-hidden="true">↗</span></a
                     >
                   </div>
                 </div>
@@ -733,7 +812,7 @@
       </section>
 
       <!-- HATCHED DIVIDER -->
-      <div class="hatch-divider" aria-hidden="true">
+      <div class="hatch-divider" data-reveal="hatch" aria-hidden="true">
         <div class="sheet-column hatch-inner">
           <span class="hatch-dim">32</span>
         </div>
@@ -741,7 +820,7 @@
 
       <!-- SERVICES -->
       <section class="sheet-band" id="services" aria-labelledby="services-heading">
-        <div class="sheet-column section-column">
+        <div class="sheet-column section-column" data-reveal="section">
           <span class="corner-tick tl" aria-hidden="true"></span>
           <span class="corner-tick tr" aria-hidden="true"></span>
 
@@ -752,21 +831,76 @@
           </div>
 
           <ul class="spec-rows">
-            <li class="spec-row">
-              <span class="spec-key">01 / Development</span>
+            <li class="spec-row" data-reveal="item">
+              <span class="spec-key">
+                <span class="service-num">01</span>
+                <span class="service-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3l-2 10"
+                      stroke="currentColor"
+                      stroke-width="1.3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span class="service-name">Development</span>
+              </span>
               <span class="spec-val"
                 >Web and mobile apps, MVPs, and AI-powered products built
                 end-to-end.</span
               >
             </li>
-            <li class="spec-row">
-              <span class="spec-key">02 / AI Video</span>
+            <li class="spec-row" data-reveal="item">
+              <span class="spec-key">
+                <span class="service-num">02</span>
+                <span class="service-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <rect
+                      x="2"
+                      y="3.5"
+                      width="12"
+                      height="9"
+                      rx="1.5"
+                      stroke="currentColor"
+                      stroke-width="1.3"
+                    />
+                    <path
+                      d="M6.8 6.2 10.2 8l-3.4 1.8V6.2Z"
+                      stroke="currentColor"
+                      stroke-width="1.1"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span class="service-name">AI Video</span>
+              </span>
               <span class="spec-val"
                 >Short-form and concept AI video creation under bremvids.</span
               >
             </li>
-            <li class="spec-row">
-              <span class="spec-key">03 / Illustration</span>
+            <li class="spec-row" data-reveal="item">
+              <span class="spec-key">
+                <span class="service-num">03</span>
+                <span class="service-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M11.3 2.5 13.5 4.7 6 12.2l-3.2 1 1-3.2 7.5-7.5Z"
+                      stroke="currentColor"
+                      stroke-width="1.3"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="m9.6 4.2 2.2 2.2"
+                      stroke="currentColor"
+                      stroke-width="1.3"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+                <span class="service-name">Illustration</span>
+              </span>
               <span class="spec-val"
                 >Original digital illustration and visual direction for products
                 and stories.</span
@@ -777,7 +911,7 @@
       </section>
 
       <!-- HATCHED DIVIDER -->
-      <div class="hatch-divider" aria-hidden="true">
+      <div class="hatch-divider" data-reveal="hatch" aria-hidden="true">
         <div class="sheet-column hatch-inner">
           <span class="hatch-dim">32</span>
         </div>
@@ -785,7 +919,7 @@
 
       <!-- PROCESS -->
       <section class="sheet-band" id="process" aria-labelledby="process-heading">
-        <div class="sheet-column section-column">
+        <div class="sheet-column section-column" data-reveal="section">
           <span class="corner-tick tl" aria-hidden="true"></span>
           <span class="corner-tick tr" aria-hidden="true"></span>
 
@@ -795,33 +929,41 @@
             <span class="section-meta">03 STEPS</span>
           </div>
 
-          <ol class="process-grid">
-            <li class="process-step">
-              <span class="step-code">STEP 01</span>
-              <h3>Send the brief</h3>
-              <p>
-                Email bremchevy@gmail.com with what you want to build or create.
-              </p>
-            </li>
-            <li class="process-step">
-              <span class="step-code">STEP 02</span>
-              <h3>Build &amp; iterate</h3>
-              <p>
-                Scope, implementation, and visual polish handled directly
-                end-to-end.
-              </p>
-            </li>
-            <li class="process-step">
-              <span class="step-code">STEP 03</span>
-              <h3>Deliver</h3>
-              <p>Production-ready handoff with clean code and assets.</p>
-            </li>
-          </ol>
+          <div class="process-wrap" id="process-wrap">
+            <div class="process-track" aria-hidden="true">
+              <span class="process-track-fill" id="process-fill"></span>
+            </div>
+            <ol class="process-grid">
+              <li class="process-step" data-reveal="item">
+                <span class="step-node" aria-hidden="true">01</span>
+                <span class="step-code">STEP 01</span>
+                <h3>Send the brief</h3>
+                <p>
+                  Email bremchevy@gmail.com with what you want to build or create.
+                </p>
+              </li>
+              <li class="process-step" data-reveal="item">
+                <span class="step-node" aria-hidden="true">02</span>
+                <span class="step-code">STEP 02</span>
+                <h3>Build &amp; iterate</h3>
+                <p>
+                  Scope, implementation, and visual polish handled directly
+                  end-to-end.
+                </p>
+              </li>
+              <li class="process-step" data-reveal="item">
+                <span class="step-node" aria-hidden="true">03</span>
+                <span class="step-code">STEP 03</span>
+                <h3>Deliver</h3>
+                <p>Production-ready handoff with clean code and assets.</p>
+              </li>
+            </ol>
+          </div>
         </div>
       </section>
 
       <!-- HATCHED DIVIDER -->
-      <div class="hatch-divider" aria-hidden="true">
+      <div class="hatch-divider" data-reveal="hatch" aria-hidden="true">
         <div class="sheet-column hatch-inner">
           <span class="hatch-dim">32</span>
         </div>
@@ -829,7 +971,7 @@
 
       <!-- CONTACT / CTA -->
       <section class="sheet-band" id="contact" aria-labelledby="contact-heading">
-        <div class="sheet-column section-column contact-column">
+        <div class="sheet-column section-column contact-column" data-reveal="section">
           <span class="corner-tick tl" aria-hidden="true"></span>
           <span class="corner-tick tr" aria-hidden="true"></span>
           <span class="corner-tick bl" aria-hidden="true"></span>
@@ -841,19 +983,20 @@
             <span class="section-meta">DIRECT</span>
           </div>
 
-          <div class="contact-body">
+          <div class="contact-body" data-reveal="item">
             <p class="contact-lead">Have a project in mind?</p>
             <p class="contact-sub">
               Reach out directly for web or mobile development, AI video, or
               illustration.
             </p>
+            <a class="contact-email" href="mailto:bremchevy@gmail.com">
+              <span class="contact-email-text">bremchevy@gmail.com</span>
+              <span class="arrow-ne" aria-hidden="true">↗</span>
+            </a>
             <div class="contact-actions">
-              <a class="btn btn-primary" href="mailto:bremchevy@gmail.com">
-                bremchevy@gmail.com <span aria-hidden="true">↗</span>
-              </a>
               <button
                 type="button"
-                class="btn btn-secondary"
+                class="btn btn-primary"
                 data-copy="bremchevy@gmail.com"
               >
                 Copy email
@@ -863,7 +1006,7 @@
                 href="assets/raji-ayatullah-cv.pdf"
                 download="raji-ayatullah-cv.pdf"
               >
-                Download CV <span aria-hidden="true">↓</span>
+                Download CV <span class="arrow-down" aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
@@ -879,12 +1022,17 @@
             href="https://github.com/bremchevy"
             target="_blank"
             rel="noopener noreferrer"
-            >GitHub <span aria-hidden="true">↗</span></a
+            >GitHub <span class="arrow-ne" aria-hidden="true">↗</span></a
           >
-          <a href="#top">Top <span aria-hidden="true">↑</span></a>
+          <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
         </div>
       </div>
     </footer>
+
+    <a class="back-to-top" id="back-to-top" href="#top" aria-label="Back to top">
+      <span class="back-to-top-arrow" aria-hidden="true">↑</span>
+      <span class="back-to-top-label" aria-hidden="true">TOP</span>
+    </a>
 
     <div class="sr-only" aria-live="polite" id="live-status"></div>
   </body>

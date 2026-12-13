@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><rect x="3" y="3" width="154" height="154" fill="none" stroke="#194cc5" stroke-width="2"/><text x="19" y="111" fill="#15191e" font-family="Georgia,serif" font-size="88" letter-spacing="-12">RA</text><path d="M134 20v22m-11-11h22" fill="none" stroke="#194cc5" stroke-width="2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
+  <style>
+    .bg { fill: #fcfcfb; stroke: #d2d4ce; }
+    .ink { fill: #14161a; }
+    .accent { fill: #1952d6; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #11141a; stroke: #2f3644; }
+      .ink { fill: #eef0f4; }
+      .accent { fill: #6094ff; }
+    }
+  </style>
+  <rect class="bg" x="1" y="1" width="30" height="30" rx="4" stroke-width="1.2" />
+  <g transform="translate(7.5 11.5)">
+    <rect class="ink" x="0" y="0" width="2" height="9" />
+    <rect class="ink" x="2" y="0" width="4" height="2" />
+    <rect class="ink" x="6" y="1" width="1" height="3" />
+    <rect class="ink" x="2" y="4" width="4" height="1" />
+    <rect class="ink" x="4" y="5" width="2" height="2" />
+    <rect class="ink" x="5" y="7" width="2" height="2" />
+    <rect class="ink" x="11" y="0" width="4" height="2" />
+    <rect class="ink" x="10" y="2" width="2" height="7" />
+    <rect class="ink" x="14" y="2" width="2" height="7" />
+    <rect class="ink" x="12" y="4" width="2" height="2" />
+    <rect class="accent" x="16" y="7" width="1" height="2" />
+  </g>
+</svg>
