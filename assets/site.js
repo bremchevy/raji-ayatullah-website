@@ -121,6 +121,13 @@
 
     stage.addEventListener("click", replaySignature);
 
+    stage.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        replaySignature();
+      }
+    });
+
     stage.addEventListener("pointerenter", function (event) {
       if (event.pointerType === "touch") return;
       if (Date.now() >= readyAt) {
