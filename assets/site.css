@@ -1091,6 +1091,10 @@ button {
     animation-duration: 0.001ms !important;
   }
 
+  .sig-wrap {
+    cursor: default;
+  }
+
   .sig-stroke,
   .sig-dot {
     animation: none !important;

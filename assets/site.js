@@ -112,6 +112,11 @@
     var ANIMATION_MS = 3250;
     var readyAt = Date.now() + ANIMATION_MS;
 
+    stage.setAttribute("role", "button");
+    stage.setAttribute("tabindex", "0");
+    stage.setAttribute("aria-label", "Replay Raji signature animation");
+    stage.setAttribute("title", "Click, tap, or press Enter to replay signature");
+
     function replaySignature() {
       sigWrap.classList.add("sig-reset");
       void sigWrap.offsetWidth;
