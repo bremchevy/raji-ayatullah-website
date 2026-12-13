@@ -101,53 +101,30 @@
     });
   });
 
-  // Subtle cursor-follow on the isometric RA mark (respects reduced motion)
+  // Replay signature animation on tap/click or hover after resting (respects reduced motion)
   var reducedMotion =
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var stage = document.getElementById("hero-stage");
-  var isoWrap = document.getElementById("iso-wrap");
-  var coordsEl = document.getElementById("cursor-coords");
+  var sigWrap = document.getElementById("sig-wrap");
 
-  if (!reducedMotion && stage && isoWrap) {
-    var rafId = 0;
-    var targetX = 0;
-    var targetY = 0;
+  if (!reducedMotion && stage && sigWrap) {
+    var ANIMATION_MS = 3250;
+    var readyAt = Date.now() + ANIMATION_MS;
 
-    stage.addEventListener("pointermove", function (event) {
+    function replaySignature() {
+      sigWrap.classList.add("sig-reset");
+      void sigWrap.offsetWidth;
+      sigWrap.classList.remove("sig-reset");
+      readyAt = Date.now() + ANIMATION_MS;
+    }
+
+    stage.addEventListener("click", replaySignature);
+
+    stage.addEventListener("pointerenter", function (event) {
       if (event.pointerType === "touch") return;
-      var rect = stage.getBoundingClientRect();
-      var nx = (event.clientX - rect.left) / rect.width - 0.5;
-      var ny = (event.clientY - rect.top) / rect.height - 0.5;
-      targetX = nx * 10;
-      targetY = ny * 7;
-
-      if (coordsEl) {
-        var px = Math.max(0, Math.round(event.clientX - rect.left));
-        var py = Math.max(0, Math.round(event.clientY - rect.top));
-        coordsEl.textContent =
-          "X:" +
-          String(px).padStart(3, "0") +
-          " Y:" +
-          String(py).padStart(3, "0") +
-          " · ISO 30°";
-      }
-
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(function () {
-          isoWrap.style.transform =
-            "translate3d(" + targetX.toFixed(2) + "px, " + targetY.toFixed(2) + "px, 0)";
-          rafId = 0;
-        });
-      }
-    });
-
-    stage.addEventListener("pointerleave", function () {
-      targetX = 0;
-      targetY = 0;
-      isoWrap.style.transform = "translate3d(0, 0, 0)";
-      if (coordsEl) {
-        coordsEl.textContent = "ISO 30° · SCALE 1:1";
+      if (Date.now() >= readyAt) {
+        replaySignature();
       }
     });
   }

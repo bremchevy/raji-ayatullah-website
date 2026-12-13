@@ -6,6 +6,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Herr Von Muellerhoff";
+  src: url("fonts/herr-von-muellerhoff-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #f9f9f7;
   --surface: #fcfcfb;
@@ -383,67 +391,87 @@ button {
   background: var(--border);
 }
 
-.iso-wrap {
-  max-width: 680px;
+.sig-wrap {
+  max-width: 700px;
   margin: 0 auto;
-  will-change: transform;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
 }
 
-.iso-svg {
+.sig-svg {
   display: block;
   width: 100%;
   max-width: 100%;
   height: auto;
   overflow: hidden;
+  color: var(--ink);
 }
 
-.iso-guides line {
-  stroke: var(--wire-guide);
-  stroke-width: 1;
-  stroke-dasharray: 3 4;
+/* Signature handwriting animation (~3.16s total, pure CSS so no-JS still works) */
+.sig-stroke {
+  stroke-dasharray: 1.02;
+  stroke-dashoffset: 0;
 }
 
-.iso-accent-stroke {
-  stroke: var(--accent);
-  stroke-width: 1.1;
+.sig-dot {
+  opacity: 1;
 }
 
-.iso-annotation {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  fill: var(--accent);
-  letter-spacing: 0.04em;
+.sig-wrap:not(.sig-reset) .sig-mask-r {
+  animation: sig-draw 0.78s cubic-bezier(0.32, 0.04, 0.22, 1) 0.15s both;
 }
 
-.iso-annotation-muted {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  fill: var(--ink-faint);
-  letter-spacing: 0.06em;
+.sig-wrap:not(.sig-reset) .sig-mask-a {
+  animation: sig-draw 0.28s cubic-bezier(0.3, 0.08, 0.25, 1) 0.9s both;
 }
 
-.iso-walls path {
-  fill: var(--surface);
-  stroke: var(--wire-stroke);
-  stroke-width: 1;
-  stroke-linejoin: round;
+.sig-wrap:not(.sig-reset) .sig-mask-j {
+  animation: sig-draw 0.4s cubic-bezier(0.28, 0.05, 0.2, 1) 1.16s both;
 }
 
-.iso-hole-walls path {
-  fill: var(--surface-subtle);
+.sig-wrap:not(.sig-reset) .sig-mask-i {
+  animation: sig-draw 0.22s cubic-bezier(0.25, 0.1, 0.25, 1) 1.54s both;
 }
 
-.iso-top-base {
-  fill: var(--surface);
-  stroke: none;
+.sig-wrap:not(.sig-reset) .sig-dot-j {
+  animation: sig-dab 0.1s ease-out 1.8s both;
 }
 
-.iso-top-hatch {
-  fill: url(#iso-hatch);
-  stroke: var(--wire-stroke);
-  stroke-width: 1.05;
-  stroke-linejoin: round;
+.sig-wrap:not(.sig-reset) .sig-dot-i {
+  animation: sig-dab 0.1s ease-out 1.9s both;
+}
+
+.sig-wrap:not(.sig-reset) .sig-swash {
+  animation: sig-draw 0.66s cubic-bezier(0.25, 0.08, 0.25, 1) 2.02s both;
+}
+
+.sig-wrap:not(.sig-reset) .sig-strike {
+  animation: sig-draw 0.34s cubic-bezier(0.18, 0.85, 0.3, 1) 2.7s both;
+}
+
+.sig-wrap:not(.sig-reset) .sig-end-dot-1 {
+  animation: sig-dab 0.08s ease-out 3.04s both;
+}
+
+.sig-wrap:not(.sig-reset) .sig-end-dot-2 {
+  animation: sig-dab 0.08s ease-out 3.1s both;
+}
+
+@keyframes sig-draw {
+  from {
+    stroke-dashoffset: 1.02;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sig-dab {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* Identity strip */
@@ -1063,8 +1091,11 @@ button {
     animation-duration: 0.001ms !important;
   }
 
-  .iso-wrap {
-    transform: none !important;
+  .sig-stroke,
+  .sig-dot {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
   }
 }
 
