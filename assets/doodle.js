@@ -317,7 +317,7 @@
   let evalIndex = 0;
   let evalChoice = null;
   let cvTab = "experience";
-  let likedTracks = new Set([0]);
+  let likedTracks = new Set(["local:0"]);
   let shuffleOn = false;
   let repeatOn = false;
   let progressSec = 68;
@@ -333,6 +333,13 @@
 
   const SPOTIFY_ENDPOINT = window.SPOTIFY_NOW_PLAYING_URL || "/api/spotify";
 
+  function getTrackLikeKey(trackIdx) {
+    if (liveSpotify && liveSpotify.title) {
+      return `spotify:${liveSpotify.title}|${liveSpotify.artist || ""}`;
+    }
+    return `local:${trackIdx}`;
+  }
+
   function stopPreviewAudio() {
     if (previewAudio) {
       previewAudio.pause();
@@ -341,17 +348,32 @@
   }
 
   function toggleSpotifyOrSynth() {
+    if (sound.getState().isPlaying) {
+      sound.toggle();
+      return;
+    }
     const activePreviewUrl = liveSpotify && liveSpotify.previewUrl;
     if (activePreviewUrl) {
       if (!previewAudio || previewAudio.src !== activePreviewUrl) {
         stopPreviewAudio();
         previewAudio = new Audio(activePreviewUrl);
         previewAudio.volume = 0.65;
+        previewAudio.loop = repeatOn;
+        previewAudio.addEventListener("timeupdate", () => {
+          if (!previewAudio || previewAudio.paused) return;
+          const dur = previewAudio.duration || 30;
+          progressSec = Math.floor(previewAudio.currentTime);
+          const fill = document.getElementById("spBarFill");
+          const elapsed = document.getElementById("spElapsed");
+          if (fill) fill.style.width = `${Math.min(100, (previewAudio.currentTime / dur) * 100)}%`;
+          if (elapsed) elapsed.textContent = formatTime(previewAudio.currentTime);
+        });
         previewAudio.addEventListener("ended", () => {
           if (vinylDoodle) vinylDoodle.classList.add("is-paused");
           if (activeSection === "vinyl") renderSheet("vinyl");
         });
       }
+      previewAudio.loop = repeatOn;
       if (previewAudio.paused) {
         previewAudio.play().catch(() => sound.toggle());
         if (vinylDoodle) vinylDoodle.classList.remove("is-paused");
@@ -376,12 +398,18 @@
       if (!res.ok) return;
       const data = await res.json();
       if (data && data.configured && data.title) {
+        if (sound.getState().isPlaying) return;
+        const prevTitle = liveSpotify && liveSpotify.title;
         liveSpotify = data;
-        if (data.progressMs) progressSec = Math.floor(data.progressMs / 1000);
+        if (data.title !== prevTitle || (!previewAudio || previewAudio.paused)) {
+          if (typeof data.progressMs === "number") {
+            progressSec = Math.floor(data.progressMs / 1000);
+          }
+        }
         if (vinylSleeveTitle) vinylSleeveTitle.textContent = truncate(data.title, 15);
         if (vinylSleeveSub) vinylSleeveSub.textContent = truncate(data.artist || "Spotify Live", 20);
         if (leftTrackMeta) leftTrackMeta.textContent = `♪ ${truncate(data.title, 18)}`;
-        if (vinylDoodle && (!previewAudio || previewAudio.paused) && !sound.getState().isPlaying) {
+        if (vinylDoodle && (!previewAudio || previewAudio.paused)) {
           vinylDoodle.classList.toggle("is-paused", !data.isPlaying);
         }
         if (activeSection === "vinyl") renderSheet("vinyl");
@@ -848,10 +876,19 @@
       const displayArtist = liveSpotify ? liveSpotify.artist : track.artist;
       const displayAlbum = liveSpotify ? liveSpotify.album || "Spotify" : track.album;
       const displayUrl = (liveSpotify && liveSpotify.spotifyUrl) || track.spotifyUrl;
-      const duration = liveSpotify && liveSpotify.durationMs ? Math.round(liveSpotify.durationMs / 1000) : track.durationSec;
-      const elapsed = liveSpotify && liveSpotify.progressMs ? Math.round(liveSpotify.progressMs / 1000) : progressSec % duration;
-      const pct = Math.min(100, (elapsed / duration) * 100);
-      const isLiked = likedTracks.has(trackIndex);
+      const duration =
+        audioPlaying && previewAudio && Number.isFinite(previewAudio.duration)
+          ? Math.round(previewAudio.duration)
+          : liveSpotify && liveSpotify.durationMs
+          ? Math.round(liveSpotify.durationMs / 1000)
+          : track.durationSec;
+      const elapsed =
+        audioPlaying && previewAudio
+          ? Math.floor(previewAudio.currentTime)
+          : progressSec % Math.max(1, duration);
+      const pct = Math.min(100, (elapsed / Math.max(1, duration)) * 100);
+      const likeKey = getTrackLikeKey(trackIndex);
+      const isLiked = likedTracks.has(likeKey);
       const queueList = liveSpotify && liveSpotify.recent && liveSpotify.recent.length > 0 ? liveSpotify.recent : TRACKS;
 
       sheetBody.innerHTML = `
@@ -958,13 +995,14 @@
       });
       document.getElementById("spRepeat").addEventListener("click", () => {
         repeatOn = !repeatOn;
+        if (previewAudio) previewAudio.loop = repeatOn;
         sound.playClick(520, 0.04);
         renderSheet("vinyl");
       });
       document.getElementById("spLikeBtn").addEventListener("click", (e) => {
-        if (likedTracks.has(trackIndex)) likedTracks.delete(trackIndex);
+        if (likedTracks.has(likeKey)) likedTracks.delete(likeKey);
         else {
-          likedTracks.add(trackIndex);
+          likedTracks.add(likeKey);
           spawnConfetti(e.clientX, e.clientY);
         }
         sound.playPop();
@@ -973,7 +1011,13 @@
       document.getElementById("spBar").addEventListener("click", (e) => {
         const rect = e.currentTarget.getBoundingClientRect();
         const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        progressSec = Math.floor(ratio * duration);
+        if (previewAudio && Number.isFinite(previewAudio.duration) && previewAudio.duration > 0) {
+          previewAudio.currentTime = ratio * previewAudio.duration;
+          progressSec = Math.floor(previewAudio.currentTime);
+        } else {
+          progressSec = Math.floor(ratio * duration);
+          if (liveSpotify) liveSpotify.progressMs = progressSec * 1000;
+        }
         sound.playClick(620, 0.035);
         renderSheet("vinyl");
       });
