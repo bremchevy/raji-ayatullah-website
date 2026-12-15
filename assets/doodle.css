@@ -1376,14 +1376,18 @@ a {
   }
 
   .app-shell {
+    height: auto;
     min-height: 100dvh;
+    overflow: visible;
     display: flex;
     flex-direction: column;
   }
 
   .left-col {
     flex: 1;
+    height: auto;
     min-height: 100dvh;
+    overflow: visible;
     background-color: var(--paper-left);
     background-image: radial-gradient(var(--dot) 1.1px, transparent 1.1px);
     background-size: 26px 26px;
@@ -1397,7 +1401,7 @@ a {
 
   .hero-block {
     margin: 0 0 auto 0;
-    padding: 36px 0 40px 0;
+    padding: 36px 0 132px 0;
     max-width: 340px;
   }
 
