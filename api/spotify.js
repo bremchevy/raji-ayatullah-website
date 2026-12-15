@@ -33,13 +33,37 @@ async function getAccessToken() {
   return data.access_token || null;
 }
 
+function normalizeText(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
 async function lookupItunesPreview(title, artist) {
   try {
     const q = encodeURIComponent(`${title} ${artist}`);
-    const r = await fetch(`https://itunes.apple.com/search?term=${q}&media=music&limit=1`);
+    const r = await fetch(`https://itunes.apple.com/search?term=${q}&media=music&limit=5`);
     if (!r.ok) return null;
     const j = await r.json();
-    return j.results?.[0]?.previewUrl || null;
+    const targetTitle = normalizeText(title);
+    const primaryArtist = normalizeText(String(artist || "").split(",")[0]);
+    const match = (j.results || []).find((item) => {
+      if (!item.previewUrl) return false;
+      const candTitle = normalizeText(item.trackName);
+      const candArtist = normalizeText(item.artistName);
+      const titleMatches =
+        candTitle === targetTitle ||
+        candTitle.includes(targetTitle) ||
+        targetTitle.includes(candTitle);
+      const artistMatches =
+        !primaryArtist ||
+        candArtist === primaryArtist ||
+        candArtist.includes(primaryArtist) ||
+        primaryArtist.includes(candArtist);
+      return titleMatches && artistMatches;
+    });
+    return match ? match.previewUrl : null;
   } catch {
     return null;
   }
