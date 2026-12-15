@@ -1401,29 +1401,44 @@ a {
 
   .hero-block {
     margin: 0 0 auto 0;
-    padding: 36px 0 132px 0;
-    max-width: 340px;
+    padding: 32px 0 118px 0;
+    max-width: 100%;
   }
 
   .hero-greeting {
-    font-size: 56px;
+    font-size: 54px;
     line-height: 0.94;
   }
 
   .hero-underline {
     margin-top: 6px;
-    margin-bottom: 26px;
-    width: 186px;
+    margin-bottom: 22px;
+    width: 180px;
   }
 
   .hero-bio {
-    font-size: 15.5px;
-    line-height: 1.72;
-    margin-bottom: 0;
+    font-size: 15px;
+    line-height: 1.68;
+    margin-bottom: 24px;
+    max-width: 340px;
   }
 
   .mini-nav {
-    display: none;
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+  }
+
+  .nav-row {
+    padding: 10px 4px;
+  }
+
+  .nav-title {
+    font-size: 14.5px;
+  }
+
+  .nav-meta {
+    font-size: 12px;
   }
 
   .left-footer {
