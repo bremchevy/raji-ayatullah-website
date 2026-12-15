@@ -646,6 +646,19 @@ a {
 .detail-sheet.is-open {
   transform: translateX(0) rotate(0deg);
 }
+.detail-sheet.is-compact {
+  top: 50%;
+  bottom: auto;
+  height: auto;
+  max-height: calc(100dvh - 44px);
+  transform: translate(calc(100% + 48px), -50%) rotate(1.5deg);
+}
+.detail-sheet.is-compact.is-open {
+  transform: translate(0, -50%) rotate(0deg);
+}
+.detail-sheet.is-compact .sheet-body {
+  padding-bottom: 22px;
+}
 
 .sheet-grabber {
   display: none;
@@ -1643,6 +1656,16 @@ a {
     transform: translateY(104%);
   }
   .detail-sheet.is-open {
+    transform: translateY(0);
+  }
+  .detail-sheet.is-compact {
+    top: auto;
+    bottom: 0;
+    height: auto;
+    max-height: 92dvh;
+    transform: translateY(104%);
+  }
+  .detail-sheet.is-compact.is-open {
     transform: translateY(0);
   }
   .sheet-grabber {
