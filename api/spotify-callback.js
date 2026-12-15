@@ -3,7 +3,22 @@
 // 2. Visit https://<your-domain>/api/spotify-callback?login=1 to authorize Raji's Spotify account.
 // 3. Copy the returned SPOTIFY_REFRESH_TOKEN into your Vercel project environment variables.
 
+import crypto from "node:crypto";
+
 const SCOPES = "user-read-currently-playing user-read-recently-played";
+const STATE_COOKIE = "spotify_oauth_state";
+
+function parseCookies(header) {
+  const out = {};
+  if (!header) return out;
+  for (const part of header.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx > 0) {
+      out[part.slice(0, idx).trim()] = decodeURIComponent(part.slice(idx + 1).trim());
+    }
+  }
+  return out;
+}
 
 export default async function handler(req, res) {
   const clientId = process.env.SPOTIFY_CLIENT_ID;
@@ -16,14 +31,38 @@ export default async function handler(req, res) {
   const proto = req.headers["x-forwarded-proto"] || "https";
   const host = req.headers.host;
   const redirectUri = `${proto}://${host}/api/spotify-callback`;
+  const secureFlag = proto === "https" ? "; Secure" : "";
 
   if (req.query.login === "1" || !req.query.code) {
+    const state = crypto.randomBytes(16).toString("hex");
+    res.setHeader(
+      "Set-Cookie",
+      `${STATE_COOKIE}=${state}; HttpOnly; SameSite=Lax; Path=/api/spotify-callback; Max-Age=600${secureFlag}`
+    );
     const authUrl = new URL("https://accounts.spotify.com/authorize");
     authUrl.searchParams.set("response_type", "code");
     authUrl.searchParams.set("client_id", clientId);
     authUrl.searchParams.set("scope", SCOPES);
     authUrl.searchParams.set("redirect_uri", redirectUri);
+    authUrl.searchParams.set("state", state);
     return res.redirect(authUrl.toString());
+  }
+
+  const cookies = parseCookies(req.headers.cookie);
+  const expectedState = cookies[STATE_COOKIE];
+  const receivedState = String(req.query.state || "");
+  res.setHeader(
+    "Set-Cookie",
+    `${STATE_COOKIE}=; HttpOnly; SameSite=Lax; Path=/api/spotify-callback; Max-Age=0${secureFlag}`
+  );
+
+  if (
+    !expectedState ||
+    !receivedState ||
+    expectedState.length !== receivedState.length ||
+    !crypto.timingSafeEqual(Buffer.from(expectedState), Buffer.from(receivedState))
+  ) {
+    return res.status(403).send("Invalid or expired OAuth state. Restart from /api/spotify-callback?login=1.");
   }
 
   const basic = Buffer.from(`${clientId}:${clientSecret}`).toString("base64");
