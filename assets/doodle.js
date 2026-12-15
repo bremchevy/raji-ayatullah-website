@@ -85,6 +85,10 @@
     {
       title: "Lagos Late Night",
       artist: "Afro-Fusion · Warm Rhodes",
+      album: "On Rotation",
+      durationSec: 214,
+      artBg: "linear-gradient(140deg, #E68A2E, #7C2D12)",
+      spotifyUrl: "https://open.spotify.com/",
       bpm: 84,
       chords: [
         [261.63, 329.63, 392.0, 493.88],
@@ -96,6 +100,10 @@
     {
       title: "Osogbo Rain",
       artist: "Lo-Fi Study · Soft Keys",
+      album: "Late Night Builds",
+      durationSec: 188,
+      artBg: "linear-gradient(140deg, #3B82F6, #1E3A8A)",
+      spotifyUrl: "https://open.spotify.com/",
       bpm: 72,
       chords: [
         [293.66, 349.23, 440.0, 523.25],
@@ -107,6 +115,10 @@
     {
       title: "Studio Session 04",
       artist: "Alté Chill · Deep Groove",
+      album: "Zynra Sessions",
+      durationSec: 242,
+      artBg: "linear-gradient(140deg, #16A34A, #14532D)",
+      spotifyUrl: "https://open.spotify.com/",
       bpm: 92,
       chords: [
         [233.08, 293.66, 349.23, 440.0],
@@ -118,6 +130,10 @@
     {
       title: "Midnight Debug",
       artist: "Ambient Synth · Focus",
+      album: "900+ Hours",
+      durationSec: 196,
+      artBg: "linear-gradient(140deg, #8B5CF6, #3B0764)",
+      spotifyUrl: "https://open.spotify.com/",
       bpm: 66,
       chords: [
         [261.63, 311.13, 392.0, 466.16],
@@ -297,10 +313,57 @@
 
   let activeSection = null;
   let hasShades = false;
+  let selectedProjectId = PROJECTS[0].id;
   let evalIndex = 0;
   let evalChoice = null;
   let cvTab = "experience";
+  let likedTracks = new Set([0]);
+  let shuffleOn = false;
+  let repeatOn = false;
+  let progressSec = 68;
+  let chatMessages = [
+    {
+      from: "in",
+      text: "Hey! I'm Raji — open to remote Product Engineering & AI Evaluation roles. What are we building?",
+    },
+  ];
+  let liveSpotify = null;
   let topZ = 15;
+
+  // Optional live Spotify hook: set window.SPOTIFY_NOW_PLAYING_URL to a proxy returning
+  // { isPlaying, title, artist, album, albumArt, spotifyUrl, progressMs, durationMs }
+  if (window.SPOTIFY_NOW_PLAYING_URL) {
+    fetch(window.SPOTIFY_NOW_PLAYING_URL)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && data.title) {
+          liveSpotify = data;
+          if (vinylSleeveTitle) vinylSleeveTitle.textContent = data.title;
+          if (vinylSleeveSub) vinylSleeveSub.textContent = data.artist || "Spotify Live";
+          if (leftTrackMeta) leftTrackMeta.textContent = `♪ ${data.title}`;
+          if (activeSection === "vinyl") renderSheet("vinyl");
+        }
+      })
+      .catch(() => {});
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${m}:${rem < 10 ? "0" : ""}${rem}`;
+  }
+
+  // Advance Spotify progress bar gently when playing
+  setInterval(() => {
+    const { isPlaying, track } = sound.getState();
+    if (!isPlaying) return;
+    progressSec = (progressSec + 1) % track.durationSec;
+    const fill = document.getElementById("spBarFill");
+    const elapsed = document.getElementById("spElapsed");
+    if (fill) fill.style.width = `${(progressSec / track.durationSec) * 100}%`;
+    if (elapsed) elapsed.textContent = formatTime(progressSec);
+  }, 1000);
 
   function syncVinylUI() {
     const { isPlaying, track } = sound.getState();
@@ -627,80 +690,212 @@
     }
 
     if (id === "projects") {
-      sheetBody.innerHTML = PROJECTS.map(
-        (p) => `
-        <article class="sketch-card ${p.featured ? "tint-blue" : ""}">
-          <div class="proj-item-head">
-            <h3 class="proj-item-title">${p.name}</h3>
-            <span class="proj-badge">${p.badge}</span>
+      const sel = PROJECTS.find((p) => p.id === selectedProjectId) || PROJECTS[0];
+      sheetBody.innerHTML = `
+        <div class="fx-window">
+          <div class="fx-bar">
+            <div class="fx-dots">
+              <span style="background:#F87171;"></span>
+              <span style="background:#FBBF24;"></span>
+              <span style="background:#4ADE80;"></span>
+            </div>
+            <span class="fx-path">~/Raji/Projects</span>
+            <span class="fx-count">${PROJECTS.length} files</span>
           </div>
-          <div style="font-size:12px;color:var(--ink-muted);margin-bottom:6px;">${p.platforms}</div>
+          <div class="fx-list" role="listbox" aria-label="Project files">
+            ${PROJECTS.map((p) => {
+              const ext = p.id === "spacel" ? ".app" : ".web";
+              const isSel = p.id === sel.id;
+              return `
+                <button type="button" class="fx-row ${isSel ? "is-selected" : ""}" data-proj="${p.id}" role="option" aria-selected="${isSel}">
+                  <span class="fx-icon">${
+                    p.id === "spacel"
+                      ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></svg>'
+                      : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>'
+                  }</span>
+                  <span>
+                    <span class="fx-name">${p.name}</span>
+                    <span class="fx-kind">${p.badge} · ${p.platforms}</span>
+                  </span>
+                  <span class="fx-ext">${ext}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="fx-inspector">
+          <div class="proj-item-head">
+            <h3 class="proj-item-title">${sel.name}</h3>
+            <span class="proj-badge">${sel.badge}</span>
+          </div>
           ${
-            p.video
-              ? `<video class="proj-media" src="${p.video}" poster="${p.image}" muted loop playsinline autoplay></video>`
-              : `<img class="proj-media" src="${p.image}" alt="${p.name} preview" loading="lazy" />`
+            sel.video
+              ? `<video class="proj-media" src="${sel.video}" poster="${sel.image}" muted loop playsinline autoplay></video>`
+              : `<img class="proj-media" src="${sel.image}" alt="${sel.name} preview" loading="lazy" />`
           }
-          <p class="sh-lead">${p.summary}</p>
-          <div class="pill-row" style="margin-top:10px;">
-            ${p.stack.map((s) => `<span class="tag-pill">${s}</span>`).join("")}
+          <p class="sh-lead">${sel.summary}</p>
+          <div class="fx-meta-grid">
+            <div class="fx-meta-cell"><small>Platforms</small><strong>${sel.platforms}</strong></div>
+            <div class="fx-meta-cell"><small>Role</small><strong>${sel.featured ? "Core Dev" : "Creator"}</strong></div>
+            <div class="fx-meta-cell"><small>Status</small><strong>● Live</strong></div>
+          </div>
+          <div class="pill-row">
+            ${sel.stack.map((s) => `<span class="tag-pill">${s}</span>`).join("")}
           </div>
           <div class="proj-actions">
-            <a class="sketch-btn primary" href="${p.live}" target="_blank" rel="noopener noreferrer">
-              Visit ${p.name} ↗
+            <a class="sketch-btn primary" href="${sel.live}" target="_blank" rel="noopener noreferrer">
+              Open ${sel.name} ↗
             </a>
             ${
-              p.code
-                ? `<a class="sketch-btn" href="${p.code}" target="_blank" rel="noopener noreferrer">Source Code ↗</a>`
+              sel.code
+                ? `<a class="sketch-btn" href="${sel.code}" target="_blank" rel="noopener noreferrer">View Source ↗</a>`
                 : ""
             }
           </div>
-        </article>
-      `
-      ).join("");
+        </div>
+      `;
+
+      sheetBody.querySelectorAll("[data-proj]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedProjectId = btn.dataset.proj;
+          sound.playClick(580, 0.04);
+          renderSheet("projects");
+        });
+      });
       return;
     }
 
     if (id === "vinyl") {
       const { isPlaying, trackIndex, track } = sound.getState();
+      const displayTitle = liveSpotify ? liveSpotify.title : track.title;
+      const displayArtist = liveSpotify ? liveSpotify.artist : track.artist;
+      const displayAlbum = liveSpotify ? liveSpotify.album || "Spotify" : track.album;
+      const duration = liveSpotify && liveSpotify.durationMs ? Math.round(liveSpotify.durationMs / 1000) : track.durationSec;
+      const elapsed = liveSpotify && liveSpotify.progressMs ? Math.round(liveSpotify.progressMs / 1000) : progressSec % duration;
+      const pct = Math.min(100, (elapsed / duration) * 100);
+      const isLiked = likedTracks.has(trackIndex);
+
       sheetBody.innerHTML = `
-        <div class="sketch-card tint-amber">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
-            <div>
-              <div style="font-size:12px;font-weight:600;color:var(--terracotta);margin-bottom:2px;">
-                ${isPlaying ? "● NOW SPINNING (LIVE SYNTH)" : "○ READY TO SPIN"}
-              </div>
-              <div class="sh-subhead" style="margin-bottom:0;">${track.title}</div>
-              <div style="font-size:13px;color:var(--ink-soft);">${track.artist}</div>
+        <div class="sp-player">
+          <div class="sp-top">
+            <span class="sp-badge">● SPOTIFY · ${liveSpotify ? "LIVE SYNC" : isPlaying ? "NOW PLAYING" : "RECENTLY PLAYED"}</span>
+            <span>${displayAlbum}</span>
+          </div>
+
+          <div class="sp-art-row">
+            <div class="sp-art" style="background:${track.artBg};">
+              ${
+                liveSpotify && liveSpotify.albumArt
+                  ? `<img src="${liveSpotify.albumArt}" alt="${displayTitle}" style="width:100%;height:100%;object-fit:cover;" />`
+                  : `<div class="sp-art-disc ${isPlaying ? "" : "is-paused"}"><div class="sp-art-center"></div></div>`
+              }
             </div>
-            <button type="button" class="sketch-btn primary" id="vinylPlayBtn">
-              ${isPlaying ? "❚❚ Pause" : "▶ Spin & Play"}
+            <div class="sp-track-info">
+              <div class="sp-track-title">${displayTitle}</div>
+              <div class="sp-track-artist">${displayArtist}</div>
+            </div>
+            <button type="button" class="sp-like-btn ${isLiked ? "is-liked" : ""}" id="spLikeBtn" aria-label="Like track">
+              ${isLiked ? "♥" : "♡"}
             </button>
           </div>
-          <p class="sh-lead" style="font-size:13px;">
-            Built with a cozy Web Audio synthesizer so you can actually spin the vinyl right on the page while exploring.
-          </p>
+
+          <div class="sp-progress-wrap">
+            <div class="sp-bar" id="spBar">
+              <div class="sp-bar-fill" id="spBarFill" style="width:${pct.toFixed(1)}%;"></div>
+            </div>
+            <div class="sp-times">
+              <span id="spElapsed">${formatTime(elapsed)}</span>
+              <span>${formatTime(duration)}</span>
+            </div>
+          </div>
+
+          <div class="sp-controls">
+            <button type="button" class="sp-ctrl ${shuffleOn ? "is-on" : ""}" id="spShuffle" aria-label="Shuffle">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            </button>
+            <button type="button" class="sp-ctrl" id="spPrev" aria-label="Previous track">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="5" width="2.8" height="14" rx="1"/><polygon points="20 5 9 12 20 19"/></svg>
+            </button>
+            <button type="button" class="sp-play-btn" id="vinylPlayBtn" aria-label="${isPlaying ? "Pause" : "Play"}">
+              ${
+                isPlaying
+                  ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'
+                  : '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20"/></svg>'
+              }
+            </button>
+            <button type="button" class="sp-ctrl" id="spNext" aria-label="Next track">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><polygon points="4 5 15 12 4 19"/><rect x="17.2" y="5" width="2.8" height="14" rx="1"/></svg>
+            </button>
+            <button type="button" class="sp-ctrl ${repeatOn ? "is-on" : ""}" id="spRepeat" aria-label="Repeat">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+          </div>
         </div>
 
-        <div style="display:flex;flex-direction:column;gap:9px;">
-          ${TRACKS.map(
-            (t, idx) => `
-            <button type="button" class="track-row ${idx === trackIndex ? "is-current" : ""}" data-track="${idx}">
-              <div>
-                <span class="track-name">${idx + 1}. ${t.title}</span>
-                <span class="track-meta">${t.artist} · ${t.bpm} BPM</span>
-              </div>
-              <span style="font-size:15px;font-weight:700;">
-                ${idx === trackIndex && isPlaying ? "♪ Playing" : "▶"}
-              </span>
-            </button>
-          `
-          ).join("")}
+        <div>
+          <div class="sh-subhead" style="margin-bottom:8px;">Up next on Raji's Spotify</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${TRACKS.map(
+              (t, idx) => `
+              <button type="button" class="track-row ${idx === trackIndex ? "is-current" : ""}" data-track="${idx}">
+                <div>
+                  <span class="track-name">${idx + 1}. ${t.title}</span>
+                  <span class="track-meta">${t.artist} · ${formatTime(t.durationSec)}</span>
+                </div>
+                <span style="font-size:14px;font-weight:700;color:${idx === trackIndex && isPlaying ? "#15803D" : "var(--ink)"};">
+                  ${idx === trackIndex && isPlaying ? "ılı Playing" : "▶"}
+                </span>
+              </button>
+            `
+            ).join("")}
+          </div>
         </div>
       `;
 
       document.getElementById("vinylPlayBtn").addEventListener("click", () => sound.toggle());
+      document.getElementById("spPrev").addEventListener("click", () => {
+        progressSec = 0;
+        sound.selectTrack((trackIndex - 1 + TRACKS.length) % TRACKS.length);
+      });
+      document.getElementById("spNext").addEventListener("click", () => {
+        progressSec = 0;
+        const nextIdx = shuffleOn
+          ? Math.floor(Math.random() * TRACKS.length)
+          : (trackIndex + 1) % TRACKS.length;
+        sound.selectTrack(nextIdx);
+      });
+      document.getElementById("spShuffle").addEventListener("click", () => {
+        shuffleOn = !shuffleOn;
+        sound.playClick(520, 0.04);
+        renderSheet("vinyl");
+      });
+      document.getElementById("spRepeat").addEventListener("click", () => {
+        repeatOn = !repeatOn;
+        sound.playClick(520, 0.04);
+        renderSheet("vinyl");
+      });
+      document.getElementById("spLikeBtn").addEventListener("click", (e) => {
+        if (likedTracks.has(trackIndex)) likedTracks.delete(trackIndex);
+        else {
+          likedTracks.add(trackIndex);
+          spawnConfetti(e.clientX, e.clientY);
+        }
+        sound.playPop();
+        renderSheet("vinyl");
+      });
+      document.getElementById("spBar").addEventListener("click", (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        progressSec = Math.floor(ratio * duration);
+        sound.playClick(620, 0.035);
+        renderSheet("vinyl");
+      });
       sheetBody.querySelectorAll("[data-track]").forEach((btn) => {
-        btn.addEventListener("click", () => sound.selectTrack(Number(btn.dataset.track)));
+        btn.addEventListener("click", () => {
+          progressSec = 0;
+          sound.selectTrack(Number(btn.dataset.track));
+        });
       });
       return;
     }
@@ -881,52 +1076,97 @@
 
     if (id === "contact") {
       sheetBody.innerHTML = `
-        <div class="sketch-card tint-green">
-          <div style="font-size:12.5px;font-weight:700;color:#1F6E43;margin-bottom:4px;">● OPEN TO REMOTE ROLES &amp; COLLABORATIONS</div>
-          <div class="sh-subhead">Let's build something together.</div>
-          <p class="sh-lead" style="margin-bottom:14px;">
-            Available for remote Product Engineering, Full-Stack / Mobile builds, and AI Evaluation engagements worldwide.
-          </p>
-          <div style="display:flex;flex-wrap:wrap;gap:9px;">
-            <button type="button" class="sketch-btn emerald" id="copyEmailBtn">Copy ${EMAIL}</button>
-            <a class="sketch-btn" href="mailto:${EMAIL}">Open Mail App ↗</a>
-            <a class="sketch-btn" href="${GITHUB}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="ph-frame">
+          <div class="ph-status">
+            <span>WAT · Osogbo</span>
+            <span>● Open to Remote</span>
+            <span>5G 100%</span>
           </div>
-        </div>
 
-        <form class="sketch-card" id="quickMsgForm" style="display:flex;flex-direction:column;gap:11px;">
-          <div class="sh-subhead" style="margin-bottom:0;">Send a quick note</div>
-          <input class="sketch-input" type="text" name="name" placeholder="Your name" required />
-          <input class="sketch-input" type="text" name="subject" placeholder="What are we building?" required />
-          <textarea class="sketch-input" name="body" rows="3" placeholder="Tell Raji a bit about the role or project..." required></textarea>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-            <button type="submit" class="sketch-btn primary">Draft Email ↗</button>
-            <span id="formStatus" style="font-size:13px;color:#1F6E43;font-weight:600;"></span>
+          <div class="ph-contact-head">
+            <div class="ph-avatar-ring">
+              <svg width="58" height="60" viewBox="0 0 188 210" fill="none">
+                <path d="M20 194 C24 156, 48 144, 90 144 C132 144, 156 156, 160 194 Z" fill="#FFFFFF" stroke="#1D1B18" stroke-width="5"/>
+                <rect x="74" y="118" width="32" height="30" rx="10" fill="#9E6238" stroke="#1D1B18" stroke-width="5"/>
+                <path d="M50 76 C50 42, 67 29, 90 29 C113 29, 130 42, 130 76 C130 107, 113 130, 90 130 C67 130, 50 107, 50 76 Z" fill="#B17244" stroke="#1D1B18" stroke-width="5"/>
+                <path d="M50 74 C49 41, 66 26, 90 26 C114 26, 131 41, 130 74 L126 74 C126 59, 123 48, 116 44 C107 42, 73 42, 64 44 C57 48, 54 59, 54 74 Z" fill="#1D1B18"/>
+                <circle cx="72" cy="79" r="5" fill="#1D1B18"/>
+                <circle cx="108" cy="79" r="5" fill="#1D1B18"/>
+                <path d="M77 110 C84 117, 96 117, 103 110" stroke="#1D1B18" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="sh-subhead" style="margin-bottom:2px;">Raji Ayatullah</div>
+            <div style="font-size:12.5px;color:var(--ink-muted);">${EMAIL}</div>
+
+            <div class="ph-actions">
+              <a class="ph-act-btn green" href="mailto:${EMAIL}">
+                <span class="ph-act-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polyline points="22 6 12 13 2 6"/></svg></span><span>Mail</span>
+              </a>
+              <button type="button" class="ph-act-btn" id="copyEmailBtn">
+                <span class="ph-act-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span id="copyEmailLbl">Copy</span>
+              </button>
+              <a class="ph-act-btn" href="${GITHUB}" target="_blank" rel="noopener noreferrer">
+                <span class="ph-act-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span>GitHub</span>
+              </a>
+              <a class="ph-act-btn" href="${CV_PATH}" download="Raji-Ayatullah-CV.pdf">
+                <span class="ph-act-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><span>CV</span>
+              </a>
+            </div>
           </div>
-        </form>
+
+          <div class="ph-chat" id="phChat">
+            ${chatMessages
+              .map((m) => `<div class="ph-bubble ${m.from}">${m.text}</div>`)
+              .join("")}
+          </div>
+
+          <form class="ph-composer" id="quickMsgForm">
+            <input
+              class="sketch-input"
+              type="text"
+              name="msg"
+              placeholder="Write a quick message to Raji..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="sketch-btn emerald" style="padding:8px 14px;">Send ↗</button>
+          </form>
+        </div>
       `;
 
       const copyBtn = document.getElementById("copyEmailBtn");
+      const copyLbl = document.getElementById("copyEmailLbl");
       copyBtn.addEventListener("click", (e) => {
         if (navigator.clipboard) navigator.clipboard.writeText(EMAIL).catch(() => {});
-        copyBtn.textContent = "Copied! ✓";
+        copyLbl.textContent = "Copied ✓";
         sound.playPop();
         spawnConfetti(e.clientX, e.clientY);
         setTimeout(() => {
-          copyBtn.textContent = `Copy ${EMAIL}`;
-        }, 2200);
+          copyLbl.textContent = "Copy";
+        }, 2000);
       });
 
       const form = document.getElementById("quickMsgForm");
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         const fd = new FormData(form);
-        const subj = encodeURIComponent(`${fd.get("subject")} — from ${fd.get("name")}`);
-        const body = encodeURIComponent(String(fd.get("body") || ""));
-        document.getElementById("formStatus").textContent = "Opening mail draft ✓";
+        const text = String(fd.get("msg") || "").trim();
+        if (!text) return;
+        chatMessages.push({ from: "out", text });
         sound.playPop();
-        window.location.href = `mailto:${EMAIL}?subject=${subj}&body=${body}`;
+        renderSheet("contact");
+        const subj = encodeURIComponent("Hello Raji — from your portfolio");
+        const body = encodeURIComponent(text);
+        setTimeout(() => {
+          window.location.href = `mailto:${EMAIL}?subject=${subj}&body=${body}`;
+        }, 350);
       });
     }
+  }
+
+  // Allow direct hash deep-links (#projects, #vinyl, #contact, #eval, #cv, #about)
+  const initialHash = window.location.hash.replace("#", "");
+  if (TITLES[initialHash]) {
+    openSection(initialHash);
   }
 })();
