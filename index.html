@@ -1,1039 +1,701 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f9f9f7" id="meta-theme-color" />
-    <link rel="icon" href="assets/monogram.svg" type="image/svg+xml" />
-    <title>Ayatullah Raji — Developer, AI Video &amp; Illustration</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Raji Ayatullah — Product Engineer &amp; AI Evaluation Specialist</title>
     <meta
       name="description"
-      content="Ayatullah Raji — Developer at Zynra Studio, core developer of Spacel.app, AI video creator (bremvids), and illustrator."
+      content="Portfolio of Raji Ayatullah — Product Engineer at Zynra Studio, core developer of spacel.app (iOS, Android &amp; Web), and AI Evaluation Specialist with 900+ hours evaluating LLM reasoning."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Ayatullah Raji" />
-    <meta property="og:url" content="https://ayatullahraji.loc.cc/" />
-    <meta
-      property="og:title"
-      content="Ayatullah Raji — Developer, AI Video &amp; Illustration"
-    />
+    <meta property="og:title" content="Raji Ayatullah — Product Engineer &amp; AI Evaluation Specialist" />
     <meta
       property="og:description"
-      content="Developer at Zynra Studio, one of the main developers of Spacel.app, AI video creator (bremvids), and illustrator."
+      content="Product Engineer at Zynra Studio, core builder of spacel.app, and AI Evaluation Specialist."
     />
-    <meta
-      property="og:image"
-      content="https://ayatullahraji.loc.cc/assets/social-preview.png"
-    />
-    <meta
-      property="og:image:alt"
-      content="Ayatullah Raji — Portfolio specification sheet"
-    />
+    <meta property="og:image" content="assets/social-preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Ayatullah Raji — Portfolio"
-    />
+    <meta name="twitter:title" content="Raji Ayatullah — Product Engineer &amp; AI Evaluation Specialist" />
     <meta
       name="twitter:description"
-      content="Developer at Zynra Studio, core developer of Spacel.app, AI video creator (bremvids), and illustrator."
+      content="Product Engineer at Zynra Studio, core builder of spacel.app, and AI Evaluation Specialist."
     />
-    <meta
-      name="twitter:image"
-      content="https://ayatullahraji.loc.cc/assets/social-preview.png"
-    />
-    <meta
-      name="twitter:image:alt"
-      content="Ayatullah Raji — Portfolio specification sheet"
-    />
+    <meta name="twitter:image" content="assets/social-preview.png" />
+    <link rel="icon" type="image/svg+xml" href="assets/monogram.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preload"
-      href="assets/fonts/plus-jakarta-sans-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Shantell+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
     />
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem("ra-theme");
-          var prefersDark =
-            window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var theme = saved === "dark" || saved === "light" ? saved : prefersDark ? "dark" : "light";
-          document.documentElement.setAttribute("data-theme", theme);
-          var meta = document.getElementById("meta-theme-color");
-          if (meta) meta.setAttribute("content", theme === "dark" ? "#0d0f13" : "#f9f9f7");
-          var reduceMotion =
-            window.matchMedia &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          if (!reduceMotion) {
-            document.documentElement.classList.add("js-motion");
-          }
-        } catch (e) {}
-      })();
-    </script>
-    <link rel="stylesheet" href="assets/site.css" />
-    <script defer src="assets/site.js"></script>
+    <link rel="stylesheet" href="assets/doodle.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
-        "name": "Ayatullah Raji",
-        "jobTitle": "Developer, AI Video Creator & Illustrator",
+        "name": "Raji Ayatullah",
+        "jobTitle": "Product Engineer & AI Evaluation Specialist",
         "email": "mailto:bremchevy@gmail.com",
-        "url": "https://ayatullahraji.loc.cc/",
         "sameAs": ["https://github.com/bremchevy"],
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Zynra Studio",
-          "url": "https://zynra.studio"
-        },
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "University of Ibadan"
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Osogbo",
+          "addressRegion": "Osun State",
+          "addressCountry": "Nigeria"
         }
       }
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- Subtle SVG hand-inked stroke filter -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <filter id="sketch" x="-6%" y="-6%" width="112%" height="112%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.032"
+            numOctaves="2"
+            result="noise"
+            seed="7"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="1.5"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
 
-    <header class="site-header">
-      <div class="sheet-column header-inner">
-        <a class="brand-mark" href="#top" aria-label="Ayatullah Raji — Home">
-          <svg
-            class="pixel-ra"
-            width="34"
-            height="18"
-            viewBox="0 0 17 9"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <!-- Pixel R -->
-            <rect x="0" y="0" width="2" height="9" />
-            <rect x="2" y="0" width="4" height="2" />
-            <rect x="6" y="1" width="1" height="3" />
-            <rect x="2" y="4" width="4" height="1" />
-            <rect x="4" y="5" width="2" height="2" />
-            <rect x="5" y="7" width="2" height="2" />
-            <!-- Pixel A -->
-            <rect x="11" y="0" width="4" height="2" />
-            <rect x="10" y="2" width="2" height="7" />
-            <rect x="14" y="2" width="2" height="7" />
-            <rect x="12" y="4" width="2" height="2" />
-            <!-- Blueprint pixel dot -->
-            <rect class="pixel-accent" x="16" y="7" width="1" height="2" />
-          </svg>
-          <span class="brand-code">RA.SPEC</span>
-        </a>
-
-        <nav class="site-nav" aria-label="Primary">
-          <a href="#about">About</a>
-          <a href="#work">Work</a>
-          <a href="#services">Services</a>
-          <a href="#process">Process</a>
-          <a href="#contact">Contact</a>
-        </nav>
-
-        <div class="header-actions">
-          <a
-            class="header-cv"
-            href="assets/raji-ayatullah-cv.pdf"
-            download="raji-ayatullah-cv.pdf"
-            >CV <span class="arrow-down" aria-hidden="true">↓</span></a
-          >
+    <div class="app-shell">
+      <!-- LEFT COLUMN: LIGHT, MINIMALIST HANDWRITTEN EDITORIAL -->
+      <aside class="left-col">
+        <header class="top-bar">
+          <a href="#top" class="brand-mark" id="brandReset">raji.</a>
           <button
             type="button"
-            class="theme-toggle"
-            id="theme-toggle"
-            aria-label="Switch color theme"
-            aria-pressed="false"
-            title="Toggle light and dark theme"
+            class="avail-pill"
+            data-open="contact"
+            aria-label="Open to remote — click to get in touch"
           >
-            <svg
-              class="icon-theme"
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
-            >
-              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.35" />
-              <path d="M8 2a6 6 0 0 1 0 12V2Z" fill="currentColor" />
-            </svg>
+            <span class="avail-dot"></span>
+            open to remote
           </button>
-        </div>
-      </div>
-      <nav class="mobile-nav" aria-label="Section links">
-        <div class="sheet-column mobile-nav-inner">
-          <a href="#about">About</a>
-          <a href="#work">Work</a>
-          <a href="#services">Services</a>
-          <a href="#process">Process</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-      <div class="scroll-progress-track" aria-hidden="true">
-        <div class="scroll-progress-bar" id="scroll-progress"></div>
-      </div>
-    </header>
+        </header>
 
-    <main id="main" tabindex="-1">
-      <!-- HERO -->
-      <section class="sheet-band hero-band" id="top" aria-labelledby="hero-name">
-        <div class="sheet-column hero-column">
-          <span class="corner-tick tl" aria-hidden="true"></span>
-          <span class="corner-tick tr" aria-hidden="true"></span>
-          <span class="corner-tick bl" aria-hidden="true"></span>
-          <span class="corner-tick br" aria-hidden="true"></span>
+        <section class="hero-block">
+          <h1 class="hero-greeting">Hi, I'm Raji<br />Ayatullah.</h1>
+          <svg
+            class="hero-underline"
+            width="206"
+            height="14"
+            viewBox="0 0 206 14"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 9 C 52 3, 142 12, 203 5"
+              stroke="#D97706"
+              stroke-width="3.2"
+              stroke-linecap="round"
+            />
+          </svg>
 
-          <!-- Top blueprint width dimension -->
-          <div class="dim-top" aria-hidden="true">
-            <span class="dim-arrow-left"></span>
-            <span class="dim-rule"></span>
-            <span class="dim-label">768</span>
-            <span class="dim-rule"></span>
-            <span class="dim-arrow-right"></span>
+          <p class="hero-bio">
+            Product Engineer at <strong>Zynra Studio</strong> and core builder behind
+            <span class="hl-mark">spacel.app</span> (iOS, Android &amp; Web). First-Class CS grad
+            with <strong>900+ hours</strong> evaluating LLM reasoning &amp; factuality.
+          </p>
+
+          <nav class="mini-nav" aria-label="Portfolio sections">
+            <button type="button" class="nav-row" data-open="projects" data-sync="projects">
+              <span class="nav-left">
+                <span class="nav-num">01</span>
+                <span class="nav-title">Projects &amp; Builds</span>
+              </span>
+              <span class="nav-meta">5 live apps →</span>
+            </button>
+
+            <button type="button" class="nav-row" data-open="eval" data-sync="eval">
+              <span class="nav-left">
+                <span class="nav-num">02</span>
+                <span class="nav-title">AI Evaluation Lab</span>
+              </span>
+              <span class="nav-meta">Outlier · Scale · Appen</span>
+            </button>
+
+            <button type="button" class="nav-row" data-open="cv" data-sync="cv">
+              <span class="nav-left">
+                <span class="nav-num">03</span>
+                <span class="nav-title">Experience &amp; CV</span>
+              </span>
+              <span class="nav-meta">B.Sc. CS (1st Class)</span>
+            </button>
+
+            <button type="button" class="nav-row" data-open="vinyl" data-sync="vinyl">
+              <span class="nav-left">
+                <span class="nav-num">04</span>
+                <span class="nav-title">Now Spinning</span>
+              </span>
+              <span class="nav-meta" id="leftTrackMeta">Spotify rotation</span>
+            </button>
+          </nav>
+        </section>
+
+        <footer class="left-footer">
+          <div class="footer-links">
+            <button type="button" data-open="contact">Email</button>
+            <a href="https://github.com/bremchevy" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a href="assets/raji-ayatullah-cv.pdf" target="_blank" rel="noopener noreferrer">
+              CV.pdf
+            </a>
           </div>
+          <span class="footer-loc">Osogbo, NG ✦</span>
+        </footer>
+      </aside>
 
-          <!-- Blueprint signature hero stage -->
-          <div class="hero-stage" id="hero-stage">
-            <div class="hero-meta-top" aria-hidden="true">
-              <span class="mono-tag">FIG. 01 // SIGNATURE</span>
-              <span class="mono-tag stage-coords" id="stage-coords">760 × 320</span>
-            </div>
+      <!-- RIGHT COLUMN: PURE INSTRUCTION-FREE LIVING DOODLE STAGE -->
+      <main class="stage-col" id="stageCol">
+        <div class="stage-board" id="stageBoard">
+          <!-- Subtle hand-drawn connecting arcs & ambient marks -->
+          <svg
+            class="stage-ambient"
+            viewBox="0 0 960 760"
+            preserveAspectRatio="xMidYMid meet"
+            fill="none"
+            filter="url(#sketch)"
+            aria-hidden="true"
+          >
+            <path
+              d="M270 198 Q 315 162 355 186"
+              stroke="#1D1B18"
+              stroke-width="1.8"
+              stroke-dasharray="6 6"
+              stroke-linecap="round"
+              opacity="0.38"
+            />
+            <path
+              d="M565 196 Q 600 218 635 196"
+              stroke="#1D1B18"
+              stroke-width="1.8"
+              stroke-dasharray="6 6"
+              stroke-linecap="round"
+              opacity="0.38"
+            />
+            <path
+              d="M360 544 Q 398 518 436 538"
+              stroke="#1D1B18"
+              stroke-width="1.8"
+              stroke-dasharray="6 6"
+              stroke-linecap="round"
+              opacity="0.38"
+            />
+            <path
+              d="M890 108 L894 94 L898 108 L912 112 L898 116 L894 130 L890 116 L876 112 Z"
+              fill="#F59E0B"
+              opacity="0.72"
+            />
+            <path
+              d="M66 392 L69 382 L72 392 L82 395 L72 398 L69 408 L66 398 L56 395 Z"
+              fill="#3B82F6"
+              opacity="0.55"
+            />
+          </svg>
 
-            <!-- Side height dimension (desktop) -->
-            <div class="dim-side" aria-hidden="true">
-              <span class="dim-v-rule"></span>
-              <span class="dim-label">320</span>
-              <span class="dim-v-rule"></span>
-            </div>
-
-            <div class="sig-wrap" id="sig-wrap">
+          <!-- 1. RAJI · ABOUT (Kappa-OS-style Cel-Shaded Hand-Drawn Portrait matching Raji's photo) -->
+          <div
+            class="doodle-item"
+            data-id="about"
+            role="button"
+            tabindex="0"
+            aria-label="About Raji Ayatullah"
+          >
+            <div class="doodle-visual">
+              <span class="raji-bubble" id="rajiBubble">hey there!</span>
               <svg
-                class="sig-svg"
-                viewBox="0 0 760 320"
-                role="img"
-                aria-label="Raji calligraphic signature logo"
+                width="188"
+                height="210"
+                viewBox="0 0 188 210"
+                fill="none"
+                filter="url(#sketch)"
               >
-                <defs>
-                  <!-- Centerline pen-stroke masks in natural handwriting order -->
-                  <mask id="sig-mask-r" maskUnits="userSpaceOnUse">
-                    <path
-                      class="sig-stroke sig-mask-r"
-                      pathLength="1"
-                      d="M 334 114 L 254 214 C 266 178 318 104 378 78 C 414 66 420 88 394 118 C 368 144 342 158 331 162 C 328 188 338 214 358 214 C 370 214 380 206 388 198"
-                      fill="none"
-                      stroke="#fff"
-                      stroke-width="26"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </mask>
-                  <mask id="sig-mask-a" maskUnits="userSpaceOnUse">
-                    <path
-                      class="sig-stroke sig-mask-a"
-                      pathLength="1"
-                      d="M 424 162 C 402 154 376 174 376 196 C 376 208 394 204 416 174 L 428 160 L 408 198 C 408 205 422 203 434 196"
-                      fill="none"
-                      stroke="#fff"
-                      stroke-width="22"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </mask>
-                  <mask id="sig-mask-j" maskUnits="userSpaceOnUse">
-                    <path
-                      class="sig-stroke sig-mask-j"
-                      pathLength="1"
-                      d="M 432 196 L 464 160 L 410 222 L 362 276 C 362 260 390 232 426 208 L 462 188"
-                      fill="none"
-                      stroke="#fff"
-                      stroke-width="22"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </mask>
-                  <mask id="sig-mask-i" maskUnits="userSpaceOnUse">
-                    <path
-                      class="sig-stroke sig-mask-i"
-                      pathLength="1"
-                      d="M 456 192 L 489 160 L 458 200 C 464 206 482 198 494 188"
-                      fill="none"
-                      stroke="#fff"
-                      stroke-width="20"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </mask>
-                </defs>
+                <!-- Offset ink shadow -->
+                <rect x="14" y="14" width="164" height="186" rx="24" fill="#1D1B18" />
+                <!-- Warm portrait card backdrop -->
+                <rect
+                  x="8"
+                  y="8"
+                  width="164"
+                  height="186"
+                  rx="24"
+                  fill="#EFE7D6"
+                  stroke="#1D1B18"
+                  stroke-width="2.8"
+                />
 
-                <!-- 1. Name "Raji" in authentic Herr Von Muellerhoff vector paths -->
-                <g class="sig-word" fill="currentColor">
-                  <path mask="url(#sig-mask-r)" d="M329.048 136.008 328.344 154.84Q330.104 157.128 333.976 157.128Q343.128 157.128 361.344 143.136Q379.56 129.144 394.256 111.456Q408.952 93.768 408.952 84.44000000000001Q408.952 77.224 399.272 77.224Q385.544 77.224 366.008 87.432Q346.472 97.64 327.288 113.56800000000001Q308.104 129.496 291.296 147.36Q274.488 165.224 264.01599999999996 182.38400000000001Q253.54399999999998 199.544 253.54399999999998 210.28Q253.54399999999998 211.688 254.776 211.688Q259.88 211.688 277.128 191.184Q294.376 170.68 310.304 147.712Q326.23199999999997 124.744 329.224 117.0Q329.752 115.768 330.28 115.768Q332.216 115.768 332.216 120.608Q332.216 125.44800000000001 331.336 126.68Q329.4 131.96 323.592 140.936Q310.03999999999996 162.232 285.13599999999997 188.10399999999998Q260.23199999999997 213.976 254.248 213.976Q251.432 213.976 251.432 210.28Q251.432 196.552 267.976 173.232Q284.52 149.912 307.488 128.352Q330.456 106.792 356.592 90.952Q382.728 75.112 399.976 75.112Q414.76 75.112 414.76 85.67200000000001Q414.76 93.944 405.608 106.88Q396.456 119.816 383.608 131.608Q370.76 143.4 355.624 151.848Q340.488 160.296 329.576 160.296Q328.696 160.296 328.168 160.12Q329.928 212.216 345.24 212.216Q350.52 212.216 358.70399999999995 208.96Q366.888 205.704 372.52 202.36L378.152 199.016Q379.56 198.136 380.264 198.136Q380.96799999999996 198.136 380.96799999999996 198.752Q380.96799999999996 199.368 379.736 200.424Q377.272 202.008 373.4 204.472Q369.528 206.936 359.848 211.072Q350.168 215.208 343.92 215.208Q337.672 215.208 333.448 211.248Q329.224 207.288 327.11199999999997 200.424Q323.06399999999996 188.10399999999998 323.06399999999996 171.296Q323.06399999999996 154.488 325.08799999999997 144.808Q327.11199999999997 135.128 328.696 135.128Q329.048 135.128 329.048 136.008Z" />
-                  <path mask="url(#sig-mask-a)" d="M430.424 184.056 430.59999999999997 186.344Q402.264 205.176 396.104 205.176Q395.048 205.176 395.048 203.944Q395.048 200.248 397.864 193.38400000000001L398.74399999999997 190.92000000000002Q398.74399999999997 190.568 398.128 190.568Q397.512 190.568 387.832 197.608Q378.328 204.648 375.424 204.648Q372.52 204.648 372.52 199.368Q372.52 184.76 389.152 170.856Q405.784 156.952 429.192 156.952Q431.304 156.952 431.304 158.712Q431.304 160.472 414.76 179.216Q398.216 197.96 398.216 201.832Q398.216 202.536 399.272 202.536Q400.328 202.536 408.248 197.96Q416.168 193.38400000000001 423.20799999999997 188.808Z M402.44 184.232Q405.43199999999996 181.94400000000002 414.0559999999999 172.08800000000002Q422.67999999999995 162.232 422.67999999999995 160.648Q422.67999999999995 159.94400000000002 421.272 159.94400000000002Q413.176 159.94400000000002 402.43999999999994 167.424Q391.70399999999995 174.904 384.22399999999993 184.40800000000002Q376.74399999999997 193.912 376.74399999999997 199.72Q376.74399999999997 200.776 377.79999999999995 200.776Q378.856 200.776 381.23199999999997 199.45600000000002Q383.608 198.136 387.03999999999996 195.76Q390.472 193.38400000000001 392.936 191.624Q401.38399999999996 185.288 402.44 184.232Z" />
-                  <path mask="url(#sig-mask-j)" d="M362.664 272.76Q362.664 274.872 364.248 274.872Q367.064 274.872 410.888 219.784Q362.664 254.456 362.664 272.76Z M428.488 187.752 427.96 185.64Q429.016 184.936 431.392 183.264Q433.768 181.592 437.816 178.864Q441.864 176.136 446.352 172.088Q450.84 168.04 454.79999999999995 163.112Q458.76 158.184 459.64 157.216Q460.52 156.248 464.216 156.248Q467.912 156.248 467.912 158.008Q467.912 158.536 467.55999999999995 158.888Q467.20799999999997 159.24 466.24 160.38400000000001Q465.272 161.52800000000002 463.072 164.168Q460.872 166.808 458.056 170.152L432.36 202.888Q435.88 200.776 447.32 193.736L462.808 184.056L462.984 186.344Q456.12 190.744 448.552 195.32L428.136 207.992Q394.344 250.232 375.336 268.888Q366.008 278.03999999999996 363.016 278.03999999999996Q361.432 278.03999999999996 360.464 276.71999999999997Q359.496 275.4 359.496 273.99199999999996Q359.496 251.816 415.64 213.8Q418.808 209.928 422.592 205.088Q426.376 200.248 428.84 197.168Q431.304 194.088 433.24 191.8Q435.176 189.512 442.74399999999997 179.128L436.408 182.824Q432.18399999999997 185.288 428.488 187.752Z" />
-                  <path mask="url(#sig-mask-i)" d="M456.12 202.008Q458.05600000000004 197.608 471.696 181.94400000000002Q485.336 166.28 492.37600000000003 159.24Q493.432 157.832 493.432 157.216Q493.432 156.6 492.024 156.424L487.976 156.072Q486.56800000000004 156.072 485.336 157.48000000000002Q473.36800000000005 169.624 462.72 183.96800000000002Q452.072 198.312 452.072 201.744Q452.072 205.176 454.184 205.176Q457.0 205.176 465.624 200.512Q474.24800000000005 195.848 481.464 191.096L488.68 186.344L488.504 184.056Q460.168 202.712 457.0 202.712Q456.12 202.712 456.12 202.008Z" />
-                  <!-- 2. Dots over j and i -->
-                  <path class="sig-dot sig-dot-j" d="M472.312 146.392Q469.32 146.392 469.32 143.664Q469.32 140.936 471.96000000000004 138.472Q474.6 136.008 476.448 136.008Q478.296 136.008 479.264 137.06400000000002Q480.23199999999997 138.12 480.23199999999997 139.52800000000002Q480.23199999999997 140.936 477.768 143.664Q475.304 146.392 472.312 146.392Z" />
-                  <path class="sig-dot sig-dot-i" d="M500.648 146.392Q497.656 146.392 497.656 143.664Q497.656 140.936 500.29600000000005 138.472Q502.93600000000004 136.008 504.784 136.008Q506.632 136.008 507.6 137.06400000000002Q508.56800000000004 138.12 508.56800000000004 139.52800000000002Q508.56800000000004 140.936 506.10400000000004 143.664Q503.64000000000004 146.392 500.648 146.392Z" />
+                <!-- Crisp white collared shirt matching Raji's photo -->
+                <path
+                  d="M20 194 C24 156, 48 144, 90 144 C132 144, 156 156, 160 194 Z"
+                  fill="#FFFFFF"
+                  stroke="#1D1B18"
+                  stroke-width="2.8"
+                />
+                <!-- Subtle shirt shadow fold -->
+                <path
+                  d="M126 152 C142 158, 152 172, 155 194 L132 194 C132 174, 130 160, 126 152 Z"
+                  fill="#E8E4DC"
+                />
+                <!-- Collar lapels -->
+                <path
+                  d="M66 138 L90 164 L76 174 L56 150 Z"
+                  fill="#FFFFFF"
+                  stroke="#1D1B18"
+                  stroke-width="2.4"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M114 138 L90 164 L104 174 L124 150 Z"
+                  fill="#FFFFFF"
+                  stroke="#1D1B18"
+                  stroke-width="2.4"
+                  stroke-linejoin="round"
+                />
+                <line x1="90" y1="164" x2="90" y2="194" stroke="#1D1B18" stroke-width="2.2" />
+                <circle cx="90" cy="180" r="2.2" fill="#1D1B18" />
+
+                <!-- Neck with cel-shade shadow -->
+                <rect
+                  x="74"
+                  y="118"
+                  width="32"
+                  height="30"
+                  rx="10"
+                  fill="#9E6238"
+                  stroke="#1D1B18"
+                  stroke-width="2.6"
+                />
+                <path d="M75 126 C84 134, 98 134, 105 126 L105 138 C96 144, 82 144, 75 138 Z" fill="#7D4A27" />
+
+                <!-- Ears -->
+                <path
+                  d="M49 82 C43 82, 42 96, 49 100"
+                  fill="#A96B3F"
+                  stroke="#1D1B18"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M131 82 C137 82, 138 96, 131 100"
+                  fill="#945931"
+                  stroke="#1D1B18"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+
+                <!-- Head silhouette (matching Raji's proportions) -->
+                <path
+                  d="M50 76 C50 42, 67 29, 90 29 C113 29, 130 42, 130 76 C130 107, 113 130, 90 130 C67 130, 50 107, 50 76 Z"
+                  fill="#B17244"
+                  stroke="#1D1B18"
+                  stroke-width="2.8"
+                />
+                <!-- Cel-shading shadow on right cheek & jaw (Kappa OS cartoon style) -->
+                <path
+                  d="M116 52 C125 62, 128 76, 127 92 C124 112, 109 127, 90 128 C104 123, 115 110, 117 90 C119 74, 118 61, 116 52 Z"
+                  fill="#935931"
+                  opacity="0.7"
+                />
+                <!-- Forehead subtle warm highlight -->
+                <ellipse cx="83" cy="54" rx="16" ry="7" fill="#C78A5B" opacity="0.55" />
+
+                <!-- Crisp low-cut fade / hairline matching Raji's photo -->
+                <path
+                  d="M50 74 C49 41, 66 26, 90 26 C114 26, 131 41, 130 74 L126 74 C126 59, 123 48, 116 44 C107 42, 73 42, 64 44 C57 48, 54 59, 54 74 Z"
+                  fill="#1D1B18"
+                />
+                <!-- Fade texture hash marks (Kappa OS detail!) -->
+                <path
+                  d="M54 56 L56 61 M53 64 L55 68 M126 56 L124 61 M127 64 L125 68"
+                  stroke="#3F3B36"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+
+                <!-- Expressive natural eyebrows -->
+                <g class="raji-eyebrows">
+                  <path
+                    d="M60 68 C66 64, 76 64, 82 67"
+                    stroke="#1D1B18"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M98 67 C104 64, 114 64, 120 68"
+                    stroke="#1D1B18"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                  />
                 </g>
 
-                <!-- 3. Huge thin oval loop swash sweeping around and above the name -->
+                <!-- Expressive Kappa-style cartoon eyes with cursor-tracking pupils -->
+                <ellipse
+                  cx="72"
+                  cy="79"
+                  rx="10.5"
+                  ry="9.5"
+                  fill="#FFFDF8"
+                  stroke="#1D1B18"
+                  stroke-width="2.4"
+                />
+                <ellipse
+                  cx="108"
+                  cy="79"
+                  rx="10.5"
+                  ry="9.5"
+                  fill="#FFFDF8"
+                  stroke="#1D1B18"
+                  stroke-width="2.4"
+                />
+                <g class="raji-pupil" data-cx="72" data-cy="79">
+                  <circle cx="72" cy="79" r="4.2" fill="#1D1B18" />
+                  <circle cx="73.5" cy="77.2" r="1.4" fill="#FFFFFF" />
+                </g>
+                <g class="raji-pupil" data-cx="108" data-cy="79">
+                  <circle cx="108" cy="79" r="4.2" fill="#1D1B18" />
+                  <circle cx="109.5" cy="77.2" r="1.4" fill="#FFFFFF" />
+                </g>
+
+                <!-- Blink eyelids -->
+                <g class="raji-eyelids">
+                  <ellipse cx="72" cy="79" rx="11" ry="10" fill="#B17244" stroke="#1D1B18" stroke-width="2.4" />
+                  <path d="M62 80 Q 72 84 82 80" stroke="#1D1B18" stroke-width="2.4" stroke-linecap="round" />
+                  <ellipse cx="108" cy="79" rx="11" ry="10" fill="#B17244" stroke="#1D1B18" stroke-width="2.4" />
+                  <path d="M98 80 Q 108 84 118 80" stroke="#1D1B18" stroke-width="2.4" stroke-linecap="round" />
+                </g>
+
+                <!-- Authentic broad nose shape + subtle highlight -->
                 <path
-                  class="sig-stroke sig-swash"
-                  pathLength="1"
-                  d="M 244 224 C 158 238 118 188 156 122 C 200 46 352 24 494 46 C 594 62 636 116 604 166 C 584 196 544 212 508 216"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.35"
+                  d="M90 79 L90 93 C84 94, 80 96, 82 99 C85 102, 95 102, 98 99 C100 96, 96 94, 92 93"
+                  fill="#9D6137"
+                  stroke="#1D1B18"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <ellipse cx="89" cy="94" rx="3.2" ry="1.8" fill="#CE9366" opacity="0.7" />
+
+                <!-- Subtle mustache & chin hair matching Raji's photo -->
+                <path
+                  d="M76 106 C82 103, 98 103, 104 106"
+                  stroke="#2B241E"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  opacity="0.78"
+                />
+                <!-- Warm friendly smile -->
+                <path
+                  d="M77 111 C84 117, 96 117, 103 111"
+                  stroke="#1D1B18"
+                  stroke-width="2.6"
                   stroke-linecap="round"
                 />
-
-                <!-- 4. Long, slightly rising horizontal line cutting through the lower third -->
+                <!-- Subtle chin hair strokes -->
                 <path
-                  class="sig-stroke sig-strike"
-                  pathLength="1"
-                  d="M 106 212 L 626 196"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.45"
+                  d="M84 124 L85 127 M90 125 L90 128 M96 124 L95 127"
+                  stroke="#2B241E"
+                  stroke-width="1.8"
                   stroke-linecap="round"
+                  opacity="0.7"
                 />
 
-                <!-- 5. Two small dots at the right end of the horizontal line -->
-                <circle class="sig-dot sig-end-dot-1" cx="639" cy="195.6" r="1.85" fill="currentColor" />
-                <circle class="sig-dot sig-end-dot-2" cx="649" cy="195.3" r="1.85" fill="currentColor" />
+                <!-- Hidden Easter-Egg Kappa-OS Sunglasses (drops down on double-click or button) -->
+                <g class="raji-shades">
+                  <rect x="55" y="70" width="32" height="21" rx="6" fill="#1D1B18" stroke="#1D1B18" stroke-width="2.2" />
+                  <rect x="93" y="70" width="32" height="21" rx="6" fill="#1D1B18" stroke="#1D1B18" stroke-width="2.2" />
+                  <path d="M87 77 L93 77" stroke="#1D1B18" stroke-width="3.5" />
+                  <path d="M49 77 L55 77 M125 77 L131 77" stroke="#1D1B18" stroke-width="3" />
+                  <path d="M61 75 L69 85 M99 75 L107 85" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.35" />
+                </g>
               </svg>
             </div>
+            <span class="doodle-label">Raji · About</span>
           </div>
 
-          <!-- Identity strip -->
-          <div class="identity-strip hero-stagger-identity">
-            <div class="identity-main">
-              <div class="identity-title-row">
-                <h1 id="hero-name">Ayatullah Raji</h1>
-              </div>
-              <p class="identity-subtitle">
-                Developer · AI video creator (bremvids) · Illustrator
-              </p>
-            </div>
-            <div class="identity-cta">
-              <a class="btn btn-primary" href="mailto:bremchevy@gmail.com">
-                Email me <span class="arrow-ne" aria-hidden="true">↗</span>
-              </a>
-              <a
-                class="btn btn-secondary"
-                href="assets/raji-ayatullah-cv.pdf"
-                download="raji-ayatullah-cv.pdf"
-              >
-                Download CV <span class="arrow-down" aria-hidden="true">↓</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Spec-sheet facts grid -->
-          <div class="facts-grid" aria-label="Profile details">
-            <div class="fact-row" style="--fact-i: 0">
-              <span class="fact-index" aria-hidden="true">01</span>
-              <span class="fact-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3l-2 10"
-                    stroke="currentColor"
-                    stroke-width="1.3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </span>
-              <span class="fact-text">
-                Developer at
-                <a href="https://zynra.studio" target="_blank" rel="noopener noreferrer"
-                  >Zynra Studio</a
-                >
-                · Main developer of
-                <a href="https://spacel.app/" target="_blank" rel="noopener noreferrer"
-                  >Spacel.app</a
-                >
-              </span>
-            </div>
-
-            <div class="fact-row" style="--fact-i: 1">
-              <span class="fact-index" aria-hidden="true">02</span>
-              <span class="fact-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <rect
-                    x="2"
-                    y="3.5"
-                    width="12"
-                    height="9"
-                    rx="1.5"
-                    stroke="currentColor"
-                    stroke-width="1.3"
-                  />
-                  <path d="M6.8 6.2 10.2 8l-3.4 1.8V6.2Z" fill="currentColor" />
-                </svg>
-              </span>
-              <span class="fact-text">AI video creator (bremvids) &amp; illustrator</span>
-            </div>
-
-            <div class="fact-row" style="--fact-i: 2">
-              <span class="fact-index" aria-hidden="true">03</span>
-              <span class="fact-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M8 14s4.5-3.8 4.5-7.5a4.5 4.5 0 1 0-9 0C3.5 10.2 8 14 8 14Z"
-                    stroke="currentColor"
-                    stroke-width="1.3"
-                    stroke-linejoin="round"
-                  />
-                  <circle cx="8" cy="6.5" r="1.4" stroke="currentColor" stroke-width="1.3" />
-                </svg>
-              </span>
-              <span class="fact-text">Osogbo, Nigeria — working worldwide</span>
-            </div>
-
-            <div class="fact-row" style="--fact-i: 3">
-              <span class="fact-index" aria-hidden="true">04</span>
-              <span class="fact-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <rect
-                    x="2"
-                    y="3.5"
-                    width="12"
-                    height="9"
-                    rx="1.5"
-                    stroke="currentColor"
-                    stroke-width="1.3"
-                  />
-                  <path
-                    d="M2.5 4.5 8 8.7l5.5-4.2"
-                    stroke="currentColor"
-                    stroke-width="1.3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </span>
-              <span class="fact-text fact-inline-action">
-                <a href="mailto:bremchevy@gmail.com">bremchevy@gmail.com</a>
-                <button
-                  type="button"
-                  class="copy-chip"
-                  data-copy="bremchevy@gmail.com"
-                  aria-label="Copy email address"
-                >
-                  Copy
-                </button>
-              </span>
-            </div>
-
-            <div class="fact-row" style="--fact-i: 4">
-              <span class="fact-index" aria-hidden="true">05</span>
-              <span class="fact-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M6.2 12.6c-2.8.8-2.8-1.4-3.9-1.7M10.1 13.8v-2.2a1.9 1.9 0 0 0-.5-1.5c1.8-.2 3.7-.9 3.7-4a3.1 3.1 0 0 0-.8-2.1 2.9 2.9 0 0 0-.1-2.1s-.7-.2-2.2.8a7.6 7.6 0 0 0-4 0c-1.5-1-2.2-.8-2.2-.8a2.9 2.9 0 0 0-.1 2.1 3.1 3.1 0 0 0-.8 2.1c0 3.1 1.9 3.8 3.7 4a1.9 1.9 0 0 0-.5 1.5v2.2"
-                    stroke="currentColor"
-                    stroke-width="1.25"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </span>
-              <span class="fact-text">
-                <a
-                  href="https://github.com/bremchevy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >github.com/bremchevy</a
-                >
-              </span>
-            </div>
-
-            <div class="fact-row" style="--fact-i: 5">
-              <span class="fact-index" aria-hidden="true">06</span>
-              <span class="fact-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M4 2.5h5.2L12.5 5.8v7.7H4V2.5Z"
-                    stroke="currentColor"
-                    stroke-width="1.3"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M9 2.5v3.5h3.5M6 8.5h4M6 10.8h2.5"
-                    stroke="currentColor"
-                    stroke-width="1.2"
-                    stroke-linecap="round"
-                  />
-                </svg>
-              </span>
-              <span class="fact-text">
-                <a
-                  href="assets/raji-ayatullah-cv.pdf"
-                  download="raji-ayatullah-cv.pdf"
-                  >Download CV (PDF)</a
-                >
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- HATCHED DIVIDER -->
-      <div class="hatch-divider" data-reveal="hatch" aria-hidden="true">
-        <div class="sheet-column hatch-inner">
-          <span class="hatch-dim">32</span>
-        </div>
-      </div>
-
-      <!-- ABOUT -->
-      <section class="sheet-band" id="about" aria-labelledby="about-heading">
-        <div class="sheet-column section-column" data-reveal="section">
-          <span class="corner-tick tl" aria-hidden="true"></span>
-          <span class="corner-tick tr" aria-hidden="true"></span>
-
-          <div class="section-head">
-            <span class="section-index">01</span>
-            <h2 id="about-heading">About</h2>
-            <span class="section-meta">OVERVIEW</span>
-          </div>
-
-          <div class="about-body" data-reveal="item">
-            <div class="about-margin" aria-hidden="true">
-              <span>NOTE // BIO</span>
-              <span class="about-margin-rule"></span>
-              <span>REV. 01</span>
-            </div>
-            <p>
-              I am Ayatullah Raji — a developer at
-              <a class="draw-link" href="https://zynra.studio" target="_blank" rel="noopener noreferrer"
-                >Zynra Studio</a
-              >
-              and one of the main developers of
-              <a class="draw-link" href="https://spacel.app/" target="_blank" rel="noopener noreferrer"
-                >Spacel.app</a
-              >, where I built and maintain the iOS app, Android app, and website.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- HATCHED DIVIDER -->
-      <div class="hatch-divider" data-reveal="hatch" aria-hidden="true">
-        <div class="sheet-column hatch-inner">
-          <span class="hatch-dim">32</span>
-        </div>
-      </div>
-
-      <!-- SELECTED WORK -->
-      <section class="sheet-band" id="work" aria-labelledby="work-heading">
-        <div class="sheet-column section-column" data-reveal="section">
-          <span class="corner-tick tl" aria-hidden="true"></span>
-          <span class="corner-tick tr" aria-hidden="true"></span>
-
-          <div class="section-head">
-            <span class="section-index">02</span>
-            <h2 id="work-heading">Selected Work</h2>
-            <span class="section-meta">04 PROJECTS</span>
-          </div>
-
-          <ol class="work-list">
-            <li class="work-item" data-reveal="item">
-              <a
-                class="work-thumb-link"
-                href="https://spacel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                tabindex="-1"
-                aria-hidden="true"
-              >
-                <img
-                  src="assets/project-spacel.webp"
-                  alt="Spacel workspace marketplace preview"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="thumb-overlay">
-                  <span class="thumb-bracket tl"></span>
-                  <span class="thumb-bracket tr"></span>
-                  <span class="thumb-bracket bl"></span>
-                  <span class="thumb-bracket br"></span>
-                  <span class="thumb-spec">FIG. 02.1 · 16:10</span>
-                </span>
-              </a>
-              <div class="work-content">
-                <div class="work-header">
-                  <span class="work-num">01</span>
-                  <h3>
-                    <a href="https://spacel.app/" target="_blank" rel="noopener noreferrer"
-                      >Spacel</a
-                    >
-                  </h3>
-                  <span class="work-spec-meta" aria-hidden="true">iOS · ANDROID · WEB</span>
-                </div>
-                <p class="work-desc">
-                  One of the main developers — developed the iOS and Android apps
-                  and the website, building and maintaining features across the
-                  product.
-                </p>
-                <div class="work-footer">
-                  <ul class="tag-list" aria-label="Scope">
-                    <li>iOS</li>
-                    <li>Android</li>
-                    <li>Web</li>
-                  </ul>
-                  <div class="work-links">
-                    <a
-                      class="spec-btn spec-btn-live"
-                      href="https://spacel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      ><span class="spec-btn-dot" aria-hidden="true"></span>Live
-                      <span class="arrow-ne" aria-hidden="true">↗</span></a
-                    >
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="work-item" data-reveal="item">
-              <a
-                class="work-thumb-link"
-                href="https://pulse-fitness-tracker-dun.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                tabindex="-1"
-                aria-hidden="true"
-              >
-                <img
-                  src="assets/project-pulse.webp"
-                  alt="Pulse fitness tracker preview"
-                  width="960"
-                  height="600"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="thumb-overlay">
-                  <span class="thumb-bracket tl"></span>
-                  <span class="thumb-bracket tr"></span>
-                  <span class="thumb-bracket bl"></span>
-                  <span class="thumb-bracket br"></span>
-                  <span class="thumb-spec">FIG. 02.2 · 16:10</span>
-                </span>
-              </a>
-              <div class="work-content">
-                <div class="work-header">
-                  <span class="work-num">02</span>
-                  <h3>
-                    <a
-                      href="https://pulse-fitness-tracker-dun.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Pulse — Fitness Tracker</a
-                    >
-                  </h3>
-                  <span class="work-spec-meta" aria-hidden="true">WEB APP</span>
-                </div>
-                <p class="work-desc">
-                  A fitness tracker for logging workouts and following your
-                  training progress.
-                </p>
-                <div class="work-footer">
-                  <ul class="tag-list" aria-label="Scope">
-                    <li>Fitness</li>
-                    <li>Web app</li>
-                  </ul>
-                  <div class="work-links">
-                    <a
-                      class="spec-btn spec-btn-live"
-                      href="https://pulse-fitness-tracker-dun.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      ><span class="spec-btn-dot" aria-hidden="true"></span>Live
-                      <span class="arrow-ne" aria-hidden="true">↗</span></a
-                    >
-                    <a
-                      class="spec-btn"
-                      href="https://github.com/bremchevy/pulse-fitness-tracker"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >GitHub <span class="arrow-ne" aria-hidden="true">↗</span></a
-                    >
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="work-item" data-reveal="item">
-              <a
-                class="work-thumb-link"
-                href="https://nomad-eats-food-discovery.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                tabindex="-1"
-                aria-hidden="true"
-              >
-                <img
-                  src="assets/project-nomad-eats.webp"
-                  alt="Nomad Eats food discovery preview"
-                  width="960"
-                  height="600"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="thumb-overlay">
-                  <span class="thumb-bracket tl"></span>
-                  <span class="thumb-bracket tr"></span>
-                  <span class="thumb-bracket bl"></span>
-                  <span class="thumb-bracket br"></span>
-                  <span class="thumb-spec">FIG. 02.3 · 16:10</span>
-                </span>
-              </a>
-              <div class="work-content">
-                <div class="work-header">
-                  <span class="work-num">03</span>
-                  <h3>
-                    <a
-                      href="https://nomad-eats-food-discovery.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Nomad Eats — Food Discovery</a
-                    >
-                  </h3>
-                  <span class="work-spec-meta" aria-hidden="true">WEB APP</span>
-                </div>
-                <p class="work-desc">
-                  A food discovery app for finding restaurants and dishes worth
-                  travelling for.
-                </p>
-                <div class="work-footer">
-                  <ul class="tag-list" aria-label="Scope">
-                    <li>Food discovery</li>
-                    <li>Web app</li>
-                  </ul>
-                  <div class="work-links">
-                    <a
-                      class="spec-btn spec-btn-live"
-                      href="https://nomad-eats-food-discovery.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      ><span class="spec-btn-dot" aria-hidden="true"></span>Live
-                      <span class="arrow-ne" aria-hidden="true">↗</span></a
-                    >
-                    <a
-                      class="spec-btn"
-                      href="https://github.com/bremchevy/nomad-eats-food-discovery"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >GitHub <span class="arrow-ne" aria-hidden="true">↗</span></a
-                    >
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="work-item" data-reveal="item">
-              <a
-                class="work-thumb-link"
-                href="https://mindgarden-study-planner.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                tabindex="-1"
-                aria-hidden="true"
-              >
-                <img
-                  src="assets/project-mindgarden.webp"
-                  alt="MindGarden AI study planner preview"
-                  width="960"
-                  height="600"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="thumb-overlay">
-                  <span class="thumb-bracket tl"></span>
-                  <span class="thumb-bracket tr"></span>
-                  <span class="thumb-bracket bl"></span>
-                  <span class="thumb-bracket br"></span>
-                  <span class="thumb-spec">FIG. 02.4 · 16:10</span>
-                </span>
-              </a>
-              <div class="work-content">
-                <div class="work-header">
-                  <span class="work-num">04</span>
-                  <h3>
-                    <a
-                      href="https://mindgarden-study-planner.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >MindGarden — AI Study Planner</a
-                    >
-                  </h3>
-                  <span class="work-spec-meta" aria-hidden="true">WEB APP</span>
-                </div>
-                <p class="work-desc">
-                  An AI study planner that organises study tasks, focus sessions
-                  and revision plans.
-                </p>
-                <div class="work-footer">
-                  <ul class="tag-list" aria-label="Scope">
-                    <li>AI</li>
-                    <li>Study planner</li>
-                  </ul>
-                  <div class="work-links">
-                    <a
-                      class="spec-btn spec-btn-live"
-                      href="https://mindgarden-study-planner.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      ><span class="spec-btn-dot" aria-hidden="true"></span>Live
-                      <span class="arrow-ne" aria-hidden="true">↗</span></a
-                    >
-                    <a
-                      class="spec-btn"
-                      href="https://github.com/bremchevy/mindgarden-study-planner"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >GitHub <span class="arrow-ne" aria-hidden="true">↗</span></a
-                    >
-                  </div>
-                </div>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- HATCHED DIVIDER -->
-      <div class="hatch-divider" data-reveal="hatch" aria-hidden="true">
-        <div class="sheet-column hatch-inner">
-          <span class="hatch-dim">32</span>
-        </div>
-      </div>
-
-      <!-- SERVICES -->
-      <section class="sheet-band" id="services" aria-labelledby="services-heading">
-        <div class="sheet-column section-column" data-reveal="section">
-          <span class="corner-tick tl" aria-hidden="true"></span>
-          <span class="corner-tick tr" aria-hidden="true"></span>
-
-          <div class="section-head">
-            <span class="section-index">03</span>
-            <h2 id="services-heading">Services</h2>
-            <span class="section-meta">CAPABILITIES</span>
-          </div>
-
-          <ul class="spec-rows">
-            <li class="spec-row" data-reveal="item">
-              <span class="spec-key">
-                <span class="service-num">01</span>
-                <span class="service-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path
-                      d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3l-2 10"
-                      stroke="currentColor"
-                      stroke-width="1.3"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-                <span class="service-name">Development</span>
-              </span>
-              <span class="spec-val"
-                >Web and mobile apps, MVPs, and AI-powered products built
-                end-to-end.</span
-              >
-            </li>
-            <li class="spec-row" data-reveal="item">
-              <span class="spec-key">
-                <span class="service-num">02</span>
-                <span class="service-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <rect
-                      x="2"
-                      y="3.5"
-                      width="12"
-                      height="9"
-                      rx="1.5"
-                      stroke="currentColor"
-                      stroke-width="1.3"
-                    />
-                    <path
-                      d="M6.8 6.2 10.2 8l-3.4 1.8V6.2Z"
-                      stroke="currentColor"
-                      stroke-width="1.1"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-                <span class="service-name">AI Video</span>
-              </span>
-              <span class="spec-val"
-                >Short-form and concept AI video creation under bremvids.</span
-              >
-            </li>
-            <li class="spec-row" data-reveal="item">
-              <span class="spec-key">
-                <span class="service-num">03</span>
-                <span class="service-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path
-                      d="M11.3 2.5 13.5 4.7 6 12.2l-3.2 1 1-3.2 7.5-7.5Z"
-                      stroke="currentColor"
-                      stroke-width="1.3"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="m9.6 4.2 2.2 2.2"
-                      stroke="currentColor"
-                      stroke-width="1.3"
-                      stroke-linecap="round"
-                    />
-                  </svg>
-                </span>
-                <span class="service-name">Illustration</span>
-              </span>
-              <span class="spec-val"
-                >Original digital illustration and visual direction for products
-                and stories.</span
-              >
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- HATCHED DIVIDER -->
-      <div class="hatch-divider" data-reveal="hatch" aria-hidden="true">
-        <div class="sheet-column hatch-inner">
-          <span class="hatch-dim">32</span>
-        </div>
-      </div>
-
-      <!-- PROCESS -->
-      <section class="sheet-band" id="process" aria-labelledby="process-heading">
-        <div class="sheet-column section-column" data-reveal="section">
-          <span class="corner-tick tl" aria-hidden="true"></span>
-          <span class="corner-tick tr" aria-hidden="true"></span>
-
-          <div class="section-head">
-            <span class="section-index">04</span>
-            <h2 id="process-heading">Process</h2>
-            <span class="section-meta">03 STEPS</span>
-          </div>
-
-          <div class="process-wrap" id="process-wrap">
-            <div class="process-track" aria-hidden="true">
-              <span class="process-track-fill" id="process-fill"></span>
-            </div>
-            <ol class="process-grid">
-              <li class="process-step" data-reveal="item">
-                <span class="step-node" aria-hidden="true">01</span>
-                <span class="step-code">STEP 01</span>
-                <h3>Send the brief</h3>
-                <p>
-                  Email bremchevy@gmail.com with what you want to build or create.
-                </p>
-              </li>
-              <li class="process-step" data-reveal="item">
-                <span class="step-node" aria-hidden="true">02</span>
-                <span class="step-code">STEP 02</span>
-                <h3>Build &amp; iterate</h3>
-                <p>
-                  Scope, implementation, and visual polish handled directly
-                  end-to-end.
-                </p>
-              </li>
-              <li class="process-step" data-reveal="item">
-                <span class="step-node" aria-hidden="true">03</span>
-                <span class="step-code">STEP 03</span>
-                <h3>Deliver</h3>
-                <p>Production-ready handoff with clean code and assets.</p>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <!-- HATCHED DIVIDER -->
-      <div class="hatch-divider" data-reveal="hatch" aria-hidden="true">
-        <div class="sheet-column hatch-inner">
-          <span class="hatch-dim">32</span>
-        </div>
-      </div>
-
-      <!-- CONTACT / CTA -->
-      <section class="sheet-band" id="contact" aria-labelledby="contact-heading">
-        <div class="sheet-column section-column contact-column" data-reveal="section">
-          <span class="corner-tick tl" aria-hidden="true"></span>
-          <span class="corner-tick tr" aria-hidden="true"></span>
-          <span class="corner-tick bl" aria-hidden="true"></span>
-          <span class="corner-tick br" aria-hidden="true"></span>
-
-          <div class="section-head">
-            <span class="section-index">05</span>
-            <h2 id="contact-heading">Contact</h2>
-            <span class="section-meta">DIRECT</span>
-          </div>
-
-          <div class="contact-body" data-reveal="item">
-            <p class="contact-lead">Have a project in mind?</p>
-            <p class="contact-sub">
-              Reach out directly for web or mobile development, AI video, or
-              illustration.
-            </p>
-            <a class="contact-email" href="mailto:bremchevy@gmail.com">
-              <span class="contact-email-text">bremchevy@gmail.com</span>
-              <span class="arrow-ne" aria-hidden="true">↗</span>
-            </a>
-            <div class="contact-actions">
-              <button
-                type="button"
-                class="btn btn-primary"
-                data-copy="bremchevy@gmail.com"
-              >
-                Copy email
-              </button>
-              <a
-                class="btn btn-secondary"
-                href="assets/raji-ayatullah-cv.pdf"
-                download="raji-ayatullah-cv.pdf"
-              >
-                Download CV <span class="arrow-down" aria-hidden="true">↓</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="sheet-column footer-inner">
-        <span>© 2026 Ayatullah Raji</span>
-        <div class="footer-links">
-          <a
-            href="https://github.com/bremchevy"
-            target="_blank"
-            rel="noopener noreferrer"
-            >GitHub <span class="arrow-ne" aria-hidden="true">↗</span></a
+          <!-- 2. PROJECTS FOLDER (Spring-loaded fanning project sheets on hover) -->
+          <div
+            class="doodle-item"
+            data-id="projects"
+            role="button"
+            tabindex="0"
+            aria-label="Projects and Builds"
           >
-          <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+            <div class="doodle-visual">
+              <svg
+                width="202"
+                height="176"
+                viewBox="0 0 202 176"
+                fill="none"
+                filter="url(#sketch)"
+              >
+                <rect x="16" y="42" width="172" height="120" rx="18" fill="#1D1B18" />
+                <!-- Folder back -->
+                <path
+                  d="M10 44 C10 34, 18 26, 28 26 L78 26 L92 40 L168 40 C178 40, 186 48, 186 58 L186 140 C186 150, 178 158, 168 158 L28 158 C18 158, 10 150, 10 140 Z"
+                  fill="#3B82F6"
+                  stroke="#1D1B18"
+                  stroke-width="2.8"
+                />
+                <!-- Peeking paper cards that fan out on hover -->
+                <g class="folder-sheet folder-sheet-1">
+                  <rect x="26" y="20" width="128" height="36" rx="7" fill="#FEF3C7" stroke="#1D1B18" stroke-width="2.2" />
+                  <text x="36" y="37" fill="#1D1B18" font-family="Caveat, cursive" font-size="16" font-weight="700">Aurelia AI</text>
+                </g>
+                <g class="folder-sheet folder-sheet-2">
+                  <rect x="34" y="16" width="128" height="38" rx="7" fill="#FFFDF8" stroke="#1D1B18" stroke-width="2.2" />
+                  <text x="44" y="34" fill="#1D1B18" font-family="Caveat, cursive" font-size="17" font-weight="700">spacel.app ↗</text>
+                </g>
+                <g class="folder-sheet folder-sheet-3">
+                  <rect x="44" y="24" width="118" height="32" rx="7" fill="#DCFCE7" stroke="#1D1B18" stroke-width="2.2" />
+                </g>
+                <!-- Folder front pocket -->
+                <path
+                  d="M10 58 L186 58 L186 140 C186 150, 178 158, 168 158 L28 158 C18 158, 10 150, 10 140 Z"
+                  fill="#60A5FA"
+                  stroke="#1D1B18"
+                  stroke-width="2.8"
+                />
+                <rect x="26" y="116" width="88" height="28" rx="14" fill="#FFFDF8" stroke="#1D1B18" stroke-width="2.2" />
+                <text x="39" y="135" fill="#1D1B18" font-family="Caveat, cursive" font-size="20" font-weight="700">5 builds!</text>
+              </svg>
+            </div>
+            <span class="doodle-label">Projects</span>
+          </div>
+
+          <!-- 3. NOW SPINNING (Rotating Vinyl + Floating Notes + Web Audio Player) -->
+          <div
+            class="doodle-item"
+            data-id="vinyl"
+            role="button"
+            tabindex="0"
+            aria-label="Now Spinning — Music on rotation"
+          >
+            <div class="doodle-visual">
+              <span class="vinyl-caption">what's spinning ♪</span>
+              <span class="music-note">♪</span>
+              <span class="music-note n2">♫</span>
+              <svg
+                width="268"
+                height="192"
+                viewBox="0 0 268 192"
+                fill="none"
+                filter="url(#sketch)"
+              >
+                <!-- Rotating Vinyl Disc -->
+                <g class="vinyl-disc-group">
+                  <g class="vinyl-spin-inner">
+                    <circle cx="178" cy="96" r="76" fill="#1D1B18" stroke="#1D1B18" stroke-width="2.6" />
+                    <circle cx="178" cy="96" r="57" stroke="#4A453F" stroke-width="1.8" stroke-dasharray="18 9" />
+                    <circle cx="178" cy="96" r="40" stroke="#4A453F" stroke-width="1.8" stroke-dasharray="12 8" />
+                    <circle cx="178" cy="96" r="24" fill="#EA580C" stroke="#1D1B18" stroke-width="2.2" />
+                    <circle cx="187" cy="90" r="3.2" fill="#FDE68A" />
+                    <circle cx="178" cy="96" r="5.5" fill="#F4EFE5" />
+                  </g>
+                </g>
+                <!-- Sleeve -->
+                <rect x="14" y="18" width="152" height="158" rx="16" fill="#1D1B18" />
+                <rect x="8" y="12" width="152" height="158" rx="16" fill="#E68A2E" stroke="#1D1B18" stroke-width="2.8" />
+                <circle cx="84" cy="78" r="32" fill="#FDE68A" stroke="#1D1B18" stroke-width="2.4" />
+                <text x="20" y="34" fill="#1D1B18" font-family="Caveat, cursive" font-size="18" font-weight="700">
+                  SPOTIFY · LIVE
+                </text>
+                <text
+                  x="20"
+                  y="140"
+                  fill="#1D1B18"
+                  font-family="Caveat, cursive"
+                  font-size="26"
+                  font-weight="700"
+                  id="vinylSleeveTitle"
+                >
+                  On Rotation
+                </text>
+                <text
+                  x="20"
+                  y="159"
+                  fill="#451A03"
+                  font-family="Caveat, cursive"
+                  font-size="18"
+                  font-weight="600"
+                  id="vinylSleeveSub"
+                >
+                  Afro-Fusion &amp; Lo-Fi
+                </text>
+              </svg>
+            </div>
+            <span class="doodle-label">Now Spinning</span>
+          </div>
+
+          <!-- 4. AI EVAL LAB (Interactive LLM Judge Rubric) -->
+          <div
+            class="doodle-item"
+            data-id="eval"
+            role="button"
+            tabindex="0"
+            aria-label="AI Evaluation Lab"
+          >
+            <div class="doodle-visual">
+              <svg
+                width="248"
+                height="156"
+                viewBox="0 0 248 156"
+                fill="none"
+                filter="url(#sketch)"
+              >
+                <rect x="12" y="12" width="228" height="134" rx="20" fill="#D97706" />
+                <rect x="6" y="6" width="228" height="134" rx="20" fill="#1D1B18" stroke="#1D1B18" stroke-width="2.8" />
+                <circle class="eval-led" cx="27" cy="28" r="4.5" fill="#FDE68A" />
+                <text x="38" y="35" fill="#FDE68A" font-family="Caveat, cursive" font-size="21" font-weight="700">
+                  EVAL RUBRIC
+                </text>
+                <text x="160" y="35" fill="#A8A29E" font-family="Caveat, cursive" font-size="19" font-weight="600">
+                  900+ hrs
+                </text>
+                <rect x="22" y="52" width="150" height="11" rx="5.5" fill="#33302C" />
+                <rect class="eval-bar-fill b1" x="22" y="52" width="140" height="11" rx="5.5" fill="#4ADE80" />
+                <text x="184" y="63" fill="#FAF8F3" font-family="Caveat, cursive" font-size="21" font-weight="700">9.4</text>
+
+                <rect x="22" y="78" width="150" height="11" rx="5.5" fill="#33302C" />
+                <rect class="eval-bar-fill b2" x="22" y="78" width="128" height="11" rx="5.5" fill="#FACC15" />
+                <text x="184" y="89" fill="#FAF8F3" font-family="Caveat, cursive" font-size="21" font-weight="700">8.8</text>
+
+                <rect x="22" y="104" width="150" height="11" rx="5.5" fill="#33302C" />
+                <rect class="eval-bar-fill b3" x="22" y="104" width="146" height="11" rx="5.5" fill="#38BDF8" />
+                <text x="184" y="115" fill="#FAF8F3" font-family="Caveat, cursive" font-size="21" font-weight="700">9.7</text>
+              </svg>
+            </div>
+            <span class="doodle-label">AI Eval Lab</span>
+          </div>
+
+          <!-- 5. CV & RESUME (Peeking Year Tab on Hover + Real PDF Download) -->
+          <div
+            class="doodle-item"
+            data-id="cv"
+            role="button"
+            tabindex="0"
+            aria-label="CV and Experience"
+          >
+            <div class="doodle-visual">
+              <span class="cv-tab-peek">1st Class!</span>
+              <svg
+                width="170"
+                height="202"
+                viewBox="0 0 170 202"
+                fill="none"
+                filter="url(#sketch)"
+              >
+                <rect x="14" y="14" width="148" height="180" rx="14" fill="#1D1B18" />
+                <rect x="8" y="8" width="148" height="180" rx="14" fill="#FFFDF8" stroke="#1D1B18" stroke-width="2.8" />
+                <rect x="22" y="24" width="84" height="26" rx="6" fill="#FDE047" stroke="#1D1B18" stroke-width="2" />
+                <text x="30" y="43" fill="#1D1B18" font-family="Caveat, cursive" font-size="20" font-weight="700">
+                  CV · 2026
+                </text>
+                <path d="M22 72 L112 71" stroke="#1D1B18" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M22 92 L134 91" stroke="#CFC7B8" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M22 110 L118 111" stroke="#CFC7B8" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M22 136 L130 135" stroke="#CFC7B8" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M22 154 L98 155" stroke="#CFC7B8" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M22 170 L120 170" stroke="#CFC7B8" stroke-width="3.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="doodle-label">CV &amp; Resume</span>
+          </div>
+
+          <!-- 6. GET IN TOUCH (Ringing Phone Doodle) -->
+          <div
+            class="doodle-item"
+            data-id="contact"
+            role="button"
+            tabindex="0"
+            aria-label="Get in Touch"
+          >
+            <div class="doodle-visual">
+              <svg
+                class="phone-svg"
+                width="176"
+                height="240"
+                viewBox="0 0 176 240"
+                fill="none"
+                filter="url(#sketch)"
+              >
+                <!-- Animated green ring arcs -->
+                <g class="phone-rings">
+                  <path d="M150 22 C160 12, 170 16, 172 28" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" />
+                  <path d="M155 32 C161 26, 166 28, 168 35" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" />
+                </g>
+                <rect x="14" y="14" width="144" height="218" rx="26" fill="#16A34A" />
+                <rect x="8" y="8" width="144" height="218" rx="26" fill="#1D1B18" stroke="#1D1B18" stroke-width="2.8" />
+                <rect x="18" y="18" width="124" height="198" rx="18" fill="#FAF8F3" stroke="#1D1B18" stroke-width="2" />
+                <rect x="60" y="26" width="40" height="6" rx="3" fill="#1D1B18" />
+                <text x="30" y="60" fill="#16A34A" font-family="Caveat, cursive" font-size="19" font-weight="700">
+                  ● AVAILABLE
+                </text>
+                <text x="29" y="96" fill="#1D1B18" font-family="Caveat, cursive" font-size="26" font-weight="700">
+                  Let's build
+                </text>
+                <text x="29" y="121" fill="#1D1B18" font-family="Caveat, cursive" font-size="26" font-weight="700">
+                  something!
+                </text>
+                <rect x="30" y="166" width="100" height="34" rx="10" fill="#16A34A" stroke="#1D1B18" stroke-width="2.2" />
+                <text x="45" y="189" fill="#FFFDF8" font-family="Caveat, cursive" font-size="21" font-weight="700">
+                  Say Hello ↗
+                </text>
+              </svg>
+            </div>
+            <span class="doodle-label">Get in Touch</span>
+          </div>
         </div>
+
+        <!-- Mobile-only bottom footer -->
+        <footer class="mobile-footer">
+          <div class="footer-links">
+            <button type="button" data-open="contact">Email</button>
+            <a href="https://github.com/bremchevy" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a href="assets/raji-ayatullah-cv.pdf" target="_blank" rel="noopener noreferrer">
+              CV.pdf
+            </a>
+          </div>
+          <span class="footer-loc">Osogbo, NG ✦</span>
+        </footer>
+      </main>
+    </div>
+
+    <!-- OPEN DETAIL SHEET (Desktop Side-Drawer / Mobile Bottom-Sheet) -->
+    <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true"></div>
+    <section
+      class="detail-sheet"
+      id="detailSheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sheetTitle"
+      aria-hidden="true"
+    >
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="sheetTitle">Projects &amp; Builds</h2>
+        <button type="button" class="sheet-close" id="sheetClose" aria-label="Close panel">
+          ×
+        </button>
       </div>
-    </footer>
+      <div class="sheet-body" id="sheetBody"></div>
+    </section>
 
-    <a class="back-to-top" id="back-to-top" href="#top" aria-label="Back to top">
-      <span class="back-to-top-arrow" aria-hidden="true">↑</span>
-      <span class="back-to-top-label" aria-hidden="true">TOP</span>
-    </a>
-
-    <div class="sr-only" aria-live="polite" id="live-status"></div>
+    <script src="assets/doodle.js"></script>
   </body>
 </html>
