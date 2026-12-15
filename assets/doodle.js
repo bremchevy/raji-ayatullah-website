@@ -654,8 +654,14 @@
     contact: "Get in Touch",
   };
 
+  let lastFocusedEl = null;
+  detailSheet.inert = true;
+
   function openSection(id) {
     if (!TITLES[id]) return;
+    if (!activeSection) {
+      lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    }
     activeSection = id;
     sound.playClick(560, 0.05);
 
@@ -667,8 +673,10 @@
 
     sheetBackdrop.classList.add("is-open");
     sheetBackdrop.setAttribute("aria-hidden", "false");
+    detailSheet.inert = false;
     detailSheet.classList.add("is-open");
     detailSheet.setAttribute("aria-hidden", "false");
+    sheetClose.focus({ preventScroll: true });
   }
 
   function closeSheet() {
@@ -679,6 +687,11 @@
     sheetBackdrop.setAttribute("aria-hidden", "true");
     detailSheet.classList.remove("is-open");
     detailSheet.setAttribute("aria-hidden", "true");
+    detailSheet.inert = true;
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus({ preventScroll: true });
+      lastFocusedEl = null;
+    }
   }
 
   sheetClose.addEventListener("click", closeSheet);
