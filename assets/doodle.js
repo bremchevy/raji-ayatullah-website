@@ -498,9 +498,15 @@
     if (activeSection === "about") renderSheet("about");
   }
 
+  let aboutClickTimer = null;
+
   if (aboutDoodle) {
     aboutDoodle.addEventListener("dblclick", (e) => {
       e.stopPropagation();
+      if (aboutClickTimer) {
+        clearTimeout(aboutClickTimer);
+        aboutClickTimer = null;
+      }
       toggleShades(e);
     });
   }
@@ -573,7 +579,15 @@
         }
       }
       if (!moved) {
-        openSection(id);
+        if (id === "about") {
+          if (aboutClickTimer) clearTimeout(aboutClickTimer);
+          aboutClickTimer = setTimeout(() => {
+            aboutClickTimer = null;
+            openSection(id);
+          }, 230);
+        } else {
+          openSection(id);
+        }
       }
     };
 
