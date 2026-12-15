@@ -1396,24 +1396,25 @@ a {
   }
 
   .hero-block {
-    margin: auto 0 0 0;
-    padding: 0 0 112px 0;
-    max-width: 310px;
+    margin: 0 0 auto 0;
+    padding: 36px 0 40px 0;
+    max-width: 340px;
   }
 
   .hero-greeting {
-    font-size: 46px;
-    line-height: 0.98;
+    font-size: 56px;
+    line-height: 0.94;
   }
 
   .hero-underline {
-    margin-bottom: 16px;
-    width: 156px;
+    margin-top: 6px;
+    margin-bottom: 26px;
+    width: 186px;
   }
 
   .hero-bio {
-    font-size: 14.5px;
-    line-height: 1.68;
+    font-size: 15.5px;
+    line-height: 1.72;
     margin-bottom: 0;
   }
 
@@ -1529,17 +1530,17 @@ a {
     display: none;
   }
 
-  /* EXPANDED VERTICAL STACK: tapping the deck fans all 6 vertically */
+  /* EXPANDED VERTICAL STACK: pure floating 2D doodles (no labels, no card bg, slightly bigger) */
   .stage-board.is-expanded {
     width: auto;
     height: auto;
-    max-height: calc(100dvh - 84px);
+    max-height: calc(100dvh - 56px);
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    gap: 10px;
-    padding: 6px 2px 4px;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 4px 4px;
   }
 
   .stage-board.is-expanded .doodle-item {
@@ -1547,33 +1548,32 @@ a {
     right: auto;
     bottom: auto;
     z-index: 10;
-    flex-direction: row-reverse;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 12px 6px 14px;
-    background: var(--paper-card);
-    border: 2px solid var(--ink);
-    border-radius: 18px;
-    box-shadow: 3px 3px 0 var(--ink);
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
     transform: none !important;
   }
 
   .stage-board.is-expanded .doodle-visual svg {
-    width: 44px !important;
+    width: 72px !important;
     height: auto !important;
-    max-height: 48px !important;
+    max-height: 82px !important;
+    filter: drop-shadow(0 6px 12px rgba(29, 27, 24, 0.16));
   }
   .stage-board.is-expanded .doodle-item[data-id="vinyl"] svg {
-    width: 56px !important;
+    width: 88px !important;
+  }
+  .stage-board.is-expanded .doodle-item[data-id="eval"] svg {
+    width: 82px !important;
+  }
+  .stage-board.is-expanded .doodle-item[data-id="contact"] svg {
+    width: 64px !important;
   }
 
   .stage-board.is-expanded .doodle-label {
-    display: inline-block;
-    border: none;
-    box-shadow: none;
-    background: transparent;
-    padding: 0;
-    font-size: 14px;
+    display: none;
   }
 
   .fx-meta-grid {
@@ -1587,7 +1587,8 @@ a {
     right: 0;
     bottom: 0;
     width: 100%;
-    max-height: 84dvh;
+    height: 92dvh;
+    max-height: 92dvh;
     border-radius: 28px 28px 0 0;
     border-left: none;
     border-right: none;
