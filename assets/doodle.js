@@ -328,24 +328,71 @@
     },
   ];
   let liveSpotify = null;
+  let previewAudio = null;
   let topZ = 15;
 
-  // Optional live Spotify hook: set window.SPOTIFY_NOW_PLAYING_URL to a proxy returning
-  // { isPlaying, title, artist, album, albumArt, spotifyUrl, progressMs, durationMs }
-  if (window.SPOTIFY_NOW_PLAYING_URL) {
-    fetch(window.SPOTIFY_NOW_PLAYING_URL)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data && data.title) {
-          liveSpotify = data;
-          if (vinylSleeveTitle) vinylSleeveTitle.textContent = data.title;
-          if (vinylSleeveSub) vinylSleeveSub.textContent = data.artist || "Spotify Live";
-          if (leftTrackMeta) leftTrackMeta.textContent = `♪ ${data.title}`;
-          if (activeSection === "vinyl") renderSheet("vinyl");
-        }
-      })
-      .catch(() => {});
+  const SPOTIFY_ENDPOINT = window.SPOTIFY_NOW_PLAYING_URL || "/api/spotify";
+
+  function stopPreviewAudio() {
+    if (previewAudio) {
+      previewAudio.pause();
+      previewAudio.currentTime = 0;
+    }
   }
+
+  function toggleSpotifyOrSynth() {
+    const activePreviewUrl = liveSpotify && liveSpotify.previewUrl;
+    if (activePreviewUrl) {
+      if (!previewAudio || previewAudio.src !== activePreviewUrl) {
+        stopPreviewAudio();
+        previewAudio = new Audio(activePreviewUrl);
+        previewAudio.volume = 0.65;
+        previewAudio.addEventListener("ended", () => {
+          if (vinylDoodle) vinylDoodle.classList.add("is-paused");
+          if (activeSection === "vinyl") renderSheet("vinyl");
+        });
+      }
+      if (previewAudio.paused) {
+        previewAudio.play().catch(() => sound.toggle());
+        if (vinylDoodle) vinylDoodle.classList.remove("is-paused");
+      } else {
+        previewAudio.pause();
+        if (vinylDoodle) vinylDoodle.classList.add("is-paused");
+      }
+      if (activeSection === "vinyl") renderSheet("vinyl");
+      return;
+    }
+    sound.toggle();
+  }
+
+  function truncate(str, max) {
+    if (!str) return "";
+    return str.length > max ? `${str.slice(0, max - 1)}…` : str;
+  }
+
+  async function pollSpotify() {
+    try {
+      const res = await fetch(SPOTIFY_ENDPOINT);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.configured && data.title) {
+        liveSpotify = data;
+        if (data.progressMs) progressSec = Math.floor(data.progressMs / 1000);
+        if (vinylSleeveTitle) vinylSleeveTitle.textContent = truncate(data.title, 15);
+        if (vinylSleeveSub) vinylSleeveSub.textContent = truncate(data.artist || "Spotify Live", 20);
+        if (leftTrackMeta) leftTrackMeta.textContent = `♪ ${truncate(data.title, 18)}`;
+        if (vinylDoodle && (!previewAudio || previewAudio.paused) && !sound.getState().isPlaying) {
+          vinylDoodle.classList.toggle("is-paused", !data.isPlaying);
+        }
+        if (activeSection === "vinyl") renderSheet("vinyl");
+      }
+    } catch {
+      // Static preview or offline — gracefully keep curated rotation
+    }
+  }
+
+  pollSpotify();
+  setInterval(pollSpotify, 30000);
 
   function formatTime(sec) {
     const s = Math.max(0, Math.floor(sec));
@@ -767,20 +814,24 @@
     }
 
     if (id === "vinyl") {
-      const { isPlaying, trackIndex, track } = sound.getState();
+      const { isPlaying: synthPlaying, trackIndex, track } = sound.getState();
+      const audioPlaying = Boolean(previewAudio && !previewAudio.paused);
+      const isPlaying = audioPlaying || synthPlaying || Boolean(liveSpotify && liveSpotify.isPlaying);
       const displayTitle = liveSpotify ? liveSpotify.title : track.title;
       const displayArtist = liveSpotify ? liveSpotify.artist : track.artist;
       const displayAlbum = liveSpotify ? liveSpotify.album || "Spotify" : track.album;
+      const displayUrl = (liveSpotify && liveSpotify.spotifyUrl) || track.spotifyUrl;
       const duration = liveSpotify && liveSpotify.durationMs ? Math.round(liveSpotify.durationMs / 1000) : track.durationSec;
       const elapsed = liveSpotify && liveSpotify.progressMs ? Math.round(liveSpotify.progressMs / 1000) : progressSec % duration;
       const pct = Math.min(100, (elapsed / duration) * 100);
       const isLiked = likedTracks.has(trackIndex);
+      const queueList = liveSpotify && liveSpotify.recent && liveSpotify.recent.length > 0 ? liveSpotify.recent : TRACKS;
 
       sheetBody.innerHTML = `
         <div class="sp-player">
           <div class="sp-top">
-            <span class="sp-badge">● SPOTIFY · ${liveSpotify ? "LIVE SYNC" : isPlaying ? "NOW PLAYING" : "RECENTLY PLAYED"}</span>
-            <span>${displayAlbum}</span>
+            <span class="sp-badge">● SPOTIFY · ${liveSpotify ? (liveSpotify.isPlaying ? "LISTENING LIVE" : "RECENTLY PLAYED") : isPlaying ? "NOW PLAYING" : "ON ROTATION"}</span>
+            <a href="${displayUrl}" target="_blank" rel="noopener noreferrer" style="color:#B3B0A8;text-decoration:underline;">Open Spotify ↗</a>
           </div>
 
           <div class="sp-art-row">
@@ -819,7 +870,7 @@
             </button>
             <button type="button" class="sp-play-btn" id="vinylPlayBtn" aria-label="${isPlaying ? "Pause" : "Play"}">
               ${
-                isPlaying
+                audioPlaying || synthPlaying
                   ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'
                   : '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20"/></svg>'
               }
@@ -834,31 +885,39 @@
         </div>
 
         <div>
-          <div class="sh-subhead" style="margin-bottom:8px;">Up next on Raji's Spotify</div>
+          <div class="sh-subhead" style="margin-bottom:8px;">${liveSpotify ? "Recently played on Raji's Spotify" : "Up next on Raji's Spotify"}</div>
           <div style="display:flex;flex-direction:column;gap:8px;">
-            ${TRACKS.map(
-              (t, idx) => `
-              <button type="button" class="track-row ${idx === trackIndex ? "is-current" : ""}" data-track="${idx}">
+            ${queueList
+              .map((t, idx) => {
+                const dur = t.durationMs ? Math.round(t.durationMs / 1000) : t.durationSec;
+                const isCur = liveSpotify ? t.title === displayTitle : idx === trackIndex;
+                return `
+              <button type="button" class="track-row ${isCur ? "is-current" : ""}" data-track="${idx}">
                 <div>
                   <span class="track-name">${idx + 1}. ${t.title}</span>
-                  <span class="track-meta">${t.artist} · ${formatTime(t.durationSec)}</span>
+                  <span class="track-meta">${t.artist} · ${formatTime(dur)}</span>
                 </div>
-                <span style="font-size:14px;font-weight:700;color:${idx === trackIndex && isPlaying ? "#15803D" : "var(--ink)"};">
-                  ${idx === trackIndex && isPlaying ? "ılı Playing" : "▶"}
+                <span style="font-size:14px;font-weight:700;color:${isCur && isPlaying ? "#15803D" : "var(--ink)"};">
+                  ${isCur && isPlaying ? "ılı Playing" : "▶"}
                 </span>
               </button>
-            `
-            ).join("")}
+            `;
+              })
+              .join("")}
           </div>
         </div>
       `;
 
-      document.getElementById("vinylPlayBtn").addEventListener("click", () => sound.toggle());
+      document.getElementById("vinylPlayBtn").addEventListener("click", () => toggleSpotifyOrSynth());
       document.getElementById("spPrev").addEventListener("click", () => {
+        stopPreviewAudio();
+        liveSpotify = null;
         progressSec = 0;
         sound.selectTrack((trackIndex - 1 + TRACKS.length) % TRACKS.length);
       });
       document.getElementById("spNext").addEventListener("click", () => {
+        stopPreviewAudio();
+        liveSpotify = null;
         progressSec = 0;
         const nextIdx = shuffleOn
           ? Math.floor(Math.random() * TRACKS.length)
@@ -893,8 +952,14 @@
       });
       sheetBody.querySelectorAll("[data-track]").forEach((btn) => {
         btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.track);
+          if (liveSpotify && liveSpotify.recent && liveSpotify.recent[idx]) {
+            window.open(liveSpotify.recent[idx].spotifyUrl, "_blank", "noopener");
+            return;
+          }
+          stopPreviewAudio();
           progressSec = 0;
-          sound.selectTrack(Number(btn.dataset.track));
+          sound.selectTrack(idx);
         });
       });
       return;
