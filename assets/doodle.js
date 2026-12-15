@@ -767,6 +767,7 @@
     navRows.forEach((row) => row.classList.toggle("is-active", row.dataset.sync === id));
 
     sheetTitle.textContent = TITLES[id];
+    detailSheet.classList.toggle("is-compact", id === "vinyl" || id === "contact");
     renderSheet(id);
 
     sheetBackdrop.classList.add("is-open");
@@ -1006,29 +1007,6 @@
             <button type="button" class="sp-ctrl ${repeatOn ? "is-on" : ""}" id="spRepeat" aria-label="Repeat">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
             </button>
-          </div>
-        </div>
-
-        <div>
-          <div class="sh-subhead" style="margin-bottom:8px;">${liveSpotify ? "Recently played on Raji's Spotify" : "Up next on Raji's Spotify"}</div>
-          <div style="display:flex;flex-direction:column;gap:8px;">
-            ${queueList
-              .map((t, idx) => {
-                const dur = t.durationMs ? Math.round(t.durationMs / 1000) : t.durationSec;
-                const isCur = liveSpotify ? t.title === displayTitle : idx === trackIndex;
-                return `
-              <button type="button" class="track-row ${isCur ? "is-current" : ""}" data-track="${idx}">
-                <div>
-                  <span class="track-name">${idx + 1}. ${t.title}</span>
-                  <span class="track-meta">${t.artist} · ${formatTime(dur)}</span>
-                </div>
-                <span style="font-size:14px;font-weight:700;color:${isCur && isPlaying ? "#15803D" : "var(--ink)"};">
-                  ${isCur && isPlaying ? "ılı Playing" : "▶"}
-                </span>
-              </button>
-            `;
-              })
-              .join("")}
           </div>
         </div>
       `;
