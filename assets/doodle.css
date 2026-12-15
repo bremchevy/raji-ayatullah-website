@@ -1360,107 +1360,225 @@ a {
 
 /* ==========================================================================
    RESPONSIVE MOBILE (<= 960px)
-   Smaller 2D doodles + generous breathing room between every element
+   Ultra-minimal viewport: header + paragraph pushed down for breathing room,
+   all 6 doodles stacked in bottom-right corner -> expands vertically on tap.
    ========================================================================== */
 
+.stack-backdrop {
+  display: none;
+}
+
 @media (max-width: 960px) {
+  html, body {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
   .app-shell {
-    height: auto;
-    min-height: 100dvh;
-    grid-template-columns: 1fr;
-    overflow: visible;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
 
   .left-col {
-    height: auto;
-    overflow: visible;
+    flex: 1;
+    height: 100dvh;
+    background-color: var(--paper-left);
+    background-image: radial-gradient(var(--dot) 1.1px, transparent 1.1px);
+    background-size: 26px 26px;
     border-right: none;
-    border-bottom: 1.5px dashed var(--dash);
-    padding: 18px 22px 16px;
+    border-bottom: none;
+    padding: 22px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
   }
 
   .hero-block {
-    margin: 0;
-    padding: 14px 0 4px;
+    margin: auto 0 0 0;
+    padding: 0 0 112px 0;
+    max-width: 310px;
   }
 
   .hero-greeting {
-    font-size: 40px;
+    font-size: 46px;
+    line-height: 0.98;
   }
 
   .hero-underline {
-    margin-bottom: 10px;
-    width: 142px;
+    margin-bottom: 16px;
+    width: 156px;
   }
 
   .hero-bio {
-    font-size: 14px;
-    line-height: 1.56;
+    font-size: 14.5px;
+    line-height: 1.68;
     margin-bottom: 0;
   }
 
-  /* On mobile, the 2x3 doodle grid IS the primary nav — keep header ultra clean */
-  .mini-nav,
-  .left-footer {
+  .mini-nav {
     display: none;
   }
 
-  .stage-col {
-    height: auto;
-    min-height: auto;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
+  .left-footer {
+    display: flex;
+    padding-top: 14px;
+    padding-right: 118px;
+    border-top: none;
   }
 
-  .stage-board {
+  .left-footer .footer-loc {
+    display: none;
+  }
+
+  .mobile-footer {
+    display: none !important;
+  }
+
+  /* Mobile stack backdrop when expanded */
+  .stack-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(29, 27, 24, 0.22);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    z-index: 35;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s var(--ease);
+  }
+  .stack-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Right stage becomes a floating bottom-right stacked doodle deck */
+  .stage-col {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    width: auto;
     height: auto;
-    min-height: auto;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto;
-    gap: 30px 24px;
-    padding: 28px 24px 34px;
+    min-height: 0;
+    background: transparent;
+    background-image: none;
+    overflow: visible;
+    z-index: 40;
+    pointer-events: none;
   }
 
   .stage-ambient {
     display: none;
   }
 
-  .doodle-item {
+  /* COLLAPSED STACK: all 6 doodles stacked on top of each other at bottom-right */
+  .stage-board {
+    position: relative;
+    width: 108px;
+    height: 116px;
+    padding: 0;
+    display: block;
+    pointer-events: auto;
     cursor: pointer;
-    touch-action: pan-y;
-    gap: 7px;
   }
+
+  .doodle-item {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+    gap: 0;
+    transition: transform 0.36s var(--spring), opacity 0.25s var(--ease);
+  }
+
+  .doodle-visual {
+    animation: none;
+  }
+
   .doodle-visual svg {
     max-height: none;
+    width: 82px !important;
+    height: auto !important;
   }
-  .doodle-item[data-id="about"] svg    { width: 96px; height: auto; }
-  .doodle-item[data-id="projects"] svg { width: 106px; height: auto; }
-  .doodle-item[data-id="vinyl"] svg    { width: 126px; height: auto; }
-  .doodle-item[data-id="eval"] svg     { width: 118px; height: auto; }
-  .doodle-item[data-id="cv"] svg       { width: 88px; height: auto; }
-  .doodle-item[data-id="contact"] svg  { width: 84px; height: auto; }
-
-  .doodle-label {
-    font-size: 12.5px;
-    padding: 2px 11px;
+  .doodle-item[data-id="vinyl"] svg {
+    width: 96px !important;
+  }
+  .doodle-item[data-id="eval"] svg {
+    width: 90px !important;
+  }
+  .doodle-item[data-id="contact"] svg {
+    width: 72px !important;
   }
 
-  .vinyl-caption {
+  /* Fanned physical stack offsets & z-order (Raji portrait on top) */
+  .doodle-item[data-id="contact"]  { z-index: 1; transform: translate3d(-14px, -16px, 0) rotate(-14deg); }
+  .doodle-item[data-id="cv"]       { z-index: 2; transform: translate3d(-10px, -12px, 0) rotate(11deg); }
+  .doodle-item[data-id="eval"]     { z-index: 3; transform: translate3d(-8px, -9px, 0) rotate(-8deg); }
+  .doodle-item[data-id="vinyl"]    { z-index: 4; transform: translate3d(-5px, -6px, 0) rotate(7deg); }
+  .doodle-item[data-id="projects"] { z-index: 5; transform: translate3d(-3px, -3px, 0) rotate(-5deg); }
+  .doodle-item[data-id="about"]    { z-index: 6; transform: translate3d(0px, 0px, 0) rotate(3deg); }
+
+  .doodle-label,
+  .vinyl-caption,
+  .raji-bubble,
+  .cv-tab-peek,
+  .music-note {
     display: none;
+  }
+
+  /* EXPANDED VERTICAL STACK: tapping the deck fans all 6 vertically */
+  .stage-board.is-expanded {
+    width: auto;
+    height: auto;
+    max-height: calc(100dvh - 84px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 6px 2px 4px;
+  }
+
+  .stage-board.is-expanded .doodle-item {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    z-index: 10;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px 6px 14px;
+    background: var(--paper-card);
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: none !important;
+  }
+
+  .stage-board.is-expanded .doodle-visual svg {
+    width: 44px !important;
+    height: auto !important;
+    max-height: 48px !important;
+  }
+  .stage-board.is-expanded .doodle-item[data-id="vinyl"] svg {
+    width: 56px !important;
+  }
+
+  .stage-board.is-expanded .doodle-label {
+    display: inline-block;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    padding: 0;
+    font-size: 14px;
   }
 
   .fx-meta-grid {
     grid-template-columns: 1fr;
-  }
-
-  .mobile-footer {
-    display: flex !important;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 22px 22px;
-    background: var(--paper-left);
-    border-top: 1.5px dashed var(--dash);
   }
 
   /* Bottom Sheet on Mobile */

@@ -302,6 +302,8 @@
   const sheetBody = document.getElementById("sheetBody");
   const sheetClose = document.getElementById("sheetClose");
   const stageCol = document.getElementById("stageCol");
+  const stageBoard = document.getElementById("stageBoard");
+  const stackBackdrop = document.getElementById("stackBackdrop");
   const brandReset = document.getElementById("brandReset");
   const aboutDoodle = document.querySelector('.doodle-item[data-id="about"]');
   const vinylDoodle = document.querySelector('.doodle-item[data-id="vinyl"]');
@@ -312,7 +314,24 @@
   const leftTrackMeta = document.getElementById("leftTrackMeta");
 
   let activeSection = null;
-  let hasShades = false;
+  let hasShades = true;
+  let mobileStackOpen = false;
+
+  function setMobileStack(open) {
+    mobileStackOpen = Boolean(open);
+    if (stageBoard) stageBoard.classList.toggle("is-expanded", mobileStackOpen);
+    if (stackBackdrop) {
+      stackBackdrop.classList.toggle("is-open", mobileStackOpen);
+      stackBackdrop.setAttribute("aria-hidden", mobileStackOpen ? "false" : "true");
+    }
+  }
+
+  if (stackBackdrop) {
+    stackBackdrop.addEventListener("click", () => {
+      setMobileStack(false);
+      sound.playClick(420, 0.04);
+    });
+  }
   let selectedProjectId = PROJECTS[0].id;
   let evalIndex = 0;
   let evalChoice = null;
@@ -400,6 +419,10 @@
       if (data && data.configured && data.title) {
         if (sound.getState().isPlaying) return;
         const prevTitle = liveSpotify && liveSpotify.title;
+        if (prevTitle && data.title !== prevTitle) {
+          stopPreviewAudio();
+          previewAudio = null;
+        }
         liveSpotify = data;
         if (data.title !== prevTitle || (!previewAudio || previewAudio.paused)) {
           if (typeof data.progressMs === "number") {
@@ -607,6 +630,16 @@
         }
       }
       if (!moved) {
+        if (window.innerWidth <= 960) {
+          if (!mobileStackOpen) {
+            setMobileStack(true);
+            sound.playPop();
+          } else {
+            setMobileStack(false);
+            openSection(id);
+          }
+          return;
+        }
         if (id === "about") {
           if (aboutClickTimer) clearTimeout(aboutClickTimer);
           aboutClickTimer = setTimeout(() => {
@@ -739,8 +772,15 @@
   sheetClose.addEventListener("click", closeSheet);
   sheetBackdrop.addEventListener("click", closeSheet);
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && activeSection) closeSheet();
+    if (e.key === "Escape") {
+      if (activeSection) closeSheet();
+      else if (mobileStackOpen) setMobileStack(false);
+    }
   });
+
+  if (window.location.hash === "#stack") {
+    setMobileStack(true);
+  }
 
   function renderSheet(id) {
     if (id === "about") {
@@ -876,16 +916,22 @@
       const displayArtist = liveSpotify ? liveSpotify.artist : track.artist;
       const displayAlbum = liveSpotify ? liveSpotify.album || "Spotify" : track.album;
       const displayUrl = (liveSpotify && liveSpotify.spotifyUrl) || track.spotifyUrl;
-      const duration =
-        audioPlaying && previewAudio && Number.isFinite(previewAudio.duration)
-          ? Math.round(previewAudio.duration)
-          : liveSpotify && liveSpotify.durationMs
-          ? Math.round(liveSpotify.durationMs / 1000)
-          : track.durationSec;
-      const elapsed =
-        audioPlaying && previewAudio
-          ? Math.floor(previewAudio.currentTime)
-          : progressSec % Math.max(1, duration);
+      const hasLoadedPreview = Boolean(
+        previewAudio &&
+          liveSpotify &&
+          liveSpotify.previewUrl &&
+          previewAudio.src === liveSpotify.previewUrl &&
+          Number.isFinite(previewAudio.duration) &&
+          previewAudio.duration > 0
+      );
+      const duration = hasLoadedPreview
+        ? Math.round(previewAudio.duration)
+        : liveSpotify && liveSpotify.durationMs
+        ? Math.round(liveSpotify.durationMs / 1000)
+        : track.durationSec;
+      const elapsed = hasLoadedPreview
+        ? Math.floor(previewAudio.currentTime)
+        : progressSec % Math.max(1, duration);
       const pct = Math.min(100, (elapsed / Math.max(1, duration)) * 100);
       const likeKey = getTrackLikeKey(trackIndex);
       const isLiked = likedTracks.has(likeKey);
