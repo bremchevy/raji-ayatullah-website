@@ -662,6 +662,16 @@
     el.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
+        if (window.innerWidth <= 960) {
+          if (!mobileStackOpen) {
+            setMobileStack(true);
+            sound.playPop();
+          } else {
+            setMobileStack(false);
+            openSection(id);
+          }
+          return;
+        }
         openSection(id);
       }
     });
