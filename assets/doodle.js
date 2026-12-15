@@ -622,6 +622,7 @@
     });
 
     const endDrag = (e) => {
+      if (window.innerWidth <= 960) return;
       if (dragging) {
         dragging = false;
         el.classList.remove("is-dragging");
@@ -630,16 +631,6 @@
         }
       }
       if (!moved) {
-        if (window.innerWidth <= 960) {
-          if (!mobileStackOpen) {
-            setMobileStack(true);
-            sound.playPop();
-          } else {
-            setMobileStack(false);
-            openSection(id);
-          }
-          return;
-        }
         if (id === "about") {
           if (aboutClickTimer) clearTimeout(aboutClickTimer);
           aboutClickTimer = setTimeout(() => {
@@ -656,6 +647,19 @@
     el.addEventListener("pointercancel", () => {
       dragging = false;
       el.classList.remove("is-dragging");
+    });
+
+    // Reliable mobile tap handler (works across touch, DevTools, and preview iframes)
+    el.addEventListener("click", (e) => {
+      if (window.innerWidth > 960) return;
+      e.stopPropagation();
+      if (!mobileStackOpen) {
+        setMobileStack(true);
+        sound.playPop();
+      } else {
+        setMobileStack(false);
+        openSection(id);
+      }
     });
 
     // Keyboard accessibility
@@ -688,6 +692,15 @@
       el.style.setProperty("--ty", "0px");
     });
     sound.playClick(420, 0.05);
+  }
+
+  if (stageBoard) {
+    stageBoard.addEventListener("click", () => {
+      if (window.innerWidth <= 960 && !mobileStackOpen) {
+        setMobileStack(true);
+        sound.playPop();
+      }
+    });
   }
 
   if (stageCol) {
@@ -844,6 +857,32 @@
     if (id === "projects") {
       const sel = PROJECTS.find((p) => p.id === selectedProjectId) || PROJECTS[0];
       sheetBody.innerHTML = `
+        <div class="fx-inspector">
+          <div class="proj-item-head">
+            <h3 class="proj-item-title">${sel.name}</h3>
+            <span class="proj-badge">${sel.badge}</span>
+          </div>
+          ${
+            sel.video
+              ? `<video class="proj-media" src="${sel.video}" poster="${sel.image}" muted loop playsinline autoplay></video>`
+              : `<img class="proj-media" src="${sel.image}" alt="${sel.name} preview" loading="lazy" />`
+          }
+          <p class="sh-lead">${sel.summary}</p>
+          <div class="pill-row" style="margin-top:8px;">
+            ${sel.stack.map((s) => `<span class="tag-pill">${s}</span>`).join("")}
+          </div>
+          <div class="proj-actions">
+            <a class="sketch-btn primary" href="${sel.live}" target="_blank" rel="noopener noreferrer">
+              Open ${sel.name} ↗
+            </a>
+            ${
+              sel.code
+                ? `<a class="sketch-btn" href="${sel.code}" target="_blank" rel="noopener noreferrer">Source ↗</a>`
+                : ""
+            }
+          </div>
+        </div>
+
         <div class="fx-window">
           <div class="fx-bar">
             <div class="fx-dots">
@@ -862,48 +901,14 @@
                 <button type="button" class="fx-row ${isSel ? "is-selected" : ""}" data-proj="${p.id}" role="option" aria-selected="${isSel}">
                   <span class="fx-icon">${
                     p.id === "spacel"
-                      ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></svg>'
-                      : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>'
+                      ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></svg>'
+                      : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>'
                   }</span>
-                  <span>
-                    <span class="fx-name">${p.name}</span>
-                    <span class="fx-kind">${p.badge} · ${p.platforms}</span>
-                  </span>
+                  <span class="fx-name">${p.name}</span>
                   <span class="fx-ext">${ext}</span>
                 </button>
               `;
             }).join("")}
-          </div>
-        </div>
-
-        <div class="fx-inspector">
-          <div class="proj-item-head">
-            <h3 class="proj-item-title">${sel.name}</h3>
-            <span class="proj-badge">${sel.badge}</span>
-          </div>
-          ${
-            sel.video
-              ? `<video class="proj-media" src="${sel.video}" poster="${sel.image}" muted loop playsinline autoplay></video>`
-              : `<img class="proj-media" src="${sel.image}" alt="${sel.name} preview" loading="lazy" />`
-          }
-          <p class="sh-lead">${sel.summary}</p>
-          <div class="fx-meta-grid">
-            <div class="fx-meta-cell"><small>Platforms</small><strong>${sel.platforms}</strong></div>
-            <div class="fx-meta-cell"><small>Role</small><strong>${sel.featured ? "Core Dev" : "Creator"}</strong></div>
-            <div class="fx-meta-cell"><small>Status</small><strong>● Live</strong></div>
-          </div>
-          <div class="pill-row">
-            ${sel.stack.map((s) => `<span class="tag-pill">${s}</span>`).join("")}
-          </div>
-          <div class="proj-actions">
-            <a class="sketch-btn primary" href="${sel.live}" target="_blank" rel="noopener noreferrer">
-              Open ${sel.name} ↗
-            </a>
-            ${
-              sel.code
-                ? `<a class="sketch-btn" href="${sel.code}" target="_blank" rel="noopener noreferrer">View Source ↗</a>`
-                : ""
-            }
           </div>
         </div>
       `;
