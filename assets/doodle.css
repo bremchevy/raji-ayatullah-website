@@ -1428,6 +1428,7 @@ a {
 
   .doodle-item {
     cursor: pointer;
+    touch-action: pan-y;
     gap: 7px;
   }
   .doodle-visual svg {
