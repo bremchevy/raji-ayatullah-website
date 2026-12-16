@@ -185,6 +185,17 @@
     let trackIndex = 0;
     let chordStep = 0;
     let timer = null;
+    let activeOscs = [];
+
+    function stopActiveOscs() {
+      activeOscs.forEach((osc) => {
+        try {
+          osc.stop();
+          osc.disconnect();
+        } catch {}
+      });
+      activeOscs = [];
+    }
 
     function ensureCtx() {
       if (!ctx) {
@@ -231,6 +242,10 @@
         osc.type = idx === 0 ? "sine" : "triangle";
         osc.frequency.setValueAtTime(f, now + idx * 0.025);
         osc.connect(filter);
+        osc.addEventListener("ended", () => {
+          activeOscs = activeOscs.filter((o) => o !== osc);
+        });
+        activeOscs.push(osc);
         osc.start(now + idx * 0.025);
         osc.stop(now + beatSec * 3.7);
       });
@@ -258,6 +273,7 @@
         clearInterval(timer);
         timer = null;
       }
+      stopActiveOscs();
       if (!silent) syncVinylUI();
     }
 
