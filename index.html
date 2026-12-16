@@ -140,7 +140,7 @@
                 <span class="nav-num">04</span>
                 <span class="nav-title">Now Spinning</span>
               </span>
-              <span class="nav-meta" id="leftTrackMeta">Spotify rotation</span>
+              <span class="nav-meta" id="leftTrackMeta">Ambient synth</span>
             </button>
           </nav>
         </section>
@@ -510,8 +510,16 @@
                 <rect x="14" y="18" width="152" height="158" rx="16" fill="#1D1B18" />
                 <rect x="8" y="12" width="152" height="158" rx="16" fill="#E68A2E" stroke="#1D1B18" stroke-width="2.8" />
                 <circle cx="84" cy="78" r="32" fill="#FDE68A" stroke="#1D1B18" stroke-width="2.4" />
-                <text x="20" y="34" fill="#1D1B18" font-family="Caveat, cursive" font-size="18" font-weight="700">
-                  SPOTIFY · LIVE
+                <text
+                  x="20"
+                  y="34"
+                  fill="#1D1B18"
+                  font-family="Caveat, cursive"
+                  font-size="18"
+                  font-weight="700"
+                  id="vinylSleeveBadge"
+                >
+                  NOW SPINNING
                 </text>
                 <text
                   x="20"
@@ -698,6 +706,16 @@
       </div>
       <div class="sheet-body" id="sheetBody"></div>
     </section>
+
+    <!-- PERSISTENT AUDIO CONTROL (only visible while visitor-started audio is playing) -->
+    <div class="audio-pill" id="audioPill" role="region" aria-label="Now playing controls" hidden>
+      <button type="button" class="audio-pill-track" id="audioPillOpen" title="Open Now Spinning">
+        <span class="audio-pill-dot" aria-hidden="true"></span>
+        <span class="audio-pill-title" id="audioPillTitle">Playing</span>
+      </button>
+      <button type="button" class="audio-pill-btn" id="audioPillMute" aria-label="Mute audio">Mute</button>
+      <button type="button" class="audio-pill-btn primary" id="audioPillPause" aria-label="Pause audio">Pause</button>
+    </div>
 
     <script src="assets/doodle.js"></script>
   </body>
