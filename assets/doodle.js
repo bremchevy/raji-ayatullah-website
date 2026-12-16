@@ -369,6 +369,7 @@
   let liveSpotify = null;
   let previewAudio = null;
   let audioMuted = false;
+  let userSelectedLocal = false;
   let topZ = 15;
 
   const SPOTIFY_ENDPOINT = window.SPOTIFY_NOW_PLAYING_URL || "/api/spotify";
@@ -503,8 +504,8 @@
       if (!res.ok) return;
       const data = await res.json();
       if (isRealSpotifyTrack(data)) {
-        // Never interrupt or restart audio while the visitor is actively listening
-        if (isAudioPlaying()) return;
+        // Never interrupt active listening or overwrite a manually selected local ambient track
+        if (isAudioPlaying() || userSelectedLocal) return;
         const prevTitle = liveSpotify && liveSpotify.title;
         if (prevTitle && data.title !== prevTitle) {
           stopPreviewAudio();
@@ -1118,6 +1119,7 @@
       document.getElementById("spPrev").addEventListener("click", () => {
         const wasPlaying = isAudioPlaying();
         stopPreviewAudio();
+        userSelectedLocal = true;
         liveSpotify = null;
         progressSec = 0;
         sound.selectTrack((trackIndex - 1 + TRACKS.length) % TRACKS.length, wasPlaying);
@@ -1125,6 +1127,7 @@
       document.getElementById("spNext").addEventListener("click", () => {
         const wasPlaying = isAudioPlaying();
         stopPreviewAudio();
+        userSelectedLocal = true;
         liveSpotify = null;
         progressSec = 0;
         const nextIdx = shuffleOn
