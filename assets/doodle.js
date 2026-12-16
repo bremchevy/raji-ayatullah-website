@@ -1386,6 +1386,9 @@
         </div>
       `;
 
+      const phChat = document.getElementById("phChat");
+      if (phChat) phChat.scrollTop = phChat.scrollHeight;
+
       const copyBtn = document.getElementById("copyEmailBtn");
       const copyLbl = document.getElementById("copyEmailLbl");
       copyBtn.addEventListener("click", (e) => {
