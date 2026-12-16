@@ -78,7 +78,7 @@ function shapeTrack(item) {
     artist: (item.artists || []).map((a) => a.name).join(", "),
     album: item.album?.name || "",
     albumArt: item.album?.images?.[0]?.url || item.album?.images?.[1]?.url || null,
-    spotifyUrl: item.external_urls?.spotify || "https://open.spotify.com/",
+    spotifyUrl: item.external_urls?.spotify || null,
     previewUrl: item.preview_url || null,
     durationMs: item.duration_ms || 180000,
   };

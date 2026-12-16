@@ -18,10 +18,10 @@
     {
       id: "spacel",
       name: "spacel.app",
-      badge: "Core Developer",
+      badge: "Core Developer · Production",
       platforms: "iOS · Android · Web",
       summary:
-        "One of the main developers behind spacel.app — built both the iOS and Android mobile apps alongside the production web platform at Zynra Studio.",
+        "Production product at Zynra Studio where I served as one of the main developers — built both the iOS and Android apps alongside the production web platform, and continue building and maintaining core features across mobile and web.",
       live: "https://spacel.app/",
       image: "assets/project-spacel.webp",
       stack: ["iOS", "Android", "Web", "Full-Stack", "UI/UX"],
@@ -33,7 +33,7 @@
       badge: "AI Perfume Finder",
       platforms: "Web · Vercel",
       summary:
-        "AI-powered luxury fragrance discovery app matching scent notes, moods, and occasions with a refined editorial UI.",
+        "AI-powered luxury fragrance discovery app matching scent notes, moods, and occasions with a refined editorial UI. Demonstrates prompt-driven recommendation flows and editorial product design.",
       live: "https://aurelia-perfume-finder.vercel.app/",
       code: "https://github.com/bremchevy/aurelia-perfume-finder",
       image: "assets/project-aurelia.webp",
@@ -46,7 +46,7 @@
       badge: "AI Study Planner",
       platforms: "Web · Vercel",
       summary:
-        "Adaptive AI study planner that turns syllabi and goals into calm, structured learning roadmaps.",
+        "Adaptive AI study planner that turns syllabi and goals into calm, structured learning roadmaps. Demonstrates structured AI workflow generation and multi-step planning UX.",
       live: "https://mindgarden-study-planner.vercel.app/",
       code: "https://github.com/bremchevy/mindgarden-study-planner",
       image: "assets/project-mindgarden.webp",
@@ -59,7 +59,7 @@
       badge: "Fitness Tracker",
       platforms: "Web · Vercel",
       summary:
-        "Minimalist workout and habit tracker focused on clarity, streaks, and frictionless daily logging.",
+        "Minimalist workout and habit tracker focused on clarity, streaks, and frictionless daily logging. Demonstrates stateful client-side tracking and low-friction daily UI.",
       live: "https://pulse-fitness-tracker-dun.vercel.app/",
       code: "https://github.com/bremchevy/pulse-fitness-tracker",
       image: "assets/project-pulse.webp",
@@ -72,7 +72,7 @@
       badge: "Food Discovery",
       platforms: "Web · Vercel",
       summary:
-        "Curated local dining and food discovery platform built for fast browsing and visual appetite appeal.",
+        "Curated local dining and food discovery platform built for fast browsing and visual appetite appeal. Demonstrates responsive discovery layouts, filtering ergonomics, and visual hierarchy.",
       live: "https://nomad-eats-food-discovery.vercel.app/",
       code: "https://github.com/bremchevy/nomad-eats-food-discovery",
       image: "assets/project-nomad-eats.webp",
@@ -84,11 +84,10 @@
   const TRACKS = [
     {
       title: "Lagos Late Night",
-      artist: "Afro-Fusion · Warm Rhodes",
-      album: "On Rotation",
+      artist: "Ambient Synth · Warm Rhodes",
+      album: "Studio Loop",
       durationSec: 214,
       artBg: "linear-gradient(140deg, #E68A2E, #7C2D12)",
-      spotifyUrl: "https://open.spotify.com/",
       bpm: 84,
       chords: [
         [261.63, 329.63, 392.0, 493.88],
@@ -99,11 +98,10 @@
     },
     {
       title: "Osogbo Rain",
-      artist: "Lo-Fi Study · Soft Keys",
-      album: "Late Night Builds",
+      artist: "Ambient Synth · Soft Keys",
+      album: "Studio Loop",
       durationSec: 188,
       artBg: "linear-gradient(140deg, #3B82F6, #1E3A8A)",
-      spotifyUrl: "https://open.spotify.com/",
       bpm: 72,
       chords: [
         [293.66, 349.23, 440.0, 523.25],
@@ -114,11 +112,10 @@
     },
     {
       title: "Studio Session 04",
-      artist: "Alté Chill · Deep Groove",
-      album: "Zynra Sessions",
+      artist: "Ambient Synth · Deep Groove",
+      album: "Studio Loop",
       durationSec: 242,
       artBg: "linear-gradient(140deg, #16A34A, #14532D)",
-      spotifyUrl: "https://open.spotify.com/",
       bpm: 92,
       chords: [
         [233.08, 293.66, 349.23, 440.0],
@@ -130,10 +127,9 @@
     {
       title: "Midnight Debug",
       artist: "Ambient Synth · Focus",
-      album: "900+ Hours",
+      album: "Studio Loop",
       durationSec: 196,
       artBg: "linear-gradient(140deg, #8B5CF6, #3B0764)",
-      spotifyUrl: "https://open.spotify.com/",
       bpm: 66,
       chords: [
         [261.63, 311.13, 392.0, 466.16],
@@ -178,12 +174,14 @@
   ];
 
   /* ------------------------------------------------------------------------
-     COZY WEB AUDIO FOLEY & SYNTHESIZED LO-FI VINYL ENGINE
+     OPT-IN WEB AUDIO SYNTH ENGINE (never plays on navigation; only when Play pressed)
      ------------------------------------------------------------------------ */
 
   const sound = (() => {
     let ctx = null;
+    let outputGain = null;
     let isPlaying = false;
+    let muted = false;
     let trackIndex = 0;
     let chordStep = 0;
     let timer = null;
@@ -193,35 +191,28 @@
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return null;
         ctx = new AudioCtx();
+        outputGain = ctx.createGain();
+        outputGain.gain.setValueAtTime(muted ? 0 : 1, ctx.currentTime);
+        outputGain.connect(ctx.destination);
       }
       if (ctx.state === "suspended") ctx.resume().catch(() => {});
       return ctx;
     }
 
-    function playClick(pitch = 520, duration = 0.045) {
-      const c = ensureCtx();
-      if (!c) return;
-      const osc = c.createOscillator();
-      const gain = c.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(pitch, c.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(pitch * 0.55, c.currentTime + duration);
-      gain.gain.setValueAtTime(0.055, c.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(c.destination);
-      osc.start();
-      osc.stop(c.currentTime + duration);
-    }
+    // Navigation and UI clicks remain silent so audio only starts on explicit Play
+    function playClick() {}
+    function playPop() {}
 
-    function playPop() {
-      playClick(640, 0.06);
-      setTimeout(() => playClick(880, 0.05), 45);
+    function setMuted(val) {
+      muted = Boolean(val);
+      if (ctx && outputGain) {
+        outputGain.gain.setValueAtTime(muted ? 0 : 1, ctx.currentTime);
+      }
     }
 
     function triggerChord(freqs, beatSec) {
       const c = ensureCtx();
-      if (!c) return;
+      if (!c || !outputGain) return;
       const now = c.currentTime;
       const master = c.createGain();
       const filter = c.createBiquadFilter();
@@ -233,7 +224,7 @@
       master.gain.exponentialRampToValueAtTime(0.001, now + beatSec * 3.6);
 
       filter.connect(master);
-      master.connect(c.destination);
+      master.connect(outputGain);
 
       freqs.forEach((f, idx) => {
         const osc = c.createOscillator();
@@ -246,7 +237,7 @@
     }
 
     function startLoop() {
-      stopLoop();
+      stopLoop(true);
       isPlaying = true;
       const track = TRACKS[trackIndex];
       const beatSec = 60 / track.bpm;
@@ -261,13 +252,13 @@
       syncVinylUI();
     }
 
-    function stopLoop() {
+    function stopLoop(silent = false) {
       isPlaying = false;
       if (timer) {
         clearInterval(timer);
         timer = null;
       }
-      syncVinylUI();
+      if (!silent) syncVinylUI();
     }
 
     function toggle() {
@@ -275,18 +266,25 @@
       else startLoop();
     }
 
-    function selectTrack(idx) {
+    function selectTrack(idx, keepPlaying = false) {
       trackIndex = idx;
       chordStep = 0;
-      startLoop();
+      if (keepPlaying) {
+        startLoop();
+      } else {
+        stopLoop();
+      }
     }
 
     return {
       playClick,
       playPop,
       toggle,
+      stop: () => stopLoop(),
+      setMuted,
+      isMuted: () => muted,
       selectTrack,
-      getState: () => ({ isPlaying, trackIndex, track: TRACKS[trackIndex] }),
+      getState: () => ({ isPlaying, muted, trackIndex, track: TRACKS[trackIndex] }),
     };
   })();
 
@@ -309,9 +307,15 @@
   const vinylDoodle = document.querySelector('.doodle-item[data-id="vinyl"]');
   const contactDoodle = document.querySelector('.doodle-item[data-id="contact"]');
   const rajiBubble = document.getElementById("rajiBubble");
+  const vinylSleeveBadge = document.getElementById("vinylSleeveBadge");
   const vinylSleeveTitle = document.getElementById("vinylSleeveTitle");
   const vinylSleeveSub = document.getElementById("vinylSleeveSub");
   const leftTrackMeta = document.getElementById("leftTrackMeta");
+  const audioPill = document.getElementById("audioPill");
+  const audioPillOpen = document.getElementById("audioPillOpen");
+  const audioPillTitle = document.getElementById("audioPillTitle");
+  const audioPillMute = document.getElementById("audioPillMute");
+  const audioPillPause = document.getElementById("audioPillPause");
 
   let activeSection = null;
   let hasShades = true;
@@ -348,12 +352,36 @@
   ];
   let liveSpotify = null;
   let previewAudio = null;
+  let audioMuted = false;
   let topZ = 15;
 
   const SPOTIFY_ENDPOINT = window.SPOTIFY_NOW_PLAYING_URL || "/api/spotify";
 
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function isRealSpotifyTrack(data) {
+    return Boolean(
+      data &&
+        data.configured &&
+        data.title &&
+        typeof data.spotifyUrl === "string" &&
+        /^https:\/\/open\.spotify\.com\/track\/[A-Za-z0-9]+/.test(data.spotifyUrl)
+    );
+  }
+
+  function isAudioPlaying() {
+    return Boolean(sound.getState().isPlaying || (previewAudio && !previewAudio.paused));
+  }
+
   function getTrackLikeKey(trackIdx) {
-    if (liveSpotify && liveSpotify.title) {
+    if (isRealSpotifyTrack(liveSpotify)) {
       return `spotify:${liveSpotify.title}|${liveSpotify.artist || ""}`;
     }
     return `local:${trackIdx}`;
@@ -366,17 +394,61 @@
     }
   }
 
+  function pauseAllAudio() {
+    if (previewAudio && !previewAudio.paused) {
+      previewAudio.pause();
+    }
+    if (sound.getState().isPlaying) {
+      sound.stop();
+    } else {
+      syncVinylUI();
+    }
+  }
+
+  function toggleMute() {
+    audioMuted = !audioMuted;
+    sound.setMuted(audioMuted);
+    if (previewAudio) previewAudio.muted = audioMuted;
+    syncAudioPill();
+  }
+
+  function syncAudioPill() {
+    if (!audioPill) return;
+    const playing = isAudioPlaying();
+    audioPill.hidden = !playing;
+    if (!playing) return;
+    const { track } = sound.getState();
+    const title = isRealSpotifyTrack(liveSpotify) ? liveSpotify.title : track.title;
+    if (audioPillTitle) audioPillTitle.textContent = truncate(title, 22);
+    audioPill.classList.toggle("is-muted", audioMuted);
+    if (audioPillMute) {
+      audioPillMute.textContent = audioMuted ? "Unmute" : "Mute";
+      audioPillMute.setAttribute("aria-label", audioMuted ? "Unmute audio" : "Mute audio");
+    }
+  }
+
+  if (audioPillOpen) {
+    audioPillOpen.addEventListener("click", () => openSection("vinyl"));
+  }
+  if (audioPillMute) {
+    audioPillMute.addEventListener("click", () => toggleMute());
+  }
+  if (audioPillPause) {
+    audioPillPause.addEventListener("click", () => pauseAllAudio());
+  }
+
   function toggleSpotifyOrSynth() {
     if (sound.getState().isPlaying) {
       sound.toggle();
       return;
     }
-    const activePreviewUrl = liveSpotify && liveSpotify.previewUrl;
+    const activePreviewUrl = isRealSpotifyTrack(liveSpotify) && liveSpotify.previewUrl;
     if (activePreviewUrl) {
       if (!previewAudio || previewAudio.src !== activePreviewUrl) {
         stopPreviewAudio();
         previewAudio = new Audio(activePreviewUrl);
         previewAudio.volume = 0.65;
+        previewAudio.muted = audioMuted;
         previewAudio.loop = repeatOn;
         previewAudio.addEventListener("timeupdate", () => {
           if (!previewAudio || previewAudio.paused) return;
@@ -388,19 +460,17 @@
           if (elapsed) elapsed.textContent = formatTime(previewAudio.currentTime);
         });
         previewAudio.addEventListener("ended", () => {
-          if (vinylDoodle) vinylDoodle.classList.add("is-paused");
-          if (activeSection === "vinyl") renderSheet("vinyl");
+          syncVinylUI();
         });
       }
       previewAudio.loop = repeatOn;
+      previewAudio.muted = audioMuted;
       if (previewAudio.paused) {
-        previewAudio.play().catch(() => sound.toggle());
-        if (vinylDoodle) vinylDoodle.classList.remove("is-paused");
+        previewAudio.play().then(() => syncVinylUI()).catch(() => sound.toggle());
       } else {
         previewAudio.pause();
-        if (vinylDoodle) vinylDoodle.classList.add("is-paused");
+        syncVinylUI();
       }
-      if (activeSection === "vinyl") renderSheet("vinyl");
       return;
     }
     sound.toggle();
@@ -416,29 +486,24 @@
       const res = await fetch(SPOTIFY_ENDPOINT);
       if (!res.ok) return;
       const data = await res.json();
-      if (data && data.configured && data.title) {
-        if (sound.getState().isPlaying) return;
+      if (isRealSpotifyTrack(data)) {
+        // Never interrupt or restart audio while the visitor is actively listening
+        if (isAudioPlaying()) return;
         const prevTitle = liveSpotify && liveSpotify.title;
         if (prevTitle && data.title !== prevTitle) {
           stopPreviewAudio();
           previewAudio = null;
         }
         liveSpotify = data;
-        if (data.title !== prevTitle || (!previewAudio || previewAudio.paused)) {
+        if (data.title !== prevTitle || !previewAudio || previewAudio.paused) {
           if (typeof data.progressMs === "number") {
             progressSec = Math.floor(data.progressMs / 1000);
           }
         }
-        if (vinylSleeveTitle) vinylSleeveTitle.textContent = truncate(data.title, 15);
-        if (vinylSleeveSub) vinylSleeveSub.textContent = truncate(data.artist || "Spotify Live", 20);
-        if (leftTrackMeta) leftTrackMeta.textContent = `♪ ${truncate(data.title, 18)}`;
-        if (vinylDoodle && (!previewAudio || previewAudio.paused)) {
-          vinylDoodle.classList.toggle("is-paused", !data.isPlaying);
-        }
-        if (activeSection === "vinyl") renderSheet("vinyl");
+        syncVinylUI();
       }
     } catch {
-      // Static preview or offline — gracefully keep curated rotation
+      // Static preview or offline — gracefully keep local ambient synth without Spotify branding
     }
   }
 
@@ -452,7 +517,7 @@
     return `${m}:${rem < 10 ? "0" : ""}${rem}`;
   }
 
-  // Advance Spotify progress bar gently when playing
+  // Advance progress bar gently when synth is playing
   setInterval(() => {
     const { isPlaying, track } = sound.getState();
     if (!isPlaying) return;
@@ -464,17 +529,30 @@
   }, 1000);
 
   function syncVinylUI() {
-    const { isPlaying, track } = sound.getState();
+    const { isPlaying: synthPlaying, track } = sound.getState();
+    const audioPlaying = Boolean(previewAudio && !previewAudio.paused);
+    const playing = audioPlaying || synthPlaying;
+    const hasSpotify = isRealSpotifyTrack(liveSpotify);
+
     if (vinylDoodle) {
-      vinylDoodle.classList.toggle("is-paused", !isPlaying);
+      vinylDoodle.classList.toggle("is-paused", !playing && !(hasSpotify && liveSpotify.isPlaying));
     }
-    if (vinylSleeveTitle) vinylSleeveTitle.textContent = track.title;
-    if (vinylSleeveSub) vinylSleeveSub.textContent = isPlaying ? "♪ Playing..." : track.artist.split("·")[0].trim();
-    if (leftTrackMeta) leftTrackMeta.textContent = isPlaying ? `♪ ${track.title}` : "Spotify rotation";
+    if (hasSpotify) {
+      if (vinylSleeveBadge) vinylSleeveBadge.textContent = liveSpotify.isPlaying ? "SPOTIFY · LIVE" : "SPOTIFY";
+      if (vinylSleeveTitle) vinylSleeveTitle.textContent = truncate(liveSpotify.title, 15);
+      if (vinylSleeveSub) vinylSleeveSub.textContent = playing ? "♪ Playing..." : truncate(liveSpotify.artist || "Spotify", 20);
+      if (leftTrackMeta) leftTrackMeta.textContent = `♪ ${truncate(liveSpotify.title, 18)}`;
+    } else {
+      if (vinylSleeveBadge) vinylSleeveBadge.textContent = "NOW SPINNING";
+      if (vinylSleeveTitle) vinylSleeveTitle.textContent = track.title;
+      if (vinylSleeveSub) vinylSleeveSub.textContent = playing ? "♪ Playing..." : "Ambient synth";
+      if (leftTrackMeta) leftTrackMeta.textContent = playing ? `♪ ${track.title}` : "Ambient synth";
+    }
+    syncAudioPill();
     if (activeSection === "vinyl") renderSheet("vinyl");
   }
 
-  // Vinyl starts spinning visually in passive mode (silent until user clicks play)
+  // Vinyl starts spinning visually in passive mode (silent until user explicitly clicks Play)
   if (vinylDoodle) vinylDoodle.classList.remove("is-paused");
 
   /* ------------------------------------------------------------------------
@@ -769,6 +847,7 @@
     sheetTitle.textContent = TITLES[id];
     detailSheet.classList.toggle("is-compact", id === "vinyl" || id === "contact");
     renderSheet(id);
+    sheetBody.scrollTop = 0;
 
     sheetBackdrop.classList.add("is-open");
     sheetBackdrop.setAttribute("aria-hidden", "false");
@@ -927,14 +1006,14 @@
     if (id === "vinyl") {
       const { isPlaying: synthPlaying, trackIndex, track } = sound.getState();
       const audioPlaying = Boolean(previewAudio && !previewAudio.paused);
-      const isPlaying = audioPlaying || synthPlaying || Boolean(liveSpotify && liveSpotify.isPlaying);
-      const displayTitle = liveSpotify ? liveSpotify.title : track.title;
-      const displayArtist = liveSpotify ? liveSpotify.artist : track.artist;
-      const displayAlbum = liveSpotify ? liveSpotify.album || "Spotify" : track.album;
-      const displayUrl = (liveSpotify && liveSpotify.spotifyUrl) || track.spotifyUrl;
+      const isPlaying = audioPlaying || synthPlaying;
+      const hasRealSpotify = isRealSpotifyTrack(liveSpotify);
+      const displayTitle = hasRealSpotify ? liveSpotify.title : track.title;
+      const displayArtist = hasRealSpotify ? liveSpotify.artist : track.artist;
+      const displayUrl = hasRealSpotify ? liveSpotify.spotifyUrl : null;
       const hasLoadedPreview = Boolean(
         previewAudio &&
-          liveSpotify &&
+          hasRealSpotify &&
           liveSpotify.previewUrl &&
           previewAudio.src === liveSpotify.previewUrl &&
           Number.isFinite(previewAudio.duration) &&
@@ -942,7 +1021,7 @@
       );
       const duration = hasLoadedPreview
         ? Math.round(previewAudio.duration)
-        : liveSpotify && liveSpotify.durationMs
+        : hasRealSpotify && liveSpotify.durationMs
         ? Math.round(liveSpotify.durationMs / 1000)
         : track.durationSec;
       const elapsed = hasLoadedPreview
@@ -951,26 +1030,34 @@
       const pct = Math.min(100, (elapsed / Math.max(1, duration)) * 100);
       const likeKey = getTrackLikeKey(trackIndex);
       const isLiked = likedTracks.has(likeKey);
-      const queueList = liveSpotify && liveSpotify.recent && liveSpotify.recent.length > 0 ? liveSpotify.recent : TRACKS;
+      const badgeLabel = hasRealSpotify
+        ? `● SPOTIFY · ${liveSpotify.isPlaying ? "LISTENING LIVE" : "RECENTLY PLAYED"}`
+        : isPlaying
+        ? "● AMBIENT SYNTH · PLAYING"
+        : "● AMBIENT SYNTH · READY";
 
       sheetBody.innerHTML = `
         <div class="sp-player">
           <div class="sp-top">
-            <span class="sp-badge">● SPOTIFY · ${liveSpotify ? (liveSpotify.isPlaying ? "LISTENING LIVE" : "RECENTLY PLAYED") : isPlaying ? "NOW PLAYING" : "ON ROTATION"}</span>
-            <a href="${displayUrl}" target="_blank" rel="noopener noreferrer" style="color:#B3B0A8;text-decoration:underline;">Open Spotify ↗</a>
+            <span class="sp-badge">${badgeLabel}</span>
+            ${
+              displayUrl
+                ? `<a href="${displayUrl}" target="_blank" rel="noopener noreferrer" style="color:#B3B0A8;text-decoration:underline;">Open on Spotify ↗</a>`
+                : `<span style="color:#9A968E;">Local Web Audio</span>`
+            }
           </div>
 
           <div class="sp-art-row">
             <div class="sp-art" style="background:${track.artBg};">
               ${
-                liveSpotify && liveSpotify.albumArt
-                  ? `<img src="${liveSpotify.albumArt}" alt="${displayTitle}" style="width:100%;height:100%;object-fit:cover;" />`
+                hasRealSpotify && liveSpotify.albumArt
+                  ? `<img src="${liveSpotify.albumArt}" alt="${escapeHtml(displayTitle)}" style="width:100%;height:100%;object-fit:cover;" />`
                   : `<div class="sp-art-disc ${isPlaying ? "" : "is-paused"}"><div class="sp-art-center"></div></div>`
               }
             </div>
             <div class="sp-track-info">
-              <div class="sp-track-title">${displayTitle}</div>
-              <div class="sp-track-artist">${displayArtist}</div>
+              <div class="sp-track-title">${escapeHtml(displayTitle)}</div>
+              <div class="sp-track-artist">${escapeHtml(displayArtist)}</div>
             </div>
             <button type="button" class="sp-like-btn ${isLiked ? "is-liked" : ""}" id="spLikeBtn" aria-label="Like track">
               ${isLiked ? "♥" : "♡"}
@@ -996,7 +1083,7 @@
             </button>
             <button type="button" class="sp-play-btn" id="vinylPlayBtn" aria-label="${isPlaying ? "Pause" : "Play"}">
               ${
-                audioPlaying || synthPlaying
+                isPlaying
                   ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'
                   : '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20"/></svg>'
               }
@@ -1013,29 +1100,29 @@
 
       document.getElementById("vinylPlayBtn").addEventListener("click", () => toggleSpotifyOrSynth());
       document.getElementById("spPrev").addEventListener("click", () => {
+        const wasPlaying = isAudioPlaying();
         stopPreviewAudio();
         liveSpotify = null;
         progressSec = 0;
-        sound.selectTrack((trackIndex - 1 + TRACKS.length) % TRACKS.length);
+        sound.selectTrack((trackIndex - 1 + TRACKS.length) % TRACKS.length, wasPlaying);
       });
       document.getElementById("spNext").addEventListener("click", () => {
+        const wasPlaying = isAudioPlaying();
         stopPreviewAudio();
         liveSpotify = null;
         progressSec = 0;
         const nextIdx = shuffleOn
           ? Math.floor(Math.random() * TRACKS.length)
           : (trackIndex + 1) % TRACKS.length;
-        sound.selectTrack(nextIdx);
+        sound.selectTrack(nextIdx, wasPlaying);
       });
       document.getElementById("spShuffle").addEventListener("click", () => {
         shuffleOn = !shuffleOn;
-        sound.playClick(520, 0.04);
         renderSheet("vinyl");
       });
       document.getElementById("spRepeat").addEventListener("click", () => {
         repeatOn = !repeatOn;
         if (previewAudio) previewAudio.loop = repeatOn;
-        sound.playClick(520, 0.04);
         renderSheet("vinyl");
       });
       document.getElementById("spLikeBtn").addEventListener("click", (e) => {
@@ -1044,7 +1131,6 @@
           likedTracks.add(likeKey);
           spawnConfetti(e.clientX, e.clientY);
         }
-        sound.playPop();
         renderSheet("vinyl");
       });
       document.getElementById("spBar").addEventListener("click", (e) => {
@@ -1057,20 +1143,7 @@
           progressSec = Math.floor(ratio * duration);
           if (liveSpotify) liveSpotify.progressMs = progressSec * 1000;
         }
-        sound.playClick(620, 0.035);
         renderSheet("vinyl");
-      });
-      sheetBody.querySelectorAll("[data-track]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.track);
-          if (liveSpotify && liveSpotify.recent && liveSpotify.recent[idx]) {
-            window.open(liveSpotify.recent[idx].spotifyUrl, "_blank", "noopener");
-            return;
-          }
-          stopPreviewAudio();
-          progressSec = 0;
-          sound.selectTrack(idx);
-        });
       });
       return;
     }
@@ -1087,7 +1160,7 @@
             <span style="font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--butter);">
               900+ Hours of AI Evaluation
             </span>
-            <span style="font-size:12px;color:#A8A29E;">2021 – Present</span>
+            <span style="font-size:12px;color:#A8A29E;">2024 – Present</span>
           </div>
           <p style="font-size:13.5px;line-height:1.6;color:#E7E3DA;">
             Assessing GPT, Claude &amp; Gemini outputs across <strong>Outlier AI, Scale AI, Appen, OneForma, and Test IO</strong> — auditing hallucinations, multi-step reasoning, and writing structured RLHF rubrics.
@@ -1214,14 +1287,14 @@
           <div class="sketch-card">
             <div class="sh-subhead">Certifications</div>
             <div class="pill-row">
-              <span class="tag-pill">Stanford Machine Learning</span>
-              <span class="tag-pill">AWS ML Foundations</span>
+              <span class="tag-pill">AI for Everyone — Coursera (2024)</span>
+              <span class="tag-pill">Data Annotation &amp; Labeling Fundamentals — Udemy (2024)</span>
+              <span class="tag-pill">Google Digital Marketing &amp; E-Commerce — Google, Coursera (2023)</span>
+              <span class="tag-pill">Quality Management Systems (QMS) Training</span>
               <span class="tag-pill">Google Cloud AI</span>
-              <span class="tag-pill">AI for Everyone (Coursera)</span>
+              <span class="tag-pill">Stanford Machine Learning</span>
               <span class="tag-pill">IBM Data Analytics</span>
-              <span class="tag-pill">Data Annotation &amp; Labeling</span>
-              <span class="tag-pill">Quality Management Systems</span>
-              <span class="tag-pill">Google Digital Marketing</span>
+              <span class="tag-pill">AWS Machine Learning Foundations</span>
             </div>
           </div>`;
 
@@ -1291,7 +1364,11 @@
 
           <div class="ph-chat" id="phChat">
             ${chatMessages
-              .map((m) => `<div class="ph-bubble ${m.from}">${m.text}</div>`)
+              .map((m) =>
+                m.html
+                  ? `<div class="ph-bubble ${m.from}">${m.html}</div>`
+                  : `<div class="ph-bubble ${m.from}">${escapeHtml(m.text)}</div>`
+              )
               .join("")}
           </div>
 
@@ -1300,11 +1377,11 @@
               class="sketch-input"
               type="text"
               name="msg"
-              placeholder="Write a quick message to Raji..."
+              placeholder="Write a message (opens your email app)..."
               autocomplete="off"
               required
             />
-            <button type="submit" class="sketch-btn emerald" style="padding:8px 14px;">Send ↗</button>
+            <button type="submit" class="sketch-btn emerald" style="padding:8px 14px;">Email ↗</button>
           </form>
         </div>
       `;
@@ -1314,11 +1391,21 @@
       copyBtn.addEventListener("click", (e) => {
         if (navigator.clipboard) navigator.clipboard.writeText(EMAIL).catch(() => {});
         copyLbl.textContent = "Copied ✓";
-        sound.playPop();
         spawnConfetti(e.clientX, e.clientY);
         setTimeout(() => {
           copyLbl.textContent = "Copy";
         }, 2000);
+      });
+
+      sheetBody.querySelectorAll("[data-copy-msg]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.copyMsg || "";
+          if (navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {});
+          btn.textContent = "Copied ✓";
+          setTimeout(() => {
+            btn.textContent = "Copy message";
+          }, 2000);
+        });
       });
 
       const form = document.getElementById("quickMsgForm");
@@ -1327,14 +1414,16 @@
         const fd = new FormData(form);
         const text = String(fd.get("msg") || "").trim();
         if (!text) return;
-        chatMessages.push({ from: "out", text });
-        sound.playPop();
-        renderSheet("contact");
         const subj = encodeURIComponent("Hello Raji — from your portfolio");
         const body = encodeURIComponent(text);
-        setTimeout(() => {
-          window.location.href = `mailto:${EMAIL}?subject=${subj}&body=${body}`;
-        }, 350);
+        const mailtoHref = `mailto:${EMAIL}?subject=${subj}&body=${body}`;
+        chatMessages.push({ from: "out", text });
+        chatMessages.push({
+          from: "in",
+          html: `Opening your email client to send to <strong>${EMAIL}</strong>. If nothing opened, <a href="${mailtoHref}" style="text-decoration:underline;font-weight:600;">open mail draft ↗</a> or <button type="button" data-copy-msg="${escapeHtml(text)}" style="text-decoration:underline;font-weight:600;">copy message</button>.`,
+        });
+        renderSheet("contact");
+        window.location.href = mailtoHref;
       });
     }
   }
