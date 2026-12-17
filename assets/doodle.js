@@ -82,90 +82,626 @@
   ];
 
   const TRACKS = [
-    {
-      title: "Lagos Late Night",
-      artist: "Ambient Synth · Warm Rhodes",
-      album: "Studio Loop",
-      durationSec: 214,
-      artBg: "linear-gradient(140deg, #E68A2E, #7C2D12)",
-      bpm: 84,
-      chords: [
-        [261.63, 329.63, 392.0, 493.88],
-        [220.0, 261.63, 329.63, 392.0],
-        [174.61, 220.0, 261.63, 329.63],
-        [196.0, 246.94, 293.66, 392.0],
-      ],
-    },
-    {
-      title: "Osogbo Rain",
-      artist: "Ambient Synth · Soft Keys",
-      album: "Studio Loop",
-      durationSec: 188,
-      artBg: "linear-gradient(140deg, #3B82F6, #1E3A8A)",
-      bpm: 72,
-      chords: [
-        [293.66, 349.23, 440.0, 523.25],
-        [246.94, 293.66, 349.23, 440.0],
-        [220.0, 261.63, 329.63, 392.0],
-        [196.0, 246.94, 293.66, 349.23],
-      ],
-    },
-    {
-      title: "Studio Session 04",
-      artist: "Ambient Synth · Deep Groove",
-      album: "Studio Loop",
-      durationSec: 242,
-      artBg: "linear-gradient(140deg, #16A34A, #14532D)",
-      bpm: 92,
-      chords: [
-        [233.08, 293.66, 349.23, 440.0],
-        [196.0, 233.08, 293.66, 349.23],
-        [155.56, 196.0, 233.08, 293.66],
-        [174.61, 220.0, 261.63, 349.23],
-      ],
-    },
-    {
-      title: "Midnight Debug",
-      artist: "Ambient Synth · Focus",
-      album: "Studio Loop",
-      durationSec: 196,
-      artBg: "linear-gradient(140deg, #8B5CF6, #3B0764)",
-      bpm: 66,
-      chords: [
-        [261.63, 311.13, 392.0, 466.16],
-        [207.65, 261.63, 311.13, 392.0],
-        [174.61, 207.65, 261.63, 349.23],
-        [196.0, 233.08, 293.66, 349.23],
-      ],
-    },
-    {
-      title: "Abuja Sunrise",
-      artist: "Ambient Synth \u00b7 Golden Hour",
-      album: "Studio Loop",
-      durationSec: 206,
-      artBg: "linear-gradient(140deg, #F59E0B, #9A3412)",
-      bpm: 78,
-      chords: [
-        [293.66, 369.99, 440.0, 554.37],
-        [246.94, 293.66, 369.99, 440.0],
-        [220.0, 277.18, 329.63, 415.3],
-        [261.63, 329.63, 392.0, 493.88],
-      ],
-    },
-    {
-      title: "Rainy Studio",
-      artist: "Ambient Synth \u00b7 Lo-fi Keys",
-      album: "Studio Loop",
-      durationSec: 224,
-      artBg: "linear-gradient(140deg, #0EA5E9, #164E63)",
-      bpm: 70,
-      chords: [
-        [220.0, 261.63, 329.63, 392.0],
-        [174.61, 220.0, 261.63, 329.63],
-        [196.0, 246.94, 293.66, 349.23],
-        [164.81, 196.0, 246.94, 329.63],
-      ],
-    },
+      {
+          "title": "Lagos Late Night",
+          "artist": "Lo-fi Keys",
+          "bpm": 76,
+          "drums": "lofi",
+          "swing": 0.12,
+          "artBg": "linear-gradient(140deg, #E68A2E, #7C2D12)",
+          "durationSec": 214,
+          "chords": [
+              [
+                  53,
+                  57,
+                  60,
+                  64
+              ],
+              [
+                  57,
+                  60,
+                  64,
+                  67
+              ],
+              [
+                  50,
+                  53,
+                  57,
+                  60
+              ],
+              [
+                  46,
+                  50,
+                  53,
+                  57
+              ]
+          ],
+          "melody": [
+              69,
+              null,
+              72,
+              null,
+              76,
+              null,
+              72,
+              null,
+              74,
+              null,
+              72,
+              null,
+              69,
+              null,
+              null,
+              null,
+              72,
+              null,
+              69,
+              null,
+              65,
+              null,
+              69,
+              null,
+              70,
+              null,
+              69,
+              null,
+              65,
+              null,
+              null,
+              null
+          ],
+          "bass": [
+              41,
+              null,
+              null,
+              null,
+              null,
+              null,
+              43,
+              null,
+              45,
+              null,
+              null,
+              null,
+              null,
+              null,
+              43,
+              null,
+              38,
+              null,
+              null,
+              null,
+              null,
+              null,
+              41,
+              null,
+              34,
+              null,
+              null,
+              null,
+              null,
+              null,
+              41,
+              null
+          ],
+          "album": "Studio Loop"
+      },
+      {
+          "title": "Abuja Sunrise",
+          "artist": "Afrobeats Groove",
+          "bpm": 104,
+          "drums": "afro",
+          "swing": 0.0,
+          "artBg": "linear-gradient(140deg, #F59E0B, #9A3412)",
+          "durationSec": 206,
+          "chords": [
+              [
+                  60,
+                  64,
+                  67,
+                  71
+              ],
+              [
+                  57,
+                  60,
+                  64,
+                  67
+              ],
+              [
+                  53,
+                  57,
+                  60,
+                  64
+              ],
+              [
+                  55,
+                  59,
+                  62,
+                  65
+              ]
+          ],
+          "melody": [
+              76,
+              null,
+              74,
+              72,
+              null,
+              74,
+              null,
+              null,
+              72,
+              null,
+              69,
+              null,
+              72,
+              null,
+              74,
+              null,
+              69,
+              null,
+              72,
+              null,
+              76,
+              null,
+              74,
+              72,
+              74,
+              null,
+              null,
+              71,
+              null,
+              null,
+              null,
+              null
+          ],
+          "bass": [
+              36,
+              null,
+              null,
+              43,
+              null,
+              null,
+              36,
+              null,
+              33,
+              null,
+              null,
+              40,
+              null,
+              null,
+              33,
+              null,
+              29,
+              null,
+              null,
+              36,
+              null,
+              null,
+              29,
+              null,
+              31,
+              null,
+              null,
+              38,
+              null,
+              null,
+              43,
+              null
+          ],
+          "album": "Studio Loop"
+      },
+      {
+          "title": "Osogbo Rain",
+          "artist": "Chill Piano",
+          "bpm": 68,
+          "drums": "none",
+          "swing": 0.0,
+          "artBg": "linear-gradient(140deg, #3B82F6, #1E3A8A)",
+          "durationSec": 188,
+          "chords": [
+              [
+                  50,
+                  57,
+                  62,
+                  65
+              ],
+              [
+                  46,
+                  53,
+                  58,
+                  62
+              ],
+              [
+                  43,
+                  50,
+                  55,
+                  59
+              ],
+              [
+                  45,
+                  52,
+                  57,
+                  60
+              ]
+          ],
+          "melody": [
+              74,
+              null,
+              null,
+              72,
+              null,
+              null,
+              69,
+              null,
+              70,
+              null,
+              null,
+              69,
+              null,
+              null,
+              65,
+              null,
+              67,
+              null,
+              null,
+              69,
+              null,
+              null,
+              71,
+              null,
+              72,
+              null,
+              null,
+              69,
+              null,
+              null,
+              null,
+              null
+          ],
+          "bass": [
+              38,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              34,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              31,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              33,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+          ],
+          "album": "Studio Loop"
+      },
+      {
+          "title": "Midnight Debug",
+          "artist": "Synthwave Arp",
+          "bpm": 92,
+          "drums": "synth",
+          "swing": 0.0,
+          "artBg": "linear-gradient(140deg, #8B5CF6, #3B0764)",
+          "durationSec": 196,
+          "chords": [
+              [
+                  57,
+                  60,
+                  64
+              ],
+              [
+                  53,
+                  57,
+                  60
+              ],
+              [
+                  48,
+                  52,
+                  55
+              ],
+              [
+                  55,
+                  59,
+                  62
+              ]
+          ],
+          "melody": [
+              69,
+              72,
+              76,
+              72,
+              69,
+              72,
+              76,
+              79,
+              77,
+              72,
+              69,
+              72,
+              77,
+              81,
+              77,
+              72,
+              72,
+              76,
+              79,
+              76,
+              72,
+              76,
+              79,
+              84,
+              83,
+              79,
+              76,
+              79,
+              83,
+              86,
+              83,
+              79
+          ],
+          "bass": [
+              33,
+              null,
+              33,
+              null,
+              33,
+              null,
+              33,
+              null,
+              29,
+              null,
+              29,
+              null,
+              29,
+              null,
+              29,
+              null,
+              36,
+              null,
+              36,
+              null,
+              36,
+              null,
+              36,
+              null,
+              31,
+              null,
+              31,
+              null,
+              31,
+              null,
+              38,
+              null
+          ],
+          "album": "Studio Loop"
+      },
+      {
+          "title": "Rainy Studio",
+          "artist": "Jazz Rhodes",
+          "bpm": 82,
+          "drums": "lofi",
+          "swing": 0.18,
+          "artBg": "linear-gradient(140deg, #0EA5E9, #164E63)",
+          "durationSec": 224,
+          "chords": [
+              [
+                  51,
+                  55,
+                  58,
+                  62
+              ],
+              [
+                  56,
+                  60,
+                  63,
+                  67
+              ],
+              [
+                  49,
+                  53,
+                  56,
+                  60
+              ],
+              [
+                  53,
+                  57,
+                  60,
+                  64
+              ]
+          ],
+          "melody": [
+              70,
+              null,
+              null,
+              74,
+              null,
+              72,
+              null,
+              null,
+              75,
+              null,
+              null,
+              72,
+              null,
+              null,
+              70,
+              null,
+              68,
+              null,
+              null,
+              72,
+              null,
+              70,
+              null,
+              null,
+              69,
+              null,
+              72,
+              null,
+              null,
+              null,
+              null,
+              null
+          ],
+          "bass": [
+              39,
+              null,
+              null,
+              null,
+              null,
+              null,
+              46,
+              null,
+              44,
+              null,
+              null,
+              null,
+              null,
+              null,
+              51,
+              null,
+              37,
+              null,
+              null,
+              null,
+              null,
+              null,
+              44,
+              null,
+              41,
+              null,
+              null,
+              null,
+              null,
+              null,
+              48,
+              null
+          ],
+          "album": "Studio Loop"
+      },
+      {
+          "title": "Golden Hour Drive",
+          "artist": "Cinematic",
+          "bpm": 72,
+          "drums": "none",
+          "swing": 0.0,
+          "artBg": "linear-gradient(140deg, #16A34A, #14532D)",
+          "durationSec": 242,
+          "chords": [
+              [
+                  48,
+                  55,
+                  60,
+                  64
+              ],
+              [
+                  43,
+                  50,
+                  55,
+                  59
+              ],
+              [
+                  45,
+                  52,
+                  57,
+                  60
+              ],
+              [
+                  41,
+                  48,
+                  53,
+                  57
+              ]
+          ],
+          "melody": [
+              72,
+              null,
+              76,
+              null,
+              79,
+              null,
+              76,
+              null,
+              74,
+              null,
+              71,
+              null,
+              74,
+              null,
+              null,
+              null,
+              76,
+              null,
+              72,
+              null,
+              69,
+              null,
+              72,
+              null,
+              77,
+              null,
+              76,
+              null,
+              72,
+              null,
+              null,
+              null
+          ],
+          "bass": [
+              36,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              31,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              33,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              29,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+          ],
+          "album": "Studio Loop"
+      }
   ];
 
   const EVAL_CHALLENGES = [
@@ -249,56 +785,107 @@
       }
     }
 
-    function triggerChord(freqs, beatSec) {
-      const c = ensureCtx();
-      if (!c || !outputGain) return;
-      const now = c.currentTime;
-      const master = c.createGain();
-      const filter = c.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(1150, now);
-
-      master.gain.setValueAtTime(0.0001, now);
-      master.gain.linearRampToValueAtTime(0.045, now + 0.08);
-      master.gain.exponentialRampToValueAtTime(0.001, now + beatSec * 3.6);
-
-      filter.connect(master);
-      master.connect(outputGain);
-
-      freqs.forEach((f, idx) => {
-        const osc = c.createOscillator();
-        osc.type = idx === 0 ? "sine" : "triangle";
-        osc.frequency.setValueAtTime(f, now + idx * 0.025);
+    const mf = (m) => 440 * Math.pow(2, (m - 69) / 12);
+    let delayNode = null;
+    function ensureDelay(c) {
+      if (!delayNode) {
+        delayNode = c.createDelay(1);
+        delayNode.delayTime.value = 0.28;
+        const fb = c.createGain(); fb.gain.value = 0.32;
+        const wet = c.createGain(); wet.gain.value = 0.18;
+        delayNode.connect(fb); fb.connect(delayNode);
+        delayNode.connect(wet); wet.connect(outputGain);
+      }
+      return delayNode;
+    }
+    function note(midi, at, dur, vol, type) {
+      const c = ensureCtx(); if (!c) return;
+      const osc = c.createOscillator(); osc.type = type; osc.frequency.value = mf(midi);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.linearRampToValueAtTime(vol, at + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, at + dur);
+      osc.connect(g); g.connect(outputGain); g.connect(ensureDelay(c));
+      osc.addEventListener("ended", () => { activeOscs = activeOscs.filter((o) => o !== osc); });
+      activeOscs.push(osc); osc.start(at); osc.stop(at + dur + 0.05);
+    }
+    function pad(midis, at, dur) {
+      const c = ensureCtx(); if (!c) return;
+      const filter = c.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 1150;
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.linearRampToValueAtTime(0.035, at + 0.4);
+      g.gain.setValueAtTime(0.035, at + Math.max(0.4, dur - 0.4));
+      g.gain.linearRampToValueAtTime(0.0001, at + dur);
+      filter.connect(g); g.connect(outputGain);
+      midis.forEach((m) => {
+        const osc = c.createOscillator(); osc.type = "triangle"; osc.frequency.value = mf(m);
         osc.connect(filter);
-        osc.addEventListener("ended", () => {
-          activeOscs = activeOscs.filter((o) => o !== osc);
-        });
-        activeOscs.push(osc);
-        osc.start(now + idx * 0.025);
-        osc.stop(now + beatSec * 3.7);
+        osc.addEventListener("ended", () => { activeOscs = activeOscs.filter((o) => o !== osc); });
+        activeOscs.push(osc); osc.start(at); osc.stop(at + dur + 0.05);
       });
     }
-
+    function kick(at, vol) {
+      const c = ensureCtx(); if (!c) return;
+      const osc = c.createOscillator(); const g = c.createGain();
+      osc.frequency.setValueAtTime(120, at);
+      osc.frequency.exponentialRampToValueAtTime(45, at + 0.16);
+      g.gain.setValueAtTime(vol, at);
+      g.gain.exponentialRampToValueAtTime(0.001, at + 0.18);
+      osc.connect(g); g.connect(outputGain);
+      activeOscs.push(osc); osc.start(at); osc.stop(at + 0.2);
+    }
+    function hat(at, vol, open) {
+      const c = ensureCtx(); if (!c) return;
+      const len = Math.floor(c.sampleRate * (open ? 0.12 : 0.04));
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const src = c.createBufferSource(); src.buffer = buf;
+      const hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 7000;
+      const g = c.createGain(); g.gain.value = vol;
+      src.connect(hp); hp.connect(g); g.connect(outputGain);
+      activeOscs.push(src); src.start(at);
+    }
+    let step = 0;
     function startLoop() {
       stopLoop(true);
       isPlaying = true;
-      const track = TRACKS[trackIndex];
-      const beatSec = 60 / track.bpm;
+      step = 0;
       const playStep = () => {
         if (!isPlaying) return;
+        const c = ensureCtx(); if (!c) return;
         const t = TRACKS[trackIndex];
-        triggerChord(t.chords[chordStep % t.chords.length], 60 / t.bpm);
-        chordStep++;
+        const eighth = 60 / t.bpm / 2;
+        const i = step % 32;
+        const at = c.currentTime + 0.03 + (i % 2 ? eighth * (t.swing || 0) : 0);
+        if (i % 8 === 0) pad(t.chords[Math.floor(i / 8)], at, eighth * 8 + 0.3);
+        if (t.melody[i]) note(t.melody[i], at, eighth * 1.8, 0.11, "triangle");
+        if (t.bass[i]) note(t.bass[i], at, eighth * 2.2, 0.20, "sine");
+        if (t.drums === "lofi") {
+          if (i % 8 === 0) kick(at, 0.35);
+          if (i % 8 === 6) kick(at, 0.2);
+          if (i % 2 === 0) hat(at, 0.035, false);
+          if (i % 8 === 4) hat(at, 0.07, true);
+        } else if (t.drums === "afro") {
+          if (i % 4 === 0) kick(at, 0.38);
+          hat(at, 0.03, false);
+          if (i % 8 === 7) hat(at, 0.06, true);
+        } else if (t.drums === "synth") {
+          if (i % 4 === 0) kick(at, 0.42);
+          if (i % 2 === 1) hat(at, 0.04, false);
+        }
+        step++;
+        timer = setTimeout(playStep, eighth * 1000);
       };
       playStep();
-      timer = setInterval(playStep, beatSec * 4 * 1000);
       syncVinylUI();
     }
 
     function stopLoop(silent = false) {
       isPlaying = false;
       if (timer) {
-        clearInterval(timer);
+        clearTimeout(timer);
         timer = null;
       }
       stopActiveOscs();
