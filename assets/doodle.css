@@ -803,10 +803,10 @@ a {
 /* Project preview cards inside Projects sheet */
 .proj-media {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: auto;
   border-radius: 12px;
   border: 1.8px solid var(--ink);
-  object-fit: cover;
+  object-fit: contain;
   background: #1D1B18;
   margin: 10px 0 12px;
   display: block;
@@ -1113,7 +1113,7 @@ a {
 }
 .fx-inspector .proj-media {
   aspect-ratio: auto;
-  height: clamp(118px, 19vh, 178px);
+  height: auto;
   margin: 8px 0 10px;
 }
 .fx-inspector .sh-lead {
@@ -1644,7 +1644,7 @@ a {
   }
 
   .fx-inspector .proj-media {
-    height: clamp(120px, 21vh, 165px);
+    height: auto;
   }
 
   /* Bottom Sheet on Mobile */
