@@ -138,6 +138,34 @@
         [196.0, 233.08, 293.66, 349.23],
       ],
     },
+    {
+      title: "Abuja Sunrise",
+      artist: "Ambient Synth \u00b7 Golden Hour",
+      album: "Studio Loop",
+      durationSec: 206,
+      artBg: "linear-gradient(140deg, #F59E0B, #9A3412)",
+      bpm: 78,
+      chords: [
+        [293.66, 369.99, 440.0, 554.37],
+        [246.94, 293.66, 369.99, 440.0],
+        [220.0, 277.18, 329.63, 415.3],
+        [261.63, 329.63, 392.0, 493.88],
+      ],
+    },
+    {
+      title: "Rainy Studio",
+      artist: "Ambient Synth \u00b7 Lo-fi Keys",
+      album: "Studio Loop",
+      durationSec: 224,
+      artBg: "linear-gradient(140deg, #0EA5E9, #164E63)",
+      bpm: 70,
+      chords: [
+        [220.0, 261.63, 329.63, 392.0],
+        [174.61, 220.0, 261.63, 329.63],
+        [196.0, 246.94, 293.66, 349.23],
+        [164.81, 196.0, 246.94, 329.63],
+      ],
+    },
   ];
 
   const EVAL_CHALLENGES = [
@@ -435,7 +463,7 @@
     audioPill.hidden = !playing;
     if (!playing) return;
     const { track } = sound.getState();
-    const title = isRealSpotifyTrack(liveSpotify) ? liveSpotify.title : track.title;
+    const title = sound.getState().isPlaying ? track.title : isRealSpotifyTrack(liveSpotify) ? liveSpotify.title : track.title;
     if (audioPillTitle) audioPillTitle.textContent = truncate(title, 22);
     audioPill.classList.toggle("is-muted", audioMuted);
     if (audioPillMute) {
@@ -554,7 +582,7 @@
     if (vinylDoodle) {
       vinylDoodle.classList.toggle("is-paused", !playing && !(hasSpotify && liveSpotify.isPlaying));
     }
-    if (hasSpotify) {
+    if (hasSpotify && !synthPlaying) {
       if (vinylSleeveBadge) vinylSleeveBadge.textContent = liveSpotify.isPlaying ? "SPOTIFY · LIVE" : "SPOTIFY";
       if (vinylSleeveTitle) vinylSleeveTitle.textContent = truncate(liveSpotify.title, 15);
       if (vinylSleeveSub) vinylSleeveSub.textContent = playing ? "♪ Playing..." : truncate(liveSpotify.artist || "Spotify", 20);
@@ -1025,9 +1053,10 @@
       const audioPlaying = Boolean(previewAudio && !previewAudio.paused);
       const isPlaying = audioPlaying || synthPlaying;
       const hasRealSpotify = isRealSpotifyTrack(liveSpotify);
-      const displayTitle = hasRealSpotify ? liveSpotify.title : track.title;
-      const displayArtist = hasRealSpotify ? liveSpotify.artist : track.artist;
-      const displayUrl = hasRealSpotify ? liveSpotify.spotifyUrl : null;
+      const showSpotify = hasRealSpotify && !synthPlaying;
+      const displayTitle = showSpotify ? liveSpotify.title : track.title;
+      const displayArtist = showSpotify ? liveSpotify.artist : track.artist;
+      const displayUrl = showSpotify ? liveSpotify.spotifyUrl : null;
       const hasLoadedPreview = Boolean(
         previewAudio &&
           hasRealSpotify &&
@@ -1047,7 +1076,7 @@
       const pct = Math.min(100, (elapsed / Math.max(1, duration)) * 100);
       const likeKey = getTrackLikeKey(trackIndex);
       const isLiked = likedTracks.has(likeKey);
-      const badgeLabel = hasRealSpotify
+      const badgeLabel = showSpotify
         ? `● SPOTIFY · ${liveSpotify.isPlaying ? "LISTENING LIVE" : "RECENTLY PLAYED"}`
         : isPlaying
         ? "● AMBIENT SYNTH · PLAYING"
@@ -1067,7 +1096,7 @@
           <div class="sp-art-row">
             <div class="sp-art" style="background:${track.artBg};">
               ${
-                hasRealSpotify && liveSpotify.albumArt
+                showSpotify && liveSpotify.albumArt
                   ? `<img src="${liveSpotify.albumArt}" alt="${escapeHtml(displayTitle)}" style="width:100%;height:100%;object-fit:cover;" />`
                   : `<div class="sp-art-disc ${isPlaying ? "" : "is-paused"}"><div class="sp-art-center"></div></div>`
               }
