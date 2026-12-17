@@ -71,6 +71,26 @@ async function lookupItunesPreview(title, artist) {
   }
 }
 
+async function lookupDeezerPreview(title, artist) {
+  try {
+    const primaryArtist = String(artist || "").split(",")[0].trim();
+    const q = encodeURIComponent(`artist:"${primaryArtist}" track:"${title}"`);
+    const r = await fetch(`https://api.deezer.com/search?limit=5&q=${q}`);
+    if (!r.ok) return null;
+    const j = await r.json();
+    const targetTitle = normalizeText(title);
+    const targetArtist = normalizeText(primaryArtist);
+    const match = (j.data || []).find((item) => {
+      if (!item.preview) return false;
+      return normalizeText(item.title) === targetTitle &&
+        normalizeText(item.artist?.name) === targetArtist;
+    });
+    return match ? match.preview : null;
+  } catch {
+    return null;
+  }
+}
+
 function shapeTrack(item) {
   if (!item) return null;
   return {
@@ -148,7 +168,9 @@ export default async function handler(req, res) {
     }
 
     if (!current.previewUrl) {
-      current.previewUrl = await lookupItunesPreview(current.title, current.artist);
+      current.previewUrl =
+        (await lookupDeezerPreview(current.title, current.artist)) ||
+        (await lookupItunesPreview(current.title, current.artist));
     }
 
     return res.status(200).json({
