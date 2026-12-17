@@ -1785,3 +1785,45 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Phone: doodles as a visible grid under the intro (no stacked deck) */
+@media (max-width: 960px) {
+  .left-col { min-height: 0; flex: none; }
+  .hero-block { padding-bottom: 8px; margin-top: 36px; }
+  .left-footer { padding-right: 0; }
+  .stage-col {
+    position: static;
+    width: 100%;
+    padding: 10px 16px 34px;
+    pointer-events: auto;
+    background-color: var(--paper-left);
+    background-image: radial-gradient(var(--dot) 1.1px, transparent 1.1px);
+    background-size: 26px 26px;
+  }
+  .stage-board, .stage-board.is-expanded {
+    position: static;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px 10px;
+    align-items: start;
+    cursor: default;
+  }
+  .doodle-item {
+    position: static;
+    transform: none !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .doodle-visual svg { width: 100% !important; max-width: 108px; height: auto !important; }
+  .doodle-item[data-id="vinyl"] svg,
+  .doodle-item[data-id="eval"] svg,
+  .doodle-item[data-id="contact"] svg { width: 100% !important; max-width: 108px; }
+  .doodle-label { display: block; font-size: 11px; text-align: center; }
+  .stack-backdrop { display: none !important; }
+}
