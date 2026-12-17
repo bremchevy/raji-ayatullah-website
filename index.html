@@ -74,7 +74,7 @@
       <!-- LEFT COLUMN: LIGHT, MINIMALIST HANDWRITTEN EDITORIAL -->
       <aside class="left-col">
         <header class="top-bar">
-          <a href="#top" class="brand-mark" id="brandReset">raji.</a>
+          <a href="#top" class="brand-mark" id="brandReset">chevy.</a>
           <button
             type="button"
             class="avail-pill"
@@ -207,9 +207,9 @@
             />
           </svg>
 
-          <!-- 1. RAJI · ABOUT (Kappa-OS-style Cel-Shaded Hand-Drawn Portrait matching Raji's photo) -->
+          <!-- 1. RAJI · ABOUT (portrait illustration from Raji's own photos, clean flat style) -->
           <div
-            class="doodle-item has-shades"
+            class="doodle-item"
             data-id="about"
             role="button"
             tabindex="0"
@@ -222,204 +222,23 @@
                 height="210"
                 viewBox="0 0 188 210"
                 fill="none"
-                filter="url(#sketch)"
               >
-                <!-- Offset ink shadow -->
+                <defs>
+                  <clipPath id="rajiCardClip">
+                    <rect x="8" y="8" width="164" height="186" rx="24" />
+                  </clipPath>
+                </defs>
                 <rect x="14" y="14" width="164" height="186" rx="24" fill="#1D1B18" />
-                <!-- Warm portrait card backdrop -->
-                <rect
-                  x="8"
-                  y="8"
-                  width="164"
-                  height="186"
-                  rx="24"
-                  fill="#EFE7D6"
-                  stroke="#1D1B18"
-                  stroke-width="2.8"
-                />
-
-                <!-- Crisp white collared shirt matching Raji's photo -->
-                <path
-                  d="M20 194 C24 156, 48 144, 90 144 C132 144, 156 156, 160 194 Z"
-                  fill="#FFFFFF"
-                  stroke="#1D1B18"
-                  stroke-width="2.8"
-                />
-                <!-- Subtle shirt shadow fold -->
-                <path
-                  d="M126 152 C142 158, 152 172, 155 194 L132 194 C132 174, 130 160, 126 152 Z"
-                  fill="#E8E4DC"
-                />
-                <!-- Collar lapels -->
-                <path
-                  d="M66 138 L90 164 L76 174 L56 150 Z"
-                  fill="#FFFFFF"
-                  stroke="#1D1B18"
-                  stroke-width="2.4"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M114 138 L90 164 L104 174 L124 150 Z"
-                  fill="#FFFFFF"
-                  stroke="#1D1B18"
-                  stroke-width="2.4"
-                  stroke-linejoin="round"
-                />
-                <line x1="90" y1="164" x2="90" y2="194" stroke="#1D1B18" stroke-width="2.2" />
-                <circle cx="90" cy="180" r="2.2" fill="#1D1B18" />
-
-                <!-- Neck with cel-shade shadow -->
-                <rect
-                  x="74"
-                  y="118"
-                  width="32"
-                  height="30"
-                  rx="10"
-                  fill="#9E6238"
-                  stroke="#1D1B18"
-                  stroke-width="2.6"
-                />
-                <path d="M75 126 C84 134, 98 134, 105 126 L105 138 C96 144, 82 144, 75 138 Z" fill="#7D4A27" />
-
-                <!-- Ears -->
-                <path
-                  d="M49 82 C43 82, 42 96, 49 100"
-                  fill="#A96B3F"
-                  stroke="#1D1B18"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                />
-                <path
-                  d="M131 82 C137 82, 138 96, 131 100"
-                  fill="#945931"
-                  stroke="#1D1B18"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                />
-
-                <!-- Head silhouette (matching Raji's proportions) -->
-                <path
-                  d="M50 76 C50 42, 67 29, 90 29 C113 29, 130 42, 130 76 C130 107, 113 130, 90 130 C67 130, 50 107, 50 76 Z"
-                  fill="#B17244"
-                  stroke="#1D1B18"
-                  stroke-width="2.8"
-                />
-                <!-- Cel-shading shadow on right cheek & jaw (Kappa OS cartoon style) -->
-                <path
-                  d="M116 52 C125 62, 128 76, 127 92 C124 112, 109 127, 90 128 C104 123, 115 110, 117 90 C119 74, 118 61, 116 52 Z"
-                  fill="#935931"
-                  opacity="0.7"
-                />
-                <!-- Forehead subtle warm highlight -->
-                <ellipse cx="83" cy="54" rx="16" ry="7" fill="#C78A5B" opacity="0.55" />
-
-                <!-- Crisp low-cut fade / hairline matching Raji's photo -->
-                <path
-                  d="M50 74 C49 41, 66 26, 90 26 C114 26, 131 41, 130 74 L126 74 C126 59, 123 48, 116 44 C107 42, 73 42, 64 44 C57 48, 54 59, 54 74 Z"
-                  fill="#1D1B18"
-                />
-                <!-- Fade texture hash marks (Kappa OS detail!) -->
-                <path
-                  d="M54 56 L56 61 M53 64 L55 68 M126 56 L124 61 M127 64 L125 68"
-                  stroke="#3F3B36"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                />
-
-                <!-- Expressive natural eyebrows -->
-                <g class="raji-eyebrows">
-                  <path
-                    d="M60 68 C66 64, 76 64, 82 67"
-                    stroke="#1D1B18"
-                    stroke-width="3.2"
-                    stroke-linecap="round"
-                  />
-                  <path
-                    d="M98 67 C104 64, 114 64, 120 68"
-                    stroke="#1D1B18"
-                    stroke-width="3.2"
-                    stroke-linecap="round"
-                  />
+                <g clip-path="url(#rajiCardClip)">
+                  <image href="assets/raji-portrait.webp" x="8" y="8" width="164" height="186" preserveAspectRatio="xMidYMid slice" />
                 </g>
-
-                <!-- Expressive Kappa-style cartoon eyes with cursor-tracking pupils -->
-                <ellipse
-                  cx="72"
-                  cy="79"
-                  rx="10.5"
-                  ry="9.5"
-                  fill="#FFFDF8"
-                  stroke="#1D1B18"
-                  stroke-width="2.4"
-                />
-                <ellipse
-                  cx="108"
-                  cy="79"
-                  rx="10.5"
-                  ry="9.5"
-                  fill="#FFFDF8"
-                  stroke="#1D1B18"
-                  stroke-width="2.4"
-                />
-                <g class="raji-pupil" data-cx="72" data-cy="79">
-                  <circle cx="72" cy="79" r="4.2" fill="#1D1B18" />
-                  <circle cx="73.5" cy="77.2" r="1.4" fill="#FFFFFF" />
-                </g>
-                <g class="raji-pupil" data-cx="108" data-cy="79">
-                  <circle cx="108" cy="79" r="4.2" fill="#1D1B18" />
-                  <circle cx="109.5" cy="77.2" r="1.4" fill="#FFFFFF" />
-                </g>
-
-                <!-- Blink eyelids -->
-                <g class="raji-eyelids">
-                  <ellipse cx="72" cy="79" rx="11" ry="10" fill="#B17244" stroke="#1D1B18" stroke-width="2.4" />
-                  <path d="M62 80 Q 72 84 82 80" stroke="#1D1B18" stroke-width="2.4" stroke-linecap="round" />
-                  <ellipse cx="108" cy="79" rx="11" ry="10" fill="#B17244" stroke="#1D1B18" stroke-width="2.4" />
-                  <path d="M98 80 Q 108 84 118 80" stroke="#1D1B18" stroke-width="2.4" stroke-linecap="round" />
-                </g>
-
-                <!-- Authentic broad nose shape + subtle highlight -->
-                <path
-                  d="M90 79 L90 93 C84 94, 80 96, 82 99 C85 102, 95 102, 98 99 C100 96, 96 94, 92 93"
-                  fill="#9D6137"
-                  stroke="#1D1B18"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <ellipse cx="89" cy="94" rx="3.2" ry="1.8" fill="#CE9366" opacity="0.7" />
-
-                <!-- Subtle mustache & chin hair matching Raji's photo -->
-                <path
-                  d="M76 106 C82 103, 98 103, 104 106"
-                  stroke="#2B241E"
-                  stroke-width="2.6"
-                  stroke-linecap="round"
-                  opacity="0.78"
-                />
-                <!-- Warm friendly smile -->
-                <path
-                  d="M77 111 C84 117, 96 117, 103 111"
-                  stroke="#1D1B18"
-                  stroke-width="2.6"
-                  stroke-linecap="round"
-                />
-                <!-- Subtle chin hair strokes -->
-                <path
-                  d="M84 124 L85 127 M90 125 L90 128 M96 124 L95 127"
-                  stroke="#2B241E"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  opacity="0.7"
-                />
-
-                <!-- Hidden Easter-Egg Kappa-OS Sunglasses (drops down on double-click or button) -->
+                <rect x="8" y="8" width="164" height="186" rx="24" fill="none" stroke="#1D1B18" stroke-width="2.8" />
                 <g class="raji-shades">
-                  <rect x="55" y="70" width="32" height="21" rx="6" fill="#1D1B18" stroke="#1D1B18" stroke-width="2.2" />
-                  <rect x="93" y="70" width="32" height="21" rx="6" fill="#1D1B18" stroke="#1D1B18" stroke-width="2.2" />
-                  <path d="M87 77 L93 77" stroke="#1D1B18" stroke-width="3.5" />
-                  <path d="M49 77 L55 77 M125 77 L131 77" stroke="#1D1B18" stroke-width="3" />
-                  <path d="M61 75 L69 85 M99 75 L107 85" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.35" />
+                  <rect x="44" y="92" width="34" height="20" rx="6" fill="#1D1B18" />
+                  <rect x="102" y="92" width="34" height="20" rx="6" fill="#1D1B18" />
+                  <path d="M78 99 L102 99" stroke="#1D1B18" stroke-width="4" />
+                  <path d="M36 99 L44 99 M136 99 L144 99" stroke="#1D1B18" stroke-width="3" />
+                  <path d="M51 97 L59 107 M109 97 L117 107" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.35" />
                 </g>
               </svg>
             </div>
