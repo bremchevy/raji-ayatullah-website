@@ -79,6 +79,19 @@
       video: "assets/project-nomad-eats.mp4",
       stack: ["Next.js", "UI/UX", "Discovery"],
     },
+    {
+      id: "shoptrack",
+      name: "ShopTrack",
+      badge: "Inventory & Sales Platform",
+      platforms: "Web · Vercel",
+      summary:
+        "Minimalist inventory and sales platform for US retail stores — stock tracking, record-sale flow with sales tax, customers, and reports in one calm dashboard. Demonstrates stateful product design and data-dense UI.",
+      live: "https://shoptrack-store.vercel.app/",
+      code: "https://github.com/bremchevy/shoptrack-store",
+      image: "assets/project-shoptrack.webp",
+      video: "assets/project-shoptrack.mp4",
+      stack: ["JavaScript", "Dashboard", "UI/UX"],
+    },
   ];
 
   const TRACKS = [
