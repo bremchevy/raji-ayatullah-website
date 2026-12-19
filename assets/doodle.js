@@ -1980,7 +1980,7 @@
           <div class="ph-status">
             <span id="phClock">Osogbo</span>
             <span>● Open to Remote</span>
-            <span>WAT · GMT+1</span>
+            <span>NG · English</span>
           </div>
 
           <div class="ph-contact-head">
