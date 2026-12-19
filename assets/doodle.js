@@ -1440,7 +1440,7 @@
     if (!ov) {
       ov = document.createElement("div");
       ov.id = "chevyAnimOverlay";
-      ov.innerHTML = '<div class="chevy-anim-card"><video src="assets/chevy-animation.mp4" playsinline muted loop autoplay></video><button type="button" class="chevy-anim-close" aria-label="Close">\u00d7</button><div class="chevy-anim-cap">chevy.</div></div>';
+      ov.innerHTML = '<div class="chevy-anim-card"><video src="assets/chevy-animation.mp4" playsinline muted loop autoplay></video><button type="button" class="chevy-anim-close" aria-label="Close">\u00d7</button></div>';
       document.body.appendChild(ov);
       ov.addEventListener("click", () => { ov.classList.remove("is-open"); ov.querySelector("video").pause(); });
     }
