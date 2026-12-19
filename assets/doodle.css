@@ -1840,3 +1840,6 @@ a {
 #chevyAnimOverlay.is-open .chevy-bubble{animation:bubble-pop .45s .35s var(--spring) forwards}
 @keyframes bubble-pop{to{transform:scale(1) rotate(-3deg)}}
 @media (prefers-reduced-motion:reduce){#chevyAnimOverlay.is-open .chevy-anim-card{animation:none}.chevy-bubble{transform:scale(1)}}
+
+.hero-spacel-link{color:inherit;text-decoration:none;cursor:pointer}
+.hero-spacel-link:hover{text-decoration:underline;text-underline-offset:3px}
