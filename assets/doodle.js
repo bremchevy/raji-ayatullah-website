@@ -6,6 +6,10 @@
 (() => {
   "use strict";
 
+  setInterval(() => {
+    const el = document.getElementById("phClock");
+    if (el) el.textContent = "Osogbo · " + new Date().toLocaleTimeString("en-GB",{timeZone:"Africa/Lagos",hour:"2-digit",minute:"2-digit"});
+  }, 1000);
   const EMAIL = "bremchevy@gmail.com";
   const GITHUB = "https://github.com/bremchevy";
   const CV_PATH = "assets/raji-ayatullah-cv.pdf";
@@ -1974,9 +1978,9 @@
       sheetBody.innerHTML = `
         <div class="ph-frame">
           <div class="ph-status">
-            <span>WAT · Osogbo</span>
+            <span id="phClock">Osogbo</span>
             <span>● Open to Remote</span>
-            <span>5G 100%</span>
+            <span>WAT · GMT+1</span>
           </div>
 
           <div class="ph-contact-head">
