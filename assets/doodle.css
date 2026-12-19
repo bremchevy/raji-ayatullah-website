@@ -1803,3 +1803,18 @@ a {
   .nav-row{padding:7px 4px}
   .nav-title{font-size:14px}
 }
+
+.ph-avatar-img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+@media (max-width:960px){
+  .stage-board.is-expanded{width:118px;padding:10px 14px 8px;overflow-x:hidden;scrollbar-width:none}
+  .stage-board.is-expanded::-webkit-scrollbar{display:none}
+}
+@media (max-width:960px){
+  .stage-board.is-expanded{width:126px}
+  .stage-board.is-expanded .doodle-item[data-id="vinyl"] svg{width:78px !important}
+  .stage-board.is-expanded .doodle-item[data-id="eval"] svg{width:76px !important}
+}
+@media (max-width:960px){
+  .stage-board.is-expanded .doodle-visual svg{max-height:none !important}
+  .stage-board.is-expanded .doodle-item[data-id="vinyl"] svg{width:92px !important}
+}

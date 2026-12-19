@@ -1980,17 +1980,7 @@
           </div>
 
           <div class="ph-contact-head">
-            <div class="ph-avatar-ring">
-              <svg width="58" height="60" viewBox="0 0 188 210" fill="none">
-                <path d="M20 194 C24 156, 48 144, 90 144 C132 144, 156 156, 160 194 Z" fill="#FFFFFF" stroke="#1D1B18" stroke-width="5"/>
-                <rect x="74" y="118" width="32" height="30" rx="10" fill="#9E6238" stroke="#1D1B18" stroke-width="5"/>
-                <path d="M50 76 C50 42, 67 29, 90 29 C113 29, 130 42, 130 76 C130 107, 113 130, 90 130 C67 130, 50 107, 50 76 Z" fill="#B17244" stroke="#1D1B18" stroke-width="5"/>
-                <path d="M50 74 C49 41, 66 26, 90 26 C114 26, 131 41, 130 74 L126 74 C126 59, 123 48, 116 44 C107 42, 73 42, 64 44 C57 48, 54 59, 54 74 Z" fill="#1D1B18"/>
-                <circle cx="72" cy="79" r="5" fill="#1D1B18"/>
-                <circle cx="108" cy="79" r="5" fill="#1D1B18"/>
-                <path d="M77 110 C84 117, 96 117, 103 110" stroke="#1D1B18" stroke-width="5" stroke-linecap="round"/>
-              </svg>
-            </div>
+            <div class="ph-avatar-ring"><img src="assets/raji-portrait.webp" alt="Raji Ayatullah" class="ph-avatar-img"></div>
             <div class="sh-subhead" style="margin-bottom:2px;">Raji Ayatullah</div>
             <div style="font-size:12.5px;color:var(--ink-muted);">${EMAIL}</div>
 
