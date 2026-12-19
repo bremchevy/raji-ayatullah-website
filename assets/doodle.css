@@ -1824,3 +1824,11 @@ a {
 @keyframes avail-ping{0%{transform:scale(.5);opacity:.9}70%,100%{transform:scale(1.5);opacity:0}}
 @keyframes avail-float{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(-.5deg) translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){.avail-pill,.avail-dot::after{animation:none}}
+
+#chevyAnimOverlay{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(29,27,24,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+#chevyAnimOverlay.is-open{opacity:1;pointer-events:auto}
+.chevy-anim-card{position:relative;width:min(78vw,340px);background:#FFFDF8;border:2.4px solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 var(--ink);padding:14px;transform:scale(.92) rotate(-2deg);transition:transform .35s var(--spring)}
+#chevyAnimOverlay.is-open .chevy-anim-card{transform:scale(1) rotate(-1deg)}
+.chevy-anim-card video{width:100%;border-radius:16px;display:block}
+.chevy-anim-close{position:absolute;top:-14px;right:-14px;width:38px;height:38px;border-radius:50%;background:#FFFDF8;border:2.2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.chevy-anim-cap{text-align:center;font-family:Caveat,cursive;font-size:28px;font-weight:700;margin-top:6px}
