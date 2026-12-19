@@ -6,6 +6,10 @@
 (() => {
   "use strict";
 
+  setInterval(() => {
+    const el = document.getElementById("phClock");
+    if (el) el.textContent = "Osogbo · " + new Date().toLocaleTimeString("en-GB",{timeZone:"Africa/Lagos",hour:"2-digit",minute:"2-digit"});
+  }, 1000);
   const EMAIL = "bremchevy@gmail.com";
   const GITHUB = "https://github.com/bremchevy";
   const CV_PATH = "assets/raji-ayatullah-cv.pdf";
@@ -1431,11 +1435,61 @@
       if (!e.target.closest(".doodle-item")) tidyDoodles();
     });
   }
+  function showChevyAnimation() {
+    let ov = document.getElementById("chevyAnimOverlay");
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "chevyAnimOverlay";
+      ov.innerHTML = '<canvas class="chevy-confetti"></canvas><div class="chevy-anim-card"><div class="chevy-bubble">hey, I\'m Chevy!</div><video src="assets/chevy-animation.mp4" playsinline muted loop autoplay></video><button type="button" class="chevy-anim-close" aria-label="Close">\u00d7</button></div>';
+      document.body.appendChild(ov);
+      ov.addEventListener("click", () => { ov.classList.remove("is-open"); ov.querySelector("video").pause(); });
+    }
+    ov.classList.remove("is-open"); void ov.offsetWidth;
+    ov.classList.add("is-open"); burstConfetti(ov); popSound();
+    const v = ov.querySelector("video"); v.currentTime = 0; v.play().catch(()=>{});
+  }
+  function popSound() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ac = popSound._ac || (popSound._ac = new AC());
+      if (ac.state === "suspended") ac.resume();
+      const t = ac.currentTime;
+      [523.25, 783.99].forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(f, t + i * 0.09);
+        g.gain.setValueAtTime(0.0001, t + i * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.18, t + i * 0.09 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.09 + 0.28);
+        o.connect(g).connect(ac.destination); o.start(t + i * 0.09); o.stop(t + i * 0.09 + 0.3);
+      });
+    } catch (e) {}
+  }
+  function burstConfetti(ov) {
+    const cv = ov.querySelector(".chevy-confetti"); if (!cv) return;
+    cv.width = innerWidth; cv.height = innerHeight;
+    const ctx = cv.getContext("2d");
+    const colors = ["#E68A2E","#1F6E43","#FDE68A","#3B82F6","#EA580C","#FFFDF8"];
+    const parts = Array.from({length: 90}, () => ({
+      x: innerWidth/2, y: innerHeight/2,
+      vx: (Math.random()-0.5)*14, vy: -Math.random()*11-3,
+      s: Math.random()*8+4, r: Math.random()*Math.PI, vr: (Math.random()-0.5)*0.3,
+      c: colors[Math.floor(Math.random()*colors.length)]
+    }));
+    const t0 = performance.now();
+    (function tick(t) {
+      ctx.clearRect(0,0,cv.width,cv.height);
+      parts.forEach(pt => { pt.x+=pt.vx; pt.y+=pt.vy; pt.vy+=0.35; pt.vx*=0.99; pt.r+=pt.vr;
+        ctx.save(); ctx.translate(pt.x,pt.y); ctx.rotate(pt.r); ctx.fillStyle=pt.c;
+        ctx.fillRect(-pt.s/2,-pt.s/2,pt.s,pt.s*0.6); ctx.restore(); });
+      if (t - t0 < 1600) requestAnimationFrame(tick); else ctx.clearRect(0,0,cv.width,cv.height);
+    })(t0);
+  }
   if (brandReset) {
     brandReset.addEventListener("click", (e) => {
       e.preventDefault();
       closeSheet();
       tidyDoodles();
+      showChevyAnimation();
     });
   }
 
@@ -1598,11 +1652,11 @@
           </div>
           <div class="proj-actions">
             <a class="sketch-btn primary" href="${sel.live}" target="_blank" rel="noopener noreferrer">
-              Open ${sel.name} ↗
+              Open ${sel.name} <svg class="ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
             </a>
             ${
               sel.code
-                ? `<a class="sketch-btn" href="${sel.code}" target="_blank" rel="noopener noreferrer">Source ↗</a>`
+                ? `<a class="sketch-btn" href="${sel.code}" target="_blank" rel="noopener noreferrer">Source <svg class="ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>`
                 : ""
             }
           </div>
@@ -1688,7 +1742,7 @@
             <span class="sp-badge">${badgeLabel}</span>
             ${
               displayUrl
-                ? `<a href="${displayUrl}" target="_blank" rel="noopener noreferrer" style="color:#B3B0A8;text-decoration:underline;">Open on Spotify ↗</a>`
+                ? `<a href="${displayUrl}" target="_blank" rel="noopener noreferrer" style="color:#B3B0A8;text-decoration:underline;">Open on Spotify <svg class="ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>`
                 : `<span style="color:#9A968E;">Local Web Audio</span>`
             }
           </div>
@@ -1921,6 +1975,9 @@
               <span class="tag-pill">React.js</span><span class="tag-pill">Next.js</span><span class="tag-pill">TypeScript</span>
               <span class="tag-pill">Supabase</span><span class="tag-pill">iOS &amp; Android</span><span class="tag-pill">APIs</span>
               <span class="tag-pill">UI/UX Design</span><span class="tag-pill">Web3</span><span class="tag-pill">Cursor · v0 · Git</span>
+              <span class="tag-pill">JavaScript</span><span class="tag-pill">HTML &amp; CSS</span><span class="tag-pill">Tailwind CSS</span>
+              <span class="tag-pill">Node.js</span><span class="tag-pill">Vercel</span><span class="tag-pill">GitHub</span>
+              <span class="tag-pill">Responsive Design</span><span class="tag-pill">REST APIs</span><span class="tag-pill">Product Design</span>
             </div>
           </div>
           <div class="sketch-card">
@@ -1929,6 +1986,7 @@
               <span class="tag-pill">LLM Response Ranking</span><span class="tag-pill">Hallucination Audits</span>
               <span class="tag-pill">Prompt Engineering</span><span class="tag-pill">Multimodal Eval</span>
               <span class="tag-pill">Label Studio</span><span class="tag-pill">Outlier &amp; Scale AI</span>
+              <span class="tag-pill">GEO / AEO</span><span class="tag-pill">AI Video Production</span><span class="tag-pill">Factuality Checking</span>
             </div>
           </div>`
           : `
@@ -1974,23 +2032,13 @@
       sheetBody.innerHTML = `
         <div class="ph-frame">
           <div class="ph-status">
-            <span>WAT · Osogbo</span>
+            <span id="phClock">Osogbo</span>
             <span>● Open to Remote</span>
-            <span>5G 100%</span>
+            <span>NG · English</span>
           </div>
 
           <div class="ph-contact-head">
-            <div class="ph-avatar-ring">
-              <svg width="58" height="60" viewBox="0 0 188 210" fill="none">
-                <path d="M20 194 C24 156, 48 144, 90 144 C132 144, 156 156, 160 194 Z" fill="#FFFFFF" stroke="#1D1B18" stroke-width="5"/>
-                <rect x="74" y="118" width="32" height="30" rx="10" fill="#9E6238" stroke="#1D1B18" stroke-width="5"/>
-                <path d="M50 76 C50 42, 67 29, 90 29 C113 29, 130 42, 130 76 C130 107, 113 130, 90 130 C67 130, 50 107, 50 76 Z" fill="#B17244" stroke="#1D1B18" stroke-width="5"/>
-                <path d="M50 74 C49 41, 66 26, 90 26 C114 26, 131 41, 130 74 L126 74 C126 59, 123 48, 116 44 C107 42, 73 42, 64 44 C57 48, 54 59, 54 74 Z" fill="#1D1B18"/>
-                <circle cx="72" cy="79" r="5" fill="#1D1B18"/>
-                <circle cx="108" cy="79" r="5" fill="#1D1B18"/>
-                <path d="M77 110 C84 117, 96 117, 103 110" stroke="#1D1B18" stroke-width="5" stroke-linecap="round"/>
-              </svg>
-            </div>
+            <div class="ph-avatar-ring"><img src="assets/raji-portrait.webp" alt="Raji Ayatullah" class="ph-avatar-img"></div>
             <div class="sh-subhead" style="margin-bottom:2px;">Raji Ayatullah</div>
             <div style="font-size:12.5px;color:var(--ink-muted);">${EMAIL}</div>
 
@@ -2029,7 +2077,7 @@
               autocomplete="off"
               required
             />
-            <button type="submit" class="sketch-btn emerald" style="padding:8px 14px;">Email ↗</button>
+            <button type="submit" class="sketch-btn emerald" style="padding:8px 14px;">Email <svg class="ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button>
           </form>
         </div>
       `;
@@ -2071,7 +2119,7 @@
         chatMessages.push({ from: "out", text });
         chatMessages.push({
           from: "in",
-          html: `Opening your email client to send to <strong>${EMAIL}</strong>. If nothing opened, <a href="${mailtoHref}" style="text-decoration:underline;font-weight:600;">open mail draft ↗</a> or <button type="button" data-copy-msg="${escapeHtml(text)}" style="text-decoration:underline;font-weight:600;">copy message</button>.`,
+          html: `Opening your email client to send to <strong>${EMAIL}</strong>. If nothing opened, <a href="${mailtoHref}" style="text-decoration:underline;font-weight:600;">open mail draft <svg class="ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a> or <button type="button" data-copy-msg="${escapeHtml(text)}" style="text-decoration:underline;font-weight:600;">copy message</button>.`,
         });
         renderSheet("contact");
         window.location.href = mailtoHref;
