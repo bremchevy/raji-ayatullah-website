@@ -1440,12 +1440,33 @@
     if (!ov) {
       ov = document.createElement("div");
       ov.id = "chevyAnimOverlay";
-      ov.innerHTML = '<div class="chevy-anim-card"><video src="assets/chevy-animation.mp4" playsinline muted loop autoplay></video><button type="button" class="chevy-anim-close" aria-label="Close">\u00d7</button></div>';
+      ov.innerHTML = '<canvas class="chevy-confetti"></canvas><div class="chevy-anim-card"><div class="chevy-bubble">hey, I\'m Chevy!</div><video src="assets/chevy-animation.mp4" playsinline muted loop autoplay></video><button type="button" class="chevy-anim-close" aria-label="Close">\u00d7</button></div>';
       document.body.appendChild(ov);
       ov.addEventListener("click", () => { ov.classList.remove("is-open"); ov.querySelector("video").pause(); });
     }
-    ov.classList.add("is-open");
+    ov.classList.remove("is-open"); void ov.offsetWidth;
+    ov.classList.add("is-open"); burstConfetti(ov);
     const v = ov.querySelector("video"); v.currentTime = 0; v.play().catch(()=>{});
+  }
+  function burstConfetti(ov) {
+    const cv = ov.querySelector(".chevy-confetti"); if (!cv) return;
+    cv.width = innerWidth; cv.height = innerHeight;
+    const ctx = cv.getContext("2d");
+    const colors = ["#E68A2E","#1F6E43","#FDE68A","#3B82F6","#EA580C","#FFFDF8"];
+    const parts = Array.from({length: 90}, () => ({
+      x: innerWidth/2, y: innerHeight/2,
+      vx: (Math.random()-0.5)*14, vy: -Math.random()*11-3,
+      s: Math.random()*8+4, r: Math.random()*Math.PI, vr: (Math.random()-0.5)*0.3,
+      c: colors[Math.floor(Math.random()*colors.length)]
+    }));
+    const t0 = performance.now();
+    (function tick(t) {
+      ctx.clearRect(0,0,cv.width,cv.height);
+      parts.forEach(pt => { pt.x+=pt.vx; pt.y+=pt.vy; pt.vy+=0.35; pt.vx*=0.99; pt.r+=pt.vr;
+        ctx.save(); ctx.translate(pt.x,pt.y); ctx.rotate(pt.r); ctx.fillStyle=pt.c;
+        ctx.fillRect(-pt.s/2,-pt.s/2,pt.s,pt.s*0.6); ctx.restore(); });
+      if (t - t0 < 1600) requestAnimationFrame(tick); else ctx.clearRect(0,0,cv.width,cv.height);
+    })(t0);
   }
   if (brandReset) {
     brandReset.addEventListener("click", (e) => {
