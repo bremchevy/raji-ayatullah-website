@@ -1598,11 +1598,11 @@
           </div>
           <div class="proj-actions">
             <a class="sketch-btn primary" href="${sel.live}" target="_blank" rel="noopener noreferrer">
-              Open ${sel.name} ↗
+              Open ${sel.name} <svg class="ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
             </a>
             ${
               sel.code
-                ? `<a class="sketch-btn" href="${sel.code}" target="_blank" rel="noopener noreferrer">Source ↗</a>`
+                ? `<a class="sketch-btn" href="${sel.code}" target="_blank" rel="noopener noreferrer">Source <svg class="ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>`
                 : ""
             }
           </div>
@@ -1688,7 +1688,7 @@
             <span class="sp-badge">${badgeLabel}</span>
             ${
               displayUrl
-                ? `<a href="${displayUrl}" target="_blank" rel="noopener noreferrer" style="color:#B3B0A8;text-decoration:underline;">Open on Spotify ↗</a>`
+                ? `<a href="${displayUrl}" target="_blank" rel="noopener noreferrer" style="color:#B3B0A8;text-decoration:underline;">Open on Spotify <svg class="ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>`
                 : `<span style="color:#9A968E;">Local Web Audio</span>`
             }
           </div>
@@ -2029,7 +2029,7 @@
               autocomplete="off"
               required
             />
-            <button type="submit" class="sketch-btn emerald" style="padding:8px 14px;">Email ↗</button>
+            <button type="submit" class="sketch-btn emerald" style="padding:8px 14px;">Email <svg class="ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button>
           </form>
         </div>
       `;
@@ -2071,7 +2071,7 @@
         chatMessages.push({ from: "out", text });
         chatMessages.push({
           from: "in",
-          html: `Opening your email client to send to <strong>${EMAIL}</strong>. If nothing opened, <a href="${mailtoHref}" style="text-decoration:underline;font-weight:600;">open mail draft ↗</a> or <button type="button" data-copy-msg="${escapeHtml(text)}" style="text-decoration:underline;font-weight:600;">copy message</button>.`,
+          html: `Opening your email client to send to <strong>${EMAIL}</strong>. If nothing opened, <a href="${mailtoHref}" style="text-decoration:underline;font-weight:600;">open mail draft <svg class="ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a> or <button type="button" data-copy-msg="${escapeHtml(text)}" style="text-decoration:underline;font-weight:600;">copy message</button>.`,
         });
         renderSheet("contact");
         window.location.href = mailtoHref;
