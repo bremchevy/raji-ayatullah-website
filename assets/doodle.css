@@ -1818,3 +1818,9 @@ a {
   .stage-board.is-expanded .doodle-visual svg{max-height:none !important}
   .stage-board.is-expanded .doodle-item[data-id="vinyl"] svg{width:92px !important}
 }
+.avail-pill{animation:avail-float 3.2s ease-in-out infinite}
+.avail-dot{position:relative}
+.avail-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.6px solid var(--emerald);animation:avail-ping 2.2s ease-out infinite}
+@keyframes avail-ping{0%{transform:scale(.5);opacity:.9}70%,100%{transform:scale(1.5);opacity:0}}
+@keyframes avail-float{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(-.5deg) translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.avail-pill,.avail-dot::after{animation:none}}
