@@ -1975,6 +1975,9 @@
               <span class="tag-pill">React.js</span><span class="tag-pill">Next.js</span><span class="tag-pill">TypeScript</span>
               <span class="tag-pill">Supabase</span><span class="tag-pill">iOS &amp; Android</span><span class="tag-pill">APIs</span>
               <span class="tag-pill">UI/UX Design</span><span class="tag-pill">Web3</span><span class="tag-pill">Cursor · v0 · Git</span>
+              <span class="tag-pill">JavaScript</span><span class="tag-pill">HTML &amp; CSS</span><span class="tag-pill">Tailwind CSS</span>
+              <span class="tag-pill">Node.js</span><span class="tag-pill">Vercel</span><span class="tag-pill">GitHub</span>
+              <span class="tag-pill">Responsive Design</span><span class="tag-pill">REST APIs</span><span class="tag-pill">Product Design</span>
             </div>
           </div>
           <div class="sketch-card">
@@ -1983,6 +1986,7 @@
               <span class="tag-pill">LLM Response Ranking</span><span class="tag-pill">Hallucination Audits</span>
               <span class="tag-pill">Prompt Engineering</span><span class="tag-pill">Multimodal Eval</span>
               <span class="tag-pill">Label Studio</span><span class="tag-pill">Outlier &amp; Scale AI</span>
+              <span class="tag-pill">GEO / AEO</span><span class="tag-pill">AI Video Production</span><span class="tag-pill">Factuality Checking</span>
             </div>
           </div>`
           : `
