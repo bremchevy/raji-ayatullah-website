@@ -1445,8 +1445,24 @@
       ov.addEventListener("click", () => { ov.classList.remove("is-open"); ov.querySelector("video").pause(); });
     }
     ov.classList.remove("is-open"); void ov.offsetWidth;
-    ov.classList.add("is-open"); burstConfetti(ov);
+    ov.classList.add("is-open"); burstConfetti(ov); popSound();
     const v = ov.querySelector("video"); v.currentTime = 0; v.play().catch(()=>{});
+  }
+  function popSound() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ac = popSound._ac || (popSound._ac = new AC());
+      if (ac.state === "suspended") ac.resume();
+      const t = ac.currentTime;
+      [523.25, 783.99].forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(f, t + i * 0.09);
+        g.gain.setValueAtTime(0.0001, t + i * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.18, t + i * 0.09 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.09 + 0.28);
+        o.connect(g).connect(ac.destination); o.start(t + i * 0.09); o.stop(t + i * 0.09 + 0.3);
+      });
+    } catch (e) {}
   }
   function burstConfetti(ov) {
     const cv = ov.querySelector(".chevy-confetti"); if (!cv) return;
