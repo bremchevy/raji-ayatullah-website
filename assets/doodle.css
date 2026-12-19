@@ -1798,8 +1798,8 @@ a {
   .left-footer{padding-top:10px}
 }
 @media (max-width:960px) and (max-height:700px){
-  .hero-greeting{font-size:38px}
-  .hero-bio{font-size:13.5px;line-height:1.45}
-  .nav-row{padding:6px 4px}
-  .nav-title{font-size:13.5px}
+  .hero-greeting{font-size:42px}
+  .hero-bio{font-size:14px;line-height:1.52}
+  .nav-row{padding:7px 4px}
+  .nav-title{font-size:14px}
 }
