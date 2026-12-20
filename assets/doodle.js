@@ -96,6 +96,18 @@
       video: "assets/project-shoptrack.mp4",
       stack: ["JavaScript", "Dashboard", "UI/UX"],
     },
+    {
+      id: "dear-osun",
+      name: "Dear Osun",
+      badge: "Visual Exploration · Osun State",
+      platforms: "Web · Vercel · Supabase",
+      summary:
+        "Minimalist photography exhibition of Osun State — place, people and culture, with a community gallery where visitors submit pictures for approval. Demonstrates editorial design and a live submission backend.",
+      live: "https://dear-osun-bremchevys-projects.vercel.app/",
+      code: "https://github.com/bremchevy/dear-osun",
+      image: "assets/project-dear-osun.webp",
+      stack: ["JavaScript", "Supabase", "Editorial UI"],
+    },
   ];
 
   const TRACKS = [
