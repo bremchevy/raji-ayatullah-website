@@ -25,7 +25,7 @@
       badge: "Core Developer · Production",
       platforms: "iOS · Android · Web",
       summary:
-        "Production product at Zynra Studio where I served as one of the main developers — built both the iOS and Android apps alongside the production web platform, and continue building and maintaining core features across mobile and web.",
+        "One of the main developers of spacel.app at Zynra Studio, building and maintaining its iOS, Android, and web platforms. The flexible commercial space marketplace for Melbourne and Sydney supports hourly bookings, real-time messaging, Stripe payments, and a partner earnings dashboard.",
       live: "https://spacel.app/",
       image: "assets/project-spacel.webp",
       stack: ["iOS", "Android", "Web", "Full-Stack", "UI/UX"],
@@ -37,12 +37,12 @@
       badge: "AI Perfume Finder",
       platforms: "Web · Vercel",
       summary:
-        "AI-powered luxury fragrance discovery app matching scent notes, moods, and occasions with a refined editorial UI. Demonstrates prompt-driven recommendation flows and editorial product design.",
+        "Fragrance discovery app whose 4-question quiz recommends up to 3 matches from 12 fragrances across 4 scent families and 34 notes, with a filterable catalogue, favourites, and shopping bag. Scores 99 for desktop performance and 100 for SEO in Lighthouse.",
       live: "https://aurelia-perfume-finder.vercel.app/",
       code: "https://github.com/bremchevy/aurelia-perfume-finder",
       image: "assets/project-aurelia.webp",
       video: "assets/project-aurelia.mp4",
-      stack: ["Next.js", "AI", "UI/UX"],
+      stack: ["HTML", "CSS", "JavaScript", "UI/UX"],
     },
     {
       id: "mindgarden",
@@ -50,12 +50,12 @@
       badge: "AI Study Planner",
       platforms: "Web · Vercel",
       summary:
-        "Adaptive AI study planner that turns syllabi and goals into calm, structured learning roadmaps. Demonstrates structured AI workflow generation and multi-step planning UX.",
+        "Study planner that breaks 10-300 minute study blocks into focused sessions and breaks, combining a task checklist, 6 study templates, and a timer with 5 presets. Scores 98 for mobile performance and 100 for SEO in Lighthouse.",
       live: "https://mindgarden-study-planner.vercel.app/",
       code: "https://github.com/bremchevy/mindgarden-study-planner",
       image: "assets/project-mindgarden.webp",
       video: "assets/project-mindgarden.mp4",
-      stack: ["React", "Next.js", "AI Workflows"],
+      stack: ["HTML", "CSS", "JavaScript"],
     },
     {
       id: "pulse",
@@ -63,12 +63,12 @@
       badge: "Fitness Tracker",
       platforms: "Web · Vercel",
       summary:
-        "Minimalist workout and habit tracker focused on clarity, streaks, and frictionless daily logging. Demonstrates stateful client-side tracking and low-friction daily UI.",
+        "Workout tracker supporting 8 workout types, 5 effort levels, and 6 preset training programs, with weekly minute goals and live progress charts. Scores 99 on desktop and 98 on mobile for Lighthouse performance with a 114 KiB page load.",
       live: "https://pulse-fitness-tracker-dun.vercel.app/",
       code: "https://github.com/bremchevy/pulse-fitness-tracker",
       image: "assets/project-pulse.webp",
       video: "assets/project-pulse.mp4",
-      stack: ["React", "TypeScript", "Product Design"],
+      stack: ["HTML", "CSS", "JavaScript", "Product Design"],
     },
     {
       id: "nomad",
@@ -76,12 +76,12 @@
       badge: "Food Discovery",
       platforms: "Web · Vercel",
       summary:
-        "Curated local dining and food discovery platform built for fast browsing and visual appetite appeal. Demonstrates responsive discovery layouts, filtering ergonomics, and visual hierarchy.",
+        "Food discovery interface featuring 15 restaurants across 5 cuisines and 11 Lagos areas, with live search by name or dish, cuisine and price filters, 4 sorting options, and a saved shortlist.",
       live: "https://nomad-eats-food-discovery.vercel.app/",
       code: "https://github.com/bremchevy/nomad-eats-food-discovery",
       image: "assets/project-nomad-eats.webp",
       video: "assets/project-nomad-eats.mp4",
-      stack: ["Next.js", "UI/UX", "Discovery"],
+      stack: ["HTML", "CSS", "JavaScript", "Discovery"],
     },
     {
       id: "shoptrack",
@@ -89,12 +89,12 @@
       badge: "Inventory & Sales Platform",
       platforms: "Web · Vercel",
       summary:
-        "Minimalist inventory and sales platform for US retail stores — stock tracking, record-sale flow with sales tax, customers, and reports in one calm dashboard. Demonstrates stateful product design and data-dense UI.",
+        "US retail inventory and sales dashboard with 6 connected views for stock tracking, low-stock alerts, sales, customers, and reports. Recording a sale automatically deducts stock and calculates 8.25% Texas sales tax in a 66 KiB browser app scoring 97 for desktop performance.",
       live: "https://shoptrack-store.vercel.app/",
       code: "https://github.com/bremchevy/shoptrack-store",
       image: "assets/project-shoptrack.webp",
       video: "assets/project-shoptrack.mp4",
-      stack: ["JavaScript", "Dashboard", "UI/UX"],
+      stack: ["HTML", "CSS", "JavaScript", "Dashboard"],
     },
     {
       id: "dear-osun",
@@ -102,11 +102,11 @@
       badge: "Visual Exploration · Osun State",
       platforms: "Web · Vercel · Supabase",
       summary:
-        "Minimalist photography exhibition of Osun State — place, people and culture, with a community gallery where visitors submit pictures for approval. Demonstrates editorial design and a live submission backend.",
+        "Three-page visual exhibition of Osun State featuring a 31-photo gallery across 4 categories, 13 profiles of notable people, historical timelines, and cultural stories, paired with a Supabase community submission flow designed for moderated approval.",
       live: "https://dear-osun-bremchevys-projects.vercel.app/",
       code: "https://github.com/bremchevy/dear-osun",
       image: "assets/project-dear-osun.webp",
-      stack: ["JavaScript", "Supabase", "Editorial UI"],
+      stack: ["HTML", "CSS", "JavaScript", "Supabase"],
     },
   ];
 
