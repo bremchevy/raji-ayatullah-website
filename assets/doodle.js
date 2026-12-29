@@ -27,6 +27,7 @@
       summary:
         "One of the main developers of spacel.app at Zynra Studio, building and maintaining its iOS, Android, and web platforms. The flexible commercial space marketplace for Melbourne and Sydney supports hourly bookings, real-time messaging, Stripe payments, and a partner earnings dashboard.",
       live: "https://spacel.app/",
+      caseStudy: "spacel-case-study.html",
       image: "assets/project-spacel.webp",
       stack: ["iOS", "Android", "Web", "Full-Stack", "UI/UX"],
       featured: true,
@@ -1666,6 +1667,11 @@
             <a class="sketch-btn primary" href="${sel.live}" target="_blank" rel="noopener noreferrer">
               Open ${sel.name} <svg class="ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
             </a>
+            ${
+              sel.caseStudy
+                ? `<a class="sketch-btn" href="${sel.caseStudy}">Case study</a>`
+                : ""
+            }
             ${
               sel.code
                 ? `<a class="sketch-btn" href="${sel.code}" target="_blank" rel="noopener noreferrer">Source <svg class="ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>`
