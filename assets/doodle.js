@@ -109,6 +109,18 @@
       image: "assets/project-dear-osun.webp",
       stack: ["HTML", "CSS", "JavaScript", "Supabase"],
     },
+    {
+      id: "rolefit",
+      name: "RoleFit",
+      badge: "Job Match Grader",
+      platforms: "Web · Vercel",
+      summary:
+        "Resume rubric analyzer scoring a resume against a job description across 5 transparent dimensions (0-20 each, 0-100 overall), inferring a target posting when only a resume is provided. Server-side evaluation, PDF parsing, and saved history.",
+      live: "https://rolefit-bremchevys-projects.vercel.app/",
+      code: "https://github.com/bremchevy/Rolefit",
+      image: "assets/project-rolefit.webp",
+      stack: ["TypeScript", "Next.js", "Postgres"],
+    },
   ];
 
   const TRACKS = [
