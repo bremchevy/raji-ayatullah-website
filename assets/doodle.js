@@ -1279,6 +1279,7 @@
     hasShades = !hasShades;
     if (aboutDoodle) aboutDoodle.classList.toggle("has-shades", hasShades);
     if (rajiBubble) rajiBubble.textContent = hasShades ? "looking sharp!" : "hey there!";
+    const img=document.getElementById("rajiPortraitImg"); if(img) img.setAttribute("href", hasShades ? "assets/raji-portrait-shades.webp" : "assets/raji-portrait.webp");
     sound.playPop();
     if (originEvent) {
       spawnConfetti(originEvent.clientX, originEvent.clientY);
