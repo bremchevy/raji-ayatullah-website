@@ -1454,7 +1454,7 @@
     if (!ov) {
       ov = document.createElement("div");
       ov.id = "chevyAnimOverlay";
-      ov.innerHTML = '<canvas class="chevy-confetti"></canvas><div class="chevy-anim-card"><div class="chevy-bubble">hey, I\'m Chevy!</div><video src="assets/chevy-animation.mp4" playsinline muted loop autoplay></video><button type="button" class="chevy-anim-close" aria-label="Close">\u00d7</button></div>';
+      ov.innerHTML = '<canvas class="chevy-confetti"></canvas><div class="chevy-anim-card"><div class="chevy-bubble">hey, I\'m Chevy!</div><img src="assets/raji-portrait-shades.webp" alt="Chevy doodle" style="width:100%;height:100%;object-fit:cover"><button type="button" class="chevy-anim-close" aria-label="Close">\u00d7</button></div>';
       document.body.appendChild(ov);
       ov.addEventListener("click", () => { ov.classList.remove("is-open"); ov.querySelector("video").pause(); });
     }
