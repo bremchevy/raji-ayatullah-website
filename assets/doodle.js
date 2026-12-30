@@ -2044,7 +2044,7 @@
           </div>
 
           <div class="ph-contact-head">
-            <div class="ph-avatar-ring"><img src="assets/raji-portrait.webp" alt="Raji Ayatullah" class="ph-avatar-img"></div>
+            <div class="ph-avatar-ring"><img src="${hasShades ? "assets/raji-portrait-shades.webp" : "assets/raji-portrait.webp"}" alt="Raji Ayatullah" class="ph-avatar-img"></div>
             <div class="sh-subhead" style="margin-bottom:2px;">Raji Ayatullah</div>
             <div style="font-size:12.5px;color:var(--ink-muted);">${EMAIL}</div>
 
