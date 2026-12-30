@@ -1449,20 +1449,7 @@
       if (!e.target.closest(".doodle-item")) tidyDoodles();
     });
   }
-  function showChevyAnimation() {
-    let ov = document.getElementById("chevyAnimOverlay");
-    if (!ov) {
-      ov = document.createElement("div");
-      ov.id = "chevyAnimOverlay";
-      ov.innerHTML = '<canvas class="chevy-confetti"></canvas><div class="chevy-anim-card"><div class="chevy-bubble">hey, I\'m Chevy!</div><video src="assets/chevy-animation.mp4" playsinline muted loop autoplay></video><button type="button" class="chevy-anim-close" aria-label="Close">\u00d7</button></div>';
-      document.body.appendChild(ov);
-      ov.addEventListener("click", () => { ov.classList.remove("is-open"); ov.querySelector("video").pause(); });
-    }
-    ov.classList.remove("is-open"); void ov.offsetWidth;
-    ov.classList.add("is-open"); burstConfetti(ov); popSound();
-    const v = ov.querySelector("video"); v.currentTime = 0; v.play().catch(()=>{});
-  }
-  function popSound() {
+    function popSound() {
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       const ac = popSound._ac || (popSound._ac = new AC());
@@ -1503,7 +1490,7 @@
       e.preventDefault();
       closeSheet();
       tidyDoodles();
-      showChevyAnimation();
+      
     });
   }
 
